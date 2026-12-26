@@ -89,6 +89,7 @@ export interface ProgressStoreState extends UserProgressSave {
   // Ephemeral UI navigation & feedback state
   activeTab: ActiveTab;
   obtainablesSubtab: ObtainablesSubtab;
+  pendingObtainablesChapter: string | null;
   globalSearchQuery: string;
   mapFocusTarget: MapFocusTarget;
   lastSavedAt: string | null;
@@ -124,6 +125,8 @@ export interface ProgressStoreState extends UserProgressSave {
   setActiveTab: (tab: ActiveTab) => void;
   setObtainablesSubtab: (subtab: ObtainablesSubtab) => void;
   openObtainables: (subtab?: ObtainablesSubtab) => void;
+  openObtainablesForChapter: (chapterId: string) => void;
+  consumePendingObtainablesChapter: () => void;
   setGlobalSearchQuery: (query: string) => void;
   setMapFocusTarget: (target: MapFocusTarget) => void;
   focusMapPin: (mapId: string, pinId: string) => void;
@@ -147,6 +150,7 @@ export const useProgressStore = create<ProgressStoreState>()(
 
       activeTab: 'home',
       obtainablesSubtab: 'all',
+      pendingObtainablesChapter: null,
       globalSearchQuery: '',
       mapFocusTarget: null,
       lastSavedAt: null,
@@ -504,6 +508,14 @@ export const useProgressStore = create<ProgressStoreState>()(
         set({ activeTab: 'obtainables', obtainablesSubtab: subtab }),
       openObtainables: (subtab = 'all') =>
         set({ activeTab: 'obtainables', obtainablesSubtab: subtab }),
+      openObtainablesForChapter: (chapterId) =>
+        set({
+          activeTab: 'obtainables',
+          obtainablesSubtab: 'all',
+          pendingObtainablesChapter: chapterId,
+        }),
+      consumePendingObtainablesChapter: () =>
+        set({ pendingObtainablesChapter: null }),
       setGlobalSearchQuery: (query) => set({ globalSearchQuery: query }),
       setMapFocusTarget: (target) => set({ mapFocusTarget: target }),
 

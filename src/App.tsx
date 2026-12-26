@@ -1,16 +1,11 @@
 import { useMemo, useState } from 'react';
 import {
-  Clock,
-  DatabaseBackup,
-  Home as HomeIcon,
   Map as MapIcon,
   MapPin,
-  Settings,
   Trophy,
-  UserRound,
 } from 'lucide-react';
 import { BackupModal } from './components/BackupModal';
-import { CategoryPill, type PillVariant } from './components/CategoryPill';
+import { CategoryPill } from './components/CategoryPill';
 import { NixieProgressBar } from './components/NixieProgressBar';
 import { ProfileSwitcher } from './components/ProfileSwitcher';
 import { SettingsModal } from './components/SettingsModal';
@@ -20,24 +15,11 @@ import { ToastHost } from './components/ToastHost';
 import { CHAPTERS, ITEMS, REGION_MAPS } from './data';
 import {
   computeAchievementsStats,
-  computeObtainablesGroupCounts,
   computeObtainablesStats,
   useProgressStore,
 } from './store/useProgressStore';
+import { HomeTab } from './tabs/HomeTab';
 import { ObtainablesTab } from './tabs/ObtainablesTab';
-
-const ALL_PILL_VARIANTS: PillVariant[] = [
-  'diary',
-  'postcard',
-  'sheet_music',
-  'night_hunter_stash',
-  'side_item',
-  'base_weapon',
-  'weapon_upgrade',
-  'suit_upgrade',
-  'dlc',
-  'missable',
-];
 
 export function App() {
   const [profilesOpen, setProfilesOpen] = useState(false);
@@ -59,10 +41,6 @@ export function App() {
 
   const obtainStats = useMemo(
     () => computeObtainablesStats(obtainedItems ?? {}),
-    [obtainedItems],
-  );
-  const groupStats = useMemo(
-    () => computeObtainablesGroupCounts(obtainedItems ?? {}),
     [obtainedItems],
   );
   const achStats = useMemo(
@@ -102,102 +80,13 @@ export function App() {
 
         <main className="min-w-0 flex-1 overflow-y-auto bg-[var(--bg-chrome)] p-5 sm:p-6">
           <div className="mx-auto max-w-5xl space-y-5">
-            {/* HOME PLACEHOLDER: ANALYTICS DASHBOARD + NIXIE CLOCK (PHASE 4) */}
+            {/* HOME TAB: ANALYTICS DASHBOARD & ARTYOM'S NIXIE CLOCK */}
             {activeTab === 'home' && (
-              <section className="dossier-panel p-6 sm:p-7">
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div className="space-y-1.5">
-                    <p className="flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.12em] text-[var(--accent-nixie)]">
-                      <HomeIcon className="h-3.5 w-3.5" />
-                      Home // Phase 4 Preview
-                    </p>
-                    <h1 className="text-xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-2xl">
-                      Aurora Field Dossier
-                    </h1>
-                    <p className="max-w-2xl text-sm text-[var(--text-secondary)]">
-                      The full <span className="font-medium text-[var(--text-primary)]">Analytics Dashboard</span> with live chapter/category charts, graphs, and <span className="font-medium text-[var(--text-primary)]">Artyom&apos;s Nixie-Watch Digital Clock</span> arrives in{' '}
-                      <span className="font-medium text-[var(--text-primary)]">Phase 4</span>.
-                      Open <span className="font-medium text-[var(--text-primary)]">Obtainables</span> in the sidebar to start tracking all {obtainStats.overall.total} items.
-                    </p>
-                  </div>
-
-                  <div className="flex flex-col items-end gap-2.5">
-                    <div className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-chrome)] px-3 py-1.5 font-mono text-xs text-[var(--text-muted)]">
-                      <Clock className="h-3.5 w-3.5 text-[var(--accent-nixie)]" />
-                      <span>Nixie Clock · Phase 4</span>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setProfilesOpen(true)}
-                        className="launcher-control inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--border-hover)] bg-[var(--bg-sidebar)] px-3 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-nixie)]"
-                      >
-                        <UserRound className="h-3.5 w-3.5 text-[var(--accent-nixie)]" />
-                        Profiles
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setBackupOpen(true)}
-                        className="launcher-control inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--border-hover)] bg-[var(--bg-sidebar)] px-3 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-nixie)]"
-                      >
-                        <DatabaseBackup className="h-3.5 w-3.5 text-[var(--pill-weapon-text)]" />
-                        Backups
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setSettingsOpen(true)}
-                        className="launcher-control inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--border-hover)] bg-[var(--bg-sidebar)] px-3 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-nixie)]"
-                      >
-                        <Settings className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
-                        Settings
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Live Progress Meters */}
-                <div className="mt-6 grid gap-4 border-t border-[var(--border-hairline)] pt-5 md:grid-cols-3">
-                  <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-4">
-                    <NixieProgressBar
-                      label={`Overall (${activeProfile?.name ?? 'Active Run'})`}
-                      completed={obtainStats.overall.completed}
-                      total={obtainStats.overall.total}
-                      size="lg"
-                      showPercent
-                    />
-                  </div>
-                  <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-4">
-                    <NixieProgressBar
-                      label="Collectibles"
-                      completed={groupStats.collectibles.completed}
-                      total={groupStats.collectibles.total}
-                      size="lg"
-                      showPercent
-                    />
-                  </div>
-                  <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-4">
-                    <NixieProgressBar
-                      label="Gear & Mods"
-                      completed={groupStats.gearMods.completed}
-                      total={groupStats.gearMods.total}
-                      size="lg"
-                      showPercent
-                    />
-                  </div>
-                </div>
-
-                {/* Category & Status Pill Legend */}
-                <div className="mt-5 space-y-2 border-t border-[var(--border-hairline)] pt-5">
-                  <p className="text-xs font-medium text-[var(--text-secondary)]">
-                    Category &amp; Status Pill Legend
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {ALL_PILL_VARIANTS.map((variant) => (
-                      <CategoryPill key={variant} variant={variant} />
-                    ))}
-                  </div>
-                </div>
-              </section>
+              <HomeTab
+                onOpenProfiles={() => setProfilesOpen(true)}
+                onOpenBackup={() => setBackupOpen(true)}
+                onOpenSettings={() => setSettingsOpen(true)}
+              />
             )}
 
             {/* OBTAINABLES TAB (OVERALL + COLLECTIBLES + GEAR & MODS) */}

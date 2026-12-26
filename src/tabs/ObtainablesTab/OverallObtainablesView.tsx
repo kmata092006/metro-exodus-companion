@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ClipboardCheck, Copy, RotateCcw, Search, X } from 'lucide-react';
 import { NixieProgressBar } from '../../components/NixieProgressBar';
 import { CHAPTERS, ITEMS } from '../../data';
@@ -40,6 +40,10 @@ export function OverallObtainablesView() {
   const resetItemsByIds = useProgressStore((s) => s.resetItemsByIds);
   const pushToast = useProgressStore((s) => s.pushToast);
   const focusMapPin = useProgressStore((s) => s.focusMapPin);
+  const pendingObtainablesChapter = useProgressStore((s) => s.pendingObtainablesChapter);
+  const consumePendingObtainablesChapter = useProgressStore(
+    (s) => s.consumePendingObtainablesChapter,
+  );
 
   const activeProfile = profiles[activeProfileId];
   const obtainedItems = activeProfile?.obtainedItems ?? {};
@@ -54,6 +58,18 @@ export function OverallObtainablesView() {
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [resetModalOpen, setResetModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (!pendingObtainablesChapter) return;
+    setGroupFilter('all');
+    setCollectibleTypeFilter('all');
+    setGearTypeFilter('all');
+    setWeaponFilter('all');
+    setStatusFilter('all');
+    setSearchQuery('');
+    setChapterFilter(pendingObtainablesChapter);
+    consumePendingObtainablesChapter();
+  }, [pendingObtainablesChapter, consumePendingObtainablesChapter]);
 
   const handleCopySummary = async () => {
     const text = buildScopedSummary(

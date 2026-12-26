@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, MapPin, MessageSquarePlus, PencilLine, StickyNote, X } from 'lucide-react';
+import { Check, MapPin, MessageSquarePlus, PencilLine, X } from 'lucide-react';
 import { CategoryPill } from '../../components/CategoryPill';
 import { useProgressStore } from '../../store/useProgressStore';
 import type { ObtainableItem } from '../../types';
@@ -221,10 +221,9 @@ export function ObtainableRow({
           </p>
 
           {!isEditing && hasNote && (
-            <div className="mt-2 inline-flex max-w-full items-start gap-1.5 rounded-md border border-[var(--pill-diary-border)] bg-[var(--pill-diary-bg)] px-2 py-1 text-xs text-[var(--pill-diary-text)]">
-              <StickyNote className="mt-0.5 h-3 w-3 shrink-0" strokeWidth={2} aria-hidden="true" />
-              <span className="min-w-0 break-words">{note}</span>
-            </div>
+            <p className="mt-1.5 break-words text-xs italic leading-relaxed text-[var(--text-muted)] sm:text-[0.8125rem]">
+              <span className="font-medium text-[var(--text-muted)]">Note:</span> {note}
+            </p>
           )}
 
           {isEditing && (

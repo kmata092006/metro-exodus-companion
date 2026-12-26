@@ -1,5 +1,5 @@
 import { ACHIEVEMENTS, CHAPTERS, ITEMS } from '../data';
-import type { GameSegment } from '../types';
+import type { ChecklistGroup, GameSegment, ItemCategory, ObtainableItem } from '../types';
 
 export interface CompletionStat {
   completed: number;
@@ -277,5 +277,211 @@ export function computeAchievementsStats(
     overall: makeStat(overallCompleted, overallTotal),
     base: makeStat(baseCompleted, baseTotal),
     dlc: makeStat(dlcCompleted, dlcTotal),
+  };
+}
+
+export interface CategoryBreakdownEntry {
+  category: ItemCategory;
+  label: string;
+  checklistGroup: ChecklistGroup;
+  completed: number;
+  total: number;
+  remaining: number;
+  percent: number;
+  strokeColor: string;
+  textColor: string;
+  bgToken: string;
+  borderToken: string;
+}
+
+const CATEGORY_META: Array<{
+  category: ItemCategory;
+  label: string;
+  checklistGroup: ChecklistGroup;
+  strokeColor: string;
+  textColor: string;
+  bgToken: string;
+  borderToken: string;
+}> = [
+  {
+    category: 'diary',
+    label: 'Diaries',
+    checklistGroup: 'collectibles',
+    strokeColor: '#e59a3c',
+    textColor: 'var(--pill-diary-text)',
+    bgToken: 'var(--pill-diary-bg)',
+    borderToken: 'var(--pill-diary-border)',
+  },
+  {
+    category: 'postcard',
+    label: 'Postcards',
+    checklistGroup: 'collectibles',
+    strokeColor: '#2dbec8',
+    textColor: 'var(--pill-postcard-text)',
+    bgToken: 'var(--pill-postcard-bg)',
+    borderToken: 'var(--pill-postcard-border)',
+  },
+  {
+    category: 'sheet_music',
+    label: 'Sheet Music',
+    checklistGroup: 'collectibles',
+    strokeColor: '#a78bfa',
+    textColor: 'var(--pill-sheet-text)',
+    bgToken: 'var(--pill-sheet-bg)',
+    borderToken: 'var(--pill-sheet-border)',
+  },
+  {
+    category: 'night_hunter_stash',
+    label: 'Night Hunter Stashes',
+    checklistGroup: 'collectibles',
+    strokeColor: '#f97316',
+    textColor: 'var(--pill-stash-text)',
+    bgToken: 'var(--pill-stash-bg)',
+    borderToken: 'var(--pill-stash-border)',
+  },
+  {
+    category: 'side_item',
+    label: 'Crew Items',
+    checklistGroup: 'collectibles',
+    strokeColor: '#eac54f',
+    textColor: 'var(--pill-side-text)',
+    bgToken: 'var(--pill-side-bg)',
+    borderToken: 'var(--pill-side-border)',
+  },
+  {
+    category: 'suit_upgrade',
+    label: 'Suit Upgrades',
+    checklistGroup: 'gear-mods',
+    strokeColor: '#4e9f58',
+    textColor: 'var(--pill-suit-text)',
+    bgToken: 'var(--pill-suit-bg)',
+    borderToken: 'var(--pill-suit-border)',
+  },
+  {
+    category: 'base_weapon',
+    label: 'Base Weapons',
+    checklistGroup: 'gear-mods',
+    strokeColor: '#38bdf8',
+    textColor: 'var(--pill-base-weapon-text)',
+    bgToken: 'var(--pill-base-weapon-bg)',
+    borderToken: 'var(--pill-base-weapon-border)',
+  },
+  {
+    category: 'weapon_upgrade',
+    label: 'Weapon Mods',
+    checklistGroup: 'gear-mods',
+    strokeColor: '#6096d2',
+    textColor: 'var(--pill-weapon-text)',
+    bgToken: 'var(--pill-weapon-bg)',
+    borderToken: 'var(--pill-weapon-border)',
+  },
+];
+
+export function computeCategoryBreakdown(
+  obtainedItems: Record<string, boolean>,
+): CategoryBreakdownEntry[] {
+  const counts: Record<string, { completed: number; total: number }> = {};
+
+  for (const item of ITEMS) {
+    const entry = counts[item.category] ?? { completed: 0, total: 0 };
+    entry.total++;
+    if (obtainedItems[item.id]) entry.completed++;
+    counts[item.category] = entry;
+  }
+
+  return CATEGORY_META.map((meta) => {
+    const bucket = counts[meta.category] ?? { completed: 0, total: 0 };
+    const remaining = Math.max(0, bucket.total - bucket.completed);
+    return {
+      ...meta,
+      completed: bucket.completed,
+      total: bucket.total,
+      remaining,
+      percent: computePercent(bucket.completed, bucket.total),
+    };
+  });
+}
+
+export interface ChapterAnalyticsEntry {
+  id: string;
+  name: string;
+  segment: GameSegment;
+  hasMap: boolean;
+  mapId?: string;
+  completed: number;
+  total: number;
+  remaining: number;
+  percent: number;
+}
+
+export function computeChapterAnalytics(
+  obtainedItems: Record<string, boolean>,
+): ChapterAnalyticsEntry[] {
+  const counts: Record<string, { completed: number; total: number }> = {};
+
+  for (const item of ITEMS) {
+    const entry = counts[item.chapterId] ?? { completed: 0, total: 0 };
+    entry.total++;
+    if (obtainedItems[item.id]) entry.completed++;
+    counts[item.chapterId] = entry;
+  }
+
+  return CHAPTERS.map((chapter) => {
+    const bucket = counts[chapter.id] ?? { completed: 0, total: 0 };
+    return {
+      id: chapter.id,
+      name: chapter.name,
+      segment: chapter.segment,
+      hasMap: chapter.hasMap,
+      mapId: chapter.mapId,
+      completed: bucket.completed,
+      total: bucket.total,
+      remaining: Math.max(0, bucket.total - bucket.completed),
+      percent: computePercent(bucket.completed, bucket.total),
+    };
+  }).filter((entry) => entry.total > 0);
+}
+
+export interface MissablesStats {
+  completed: number;
+  total: number;
+  remaining: number;
+  percent: number;
+  remainingItems: Array<{
+    item: ObtainableItem;
+    chapterName: string;
+  }>;
+}
+
+const CHAPTER_NAME_MAP: Record<string, string> = Object.fromEntries(
+  CHAPTERS.map((chapter) => [chapter.id, chapter.name]),
+);
+
+export function computeMissablesStats(
+  obtainedItems: Record<string, boolean>,
+): MissablesStats {
+  let completed = 0;
+  let total = 0;
+  const remainingItems: Array<{ item: ObtainableItem; chapterName: string }> = [];
+
+  for (const item of ITEMS) {
+    if (item.tag !== 'Missable' && !item.missableNote) continue;
+    total++;
+    if (obtainedItems[item.id]) {
+      completed++;
+    } else {
+      remainingItems.push({
+        item,
+        chapterName: CHAPTER_NAME_MAP[item.chapterId] ?? item.chapterId,
+      });
+    }
+  }
+
+  return {
+    completed,
+    total,
+    remaining: Math.max(0, total - completed),
+    percent: computePercent(completed, total),
+    remainingItems,
   };
 }
