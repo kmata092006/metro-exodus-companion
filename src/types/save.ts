@@ -8,6 +8,7 @@ export interface PlaythroughProfile {
   isNewGamePlus?: boolean;
   createdAt: string;
   obtainedItems: Record<string, boolean>;
+  itemNotes?: Record<string, string>;
 }
 
 export interface ExportPrefs {

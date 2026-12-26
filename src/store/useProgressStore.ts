@@ -53,6 +53,7 @@ function createInitialSave(): UserProgressSave {
         isNewGamePlus: false,
         createdAt: now,
         obtainedItems: {},
+        itemNotes: {},
       },
     },
     unlockedAchievements: {},
@@ -93,9 +94,11 @@ export interface ProgressStoreState extends UserProgressSave {
   lastSavedAt: string | null;
   toasts: ToastItem[];
 
-  // Tab 1 & Tab 2 per-profile item toggles
+  // Tab 1 & Tab 2 per-profile item toggles & notes
   toggleItem: (itemId: string) => void;
   setItemObtained: (itemId: string, obtained: boolean) => void;
+  setItemNote: (itemId: string, note: string) => void;
+  resetItemsByIds: (itemIds: string[], scopeLabel: string) => void;
 
   // Tab 3 global achievement toggles
   toggleAchievement: (achievementId: string) => void;
@@ -192,6 +195,87 @@ export const useProgressStore = create<ProgressStoreState>()(
         });
       },
 
+      setItemNote: (itemId, note) => {
+        const state = get();
+        const active = state.profiles[state.activeProfileId];
+        if (!active) return;
+        const nextNotes = { ...(active.itemNotes ?? {}) };
+        if (note.trim().length === 0) {
+          delete nextNotes[itemId];
+        } else {
+          nextNotes[itemId] = note;
+        }
+        const now = new Date().toISOString();
+        set({
+          updatedAt: now,
+          lastSavedAt: now,
+          profiles: {
+            ...state.profiles,
+            [state.activeProfileId]: {
+              ...active,
+              itemNotes: nextNotes,
+            },
+          },
+        });
+      },
+
+      resetItemsByIds: (itemIds, scopeLabel) => {
+        const state = get();
+        const profileId = state.activeProfileId;
+        const active = state.profiles[profileId];
+        if (!active) return;
+        const prevItems = { ...active.obtainedItems };
+        const prevNotes = { ...(active.itemNotes ?? {}) };
+        const nextItems = { ...active.obtainedItems };
+        const nextNotes = { ...(active.itemNotes ?? {}) };
+        for (const id of itemIds) {
+          delete nextItems[id];
+          delete nextNotes[id];
+        }
+        const now = new Date().toISOString();
+        set({
+          updatedAt: now,
+          lastSavedAt: now,
+          profiles: {
+            ...state.profiles,
+            [profileId]: {
+              ...active,
+              obtainedItems: nextItems,
+              itemNotes: nextNotes,
+            },
+          },
+        });
+        get().pushToast({
+          variant: 'warning',
+          message: `Reset ${scopeLabel} for "${active.name}"`,
+          action: {
+            label: 'Undo',
+            onClick: () => {
+              const current = get();
+              const existing = current.profiles[profileId];
+              if (!existing) return;
+              const undoNow = new Date().toISOString();
+              set({
+                updatedAt: undoNow,
+                lastSavedAt: undoNow,
+                profiles: {
+                  ...current.profiles,
+                  [profileId]: {
+                    ...existing,
+                    obtainedItems: prevItems,
+                    itemNotes: prevNotes,
+                  },
+                },
+              });
+              get().pushToast({
+                variant: 'info',
+                message: `Restored ${scopeLabel} for "${existing.name}"`,
+              });
+            },
+          },
+        });
+      },
+
       toggleAchievement: (achievementId) => {
         const state = get();
         const now = new Date().toISOString();
@@ -233,6 +317,7 @@ export const useProgressStore = create<ProgressStoreState>()(
           isNewGamePlus: Boolean(isNewGamePlus),
           createdAt: now,
           obtainedItems: {},
+          itemNotes: {},
         };
         set({
           activeProfileId: id,
@@ -295,6 +380,7 @@ export const useProgressStore = create<ProgressStoreState>()(
               name: copyName,
               createdAt: now,
               obtainedItems: { ...source.obtainedItems },
+              itemNotes: { ...(source.itemNotes ?? {}) },
             },
           },
         });
@@ -310,6 +396,7 @@ export const useProgressStore = create<ProgressStoreState>()(
         const target = state.profiles[profileId];
         if (!target) return;
         const previousItems = { ...target.obtainedItems };
+        const previousNotes = { ...(target.itemNotes ?? {}) };
         const now = new Date().toISOString();
         set({
           updatedAt: now,
@@ -319,6 +406,7 @@ export const useProgressStore = create<ProgressStoreState>()(
             [profileId]: {
               ...target,
               obtainedItems: {},
+              itemNotes: {},
             },
           },
         });
@@ -340,6 +428,7 @@ export const useProgressStore = create<ProgressStoreState>()(
                   [profileId]: {
                     ...existing,
                     obtainedItems: previousItems,
+                    itemNotes: previousNotes,
                   },
                 },
               });
@@ -520,9 +609,27 @@ export const useProgressStore = create<ProgressStoreState>()(
       merge: (persistedState, currentState) => {
         const persisted = persistedState as Partial<UserProgressSave> | undefined;
         if (!persisted) return currentState;
+
+        const nextProfiles: Record<string, PlaythroughProfile> = {};
+        if (persisted.profiles && Object.keys(persisted.profiles).length > 0) {
+          for (const [id, profile] of Object.entries(persisted.profiles)) {
+            nextProfiles[id] = {
+              ...profile,
+              obtainedItems: profile.obtainedItems ?? {},
+              itemNotes: profile.itemNotes ?? {},
+            };
+          }
+        } else {
+          Object.assign(nextProfiles, currentState.profiles);
+        }
+
+        const existingVisible = persisted.mapPrefs?.visibleItemCategories ?? currentState.mapPrefs.visibleItemCategories;
+        const mergedVisible = Array.from(new Set([...existingVisible, 'night_hunter_stash', 'base_weapon'])) as UserProgressSave['mapPrefs']['visibleItemCategories'];
+
         return {
           ...currentState,
           ...persisted,
+          profiles: nextProfiles,
           exportPrefs: {
             ...DEFAULT_EXPORT_PREFS,
             ...(persisted.exportPrefs ?? {}),
@@ -530,6 +637,7 @@ export const useProgressStore = create<ProgressStoreState>()(
           mapPrefs: {
             ...currentState.mapPrefs,
             ...(persisted.mapPrefs ?? {}),
+            visibleItemCategories: mergedVisible,
           },
         };
       },

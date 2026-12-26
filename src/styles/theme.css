@@ -60,6 +60,14 @@
   --pill-sheet-border: rgba(167, 139, 250, 0.4);
   --pill-sheet-text: #cbb6fb;
 
+  --pill-stash-bg: rgba(249, 115, 22, 0.15);
+  --pill-stash-border: rgba(249, 115, 22, 0.4);
+  --pill-stash-text: #fdba74;
+
+  --pill-base-weapon-bg: rgba(56, 189, 248, 0.15);
+  --pill-base-weapon-border: rgba(56, 189, 248, 0.4);
+  --pill-base-weapon-text: #7dd3fc;
+
   --pill-weapon-bg: rgba(96, 150, 210, 0.15);
   --pill-weapon-border: rgba(96, 150, 210, 0.4);
   --pill-weapon-text: #94c0ef;
@@ -332,6 +340,18 @@
   background-color: var(--pill-sheet-bg);
   border-color: var(--pill-sheet-border);
   color: var(--pill-sheet-text);
+}
+
+.category-pill--stash {
+  background-color: var(--pill-stash-bg);
+  border-color: var(--pill-stash-border);
+  color: var(--pill-stash-text);
+}
+
+.category-pill--base-weapon {
+  background-color: var(--pill-base-weapon-bg);
+  border-color: var(--pill-base-weapon-border);
+  color: var(--pill-base-weapon-text);
 }
 
 .category-pill--weapon {

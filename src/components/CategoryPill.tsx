@@ -1,7 +1,9 @@
 import {
   AlertTriangle,
+  Archive,
   BookOpen,
   Compass,
+  Crosshair,
   Layers,
   Mail,
   Music,
@@ -35,6 +37,21 @@ const PILL_CONFIG: Record<PillVariant, PillConfig> = {
     className: 'category-pill category-pill--sheet',
     icon: Music,
   },
+  night_hunter_stash: {
+    label: 'Night Hunter Stash',
+    className: 'category-pill category-pill--stash',
+    icon: Archive,
+  },
+  side_item: {
+    label: 'Crew Item',
+    className: 'category-pill category-pill--side',
+    icon: Compass,
+  },
+  base_weapon: {
+    label: 'Base Weapon',
+    className: 'category-pill category-pill--base-weapon',
+    icon: Crosshair,
+  },
   weapon_upgrade: {
     label: 'Weapon Mod',
     className: 'category-pill category-pill--weapon',
@@ -44,11 +61,6 @@ const PILL_CONFIG: Record<PillVariant, PillConfig> = {
     label: 'Suit Upgrade',
     className: 'category-pill category-pill--suit',
     icon: Shield,
-  },
-  side_item: {
-    label: 'Side Item',
-    className: 'category-pill category-pill--side',
-    icon: Compass,
   },
   dlc: {
     label: 'DLC',

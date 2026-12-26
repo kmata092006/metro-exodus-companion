@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metro Exodus — Suit, Utility &amp; Weapon Mods Checklist</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            metro: {
+              bg: '#0c0d0f',
+              panel: '#141619',
+              card: '#1a1d21',
+              border: '#2a2f36',
+              amber: '#f59e0b',
+              amberGlow: '#fbbf24',
+              rust: '#b45309',
+              muted: '#8b949e',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0c0d0f;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(245, 158, 11, 0.06), transparent 35%),
+        radial-gradient(circle at 85% 10%, rgba(180, 83, 9, 0.05), transparent 30%);
+      color: #e6edf3;
+    }
+
+    /* Subtle Nixie-tube glow for primary counters */
+    .nixie-glow {
+      text-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+    }
+
+    /* Custom dark industrial scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0c0d0f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a2f36;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3d444d;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+  <!-- Main Container -->
+  <div class="w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex-1">
+    <!-- Top Header / HUD Panel -->
+    <header class="bg-metro-panel border border-metro-border rounded-2xl p-5 sm:p-6 shadow-2xl mb-6">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+            <span class="font-mono text-xs uppercase tracking-widest text-amber-500/90 font-semibold">
+              METRO EXODUS • MAIN STORY &amp; DLCS
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+            Suit, Utility &amp; Weapon Mods Checklist
+          </h1>
+          <p class="text-sm text-metro-muted mt-1">
+            All 63 suit upgrades, base weapons, and key/rare weapon mods. Progress and notes auto-save in your browser.
+          </p>
+        </div>
+
+        <!-- Action Toolbar -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="copySummaryBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl border border-metro-border bg-metro-card hover:bg-white/[0.06] text-zinc-200 text-xs font-mono font-medium uppercase tracking-wider transition-colors flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="copySummaryLabel">Copy Summary</span>
+          </button>
+
+          <button
+            id="exportJsonBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl border border-metro-border bg-metro-card hover:bg-white/[0.06] text-zinc-200 text-xs font-mono font-medium uppercase tracking-wider transition-colors flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Export JSON
+          </button>
+
+          <button
+            id="importJsonBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl border border-metro-border bg-metro-card hover:bg-white/[0.06] text-zinc-200 text-xs font-mono font-medium uppercase tracking-wider transition-colors flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            Import JSON
+          </button>
+          <input id="importFileInput" type="file" accept="application/json,.json" class="hidden" />
+
+          <button
+            id="resetBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl border border-red-900/60 bg-red-950/30 hover:bg-red-900/40 text-red-300 text-xs font-mono font-medium uppercase tracking-wider transition-colors flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Reset All
+          </button>
+        </div>
+      </div>
+
+      <!-- Overall Progress Bar Panel -->
+      <div class="bg-metro-card border border-metro-border rounded-xl p-4 mt-5">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <span class="text-xs font-mono uppercase tracking-wider text-metro-muted">
+            Overall Gear &amp; Mods Obtained
+          </span>
+          <div class="flex items-baseline gap-3">
+            <span id="completionPercent" class="font-mono text-sm font-semibold text-emerald-400">
+              0%
+            </span>
+            <span id="completionCount" class="font-mono text-xl font-bold text-amber-400 nixie-glow">
+              0 / 63
+            </span>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-black/50 rounded-full overflow-hidden border border-metro-border/70">
+          <div
+            id="completionProgressBar"
+            class="h-full bg-gradient-to-r from-amber-600 via-amber-400 to-emerald-400 rounded-full transition-all duration-300"
+            style="width: 0%"
+          ></div>
+        </div>
+      </div>
+
+      <!-- 4-Card Breakdown Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-3">
+        <div class="bg-metro-card border border-metro-border rounded-xl px-3.5 py-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-mono text-emerald-300/90">Main Suit &amp; Utility</span>
+            <span id="countMainSuit" class="font-mono text-sm font-bold text-white">0 / 13</span>
+          </div>
+          <p class="text-[10px] font-mono text-metro-muted mt-0.5">Unlocks Dressed for Success</p>
+        </div>
+        <div class="bg-metro-card border border-metro-border rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <span class="text-xs font-mono text-sky-300/90">Base Weapons</span>
+          <span id="countBaseWeapons" class="font-mono text-sm font-bold text-white">0 / 10</span>
+        </div>
+        <div class="bg-metro-card border border-metro-border rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <span class="text-xs font-mono text-amber-300/90">Key &amp; Rare Mods</span>
+          <span id="countWeaponMods" class="font-mono text-sm font-bold text-white">0 / 31</span>
+        </div>
+        <div class="bg-metro-card border border-metro-border rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <span class="text-xs font-mono text-violet-300/90">Sam's Story Suit</span>
+          <span id="countDlcSuit" class="font-mono text-sm font-bold text-white">0 / 9</span>
+        </div>
+      </div>
+
+      <!-- Status Feedback Banner -->
+      <div
+        id="statusBanner"
+        class="hidden mt-3 px-3.5 py-2 rounded-xl border text-xs font-mono flex items-center justify-between gap-2"
+      >
+        <span id="statusBannerText"></span>
+        <button id="dismissBannerBtn" type="button" class="opacity-70 hover:opacity-100 px-1" aria-label="Dismiss banner">✕</button>
+      </div>
+
+      <!-- Controls: Search + Status + Types + Chapters -->
+      <div class="mt-5 space-y-3.5">
+        <!-- Search & Status Row -->
+        <div class="flex flex-col md:flex-row gap-3">
+          <div class="relative flex-1">
+            <svg
+              class="w-4 h-4 text-metro-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search mod, weapon, slot, chapter, location, or note..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-metro-card border border-metro-border text-sm text-white placeholder:text-metro-muted focus:outline-none focus:border-amber-500/70 focus:ring-1 focus:ring-amber-500/40 transition"
+            />
+          </div>
+
+          <div class="flex bg-metro-card border border-metro-border rounded-xl p-1 gap-1 self-start md:self-auto">
+            <button
+              type="button"
+              data-status="all"
+              class="status-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors bg-amber-500 text-black"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              data-status="obtained"
+              class="status-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors text-metro-muted hover:text-white"
+            >
+              Obtained
+            </button>
+            <button
+              type="button"
+              data-status="remaining"
+              class="status-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors text-metro-muted hover:text-white"
+            >
+              Remaining
+            </button>
+          </div>
+        </div>
+
+        <!-- Type Filter Pills -->
+        <div>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-metro-muted mb-1.5">
+            Gear Category
+          </div>
+          <div id="typeFilters" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Chapter / Location Filter Buttons -->
+        <div>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-metro-muted mb-1.5">
+            Chapters &amp; DLCs
+          </div>
+          <div id="chapterFilters" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Checklist Container -->
+    <main id="checklistContainer" class="space-y-6"></main>
+
+    <!-- Empty State -->
+    <div
+      id="emptyState"
+      class="hidden bg-metro-panel border border-metro-border rounded-2xl p-10 text-center"
+    >
+      <p class="font-mono text-sm text-metro-muted">
+        No gear or mods match your current search or filters.
+      </p>
+    </div>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal (no native confirm()) -->
+  <div
+    id="resetModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+  >
+    <div class="bg-metro-panel border border-metro-border rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+      <h2 class="text-lg font-bold text-white">Reset Gear &amp; Mods Checklist?</h2>
+      <p class="text-sm text-metro-muted mt-2">
+        This will uncheck all 63 items and clear any personal notes saved in your browser.
+      </p>
+      <div class="flex justify-end gap-2.5 mt-6">
+        <button
+          id="cancelResetBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl border border-metro-border bg-metro-card hover:bg-zinc-800 text-sm text-zinc-200 transition-colors"
+        >
+          Cancel
+        </button>
+        <button
+          id="confirmResetBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-sm font-medium text-white transition-colors"
+        >
+          Reset All
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="w-full max-w-5xl mx-auto px-4 sm:px-6 pb-8 text-center">
+    <p class="font-mono text-xs text-metro-muted leading-relaxed">
+      Tip: Standard weapon attachments can also be stripped off fallen or knocked-out enemies (hold reload/interact) to permanently unlock them at workbenches. Collecting all 13 main-campaign suit upgrades (8 in Volga + 5 in Caspian) unlocks the <span class="text-amber-400">Dressed for Success</span> achievement.
+    </p>
+  </footer>
+
+  <script>
+    // Ordered list of chapters for grouping & filter tabs
+    const CHAPTER_ORDER = [
+      "Moscow",
+      "The Volga",
+      "Yamantau",
+      "The Caspian",
+      "The Taiga",
+      "The Dead City",
+      "The Two Colonels",
+      "Sam's Story"
+    ];
+
+    // Type filter options
+    const TYPE_FILTERS = [
+      { label: "All Types", value: "all" },
+      { label: "Suit & Utility", value: "suit_all" },
+      { label: "Base Weapons", value: "weapon" },
+      { label: "Weapon Mods", value: "mod" }
+    ];
+
+    // Complete dataset of all 63 Suit, Utility, Base Weapon & Weapon Mod items
+    const GEAR_ITEMS = [
+      // MOSCOW
+      { id: 1, chapter: "Moscow", type: "weapon", slot: "Base Weapon", name: "Kalash", location: "Starting assault rifle equipped during the Moscow opening.", tag: "Story Unlock" },
+      { id: 2, chapter: "Moscow", type: "weapon", slot: "Base Weapon", name: "Revolver", location: "Starting sidearm in Moscow; early suppressor and grip can be found along the opening tunnels.", tag: "Story Unlock" },
+
+      // THE VOLGA
+      { id: 3, chapter: "The Volga", type: "suit", slot: "Bracer", name: "Compass", location: "Inside the crashed plane cockpit north of the tracks, behind Duke's post after escaping the church (auto-unlocked on Reader difficulty).", tag: "Dressed for Success" },
+      { id: 4, chapter: "The Volga", type: "suit", slot: "Helmet / Mask", name: "Extended Filter", location: "Far north of the northern island inside a hazardous safe-house container, on a box at the far end of the room.", tag: "Dressed for Success" },
+      { id: 5, chapter: "The Volga", type: "suit", slot: "Carrier Vest", name: "Ammo Pouches", location: "Bandit prison camp northwest of the train tracks; on a wooden crate left of the ground-floor exit door (free the prisoners here for the Terminal key).", tag: "Dressed for Success" },
+      { id: 6, chapter: "The Volga", type: "suit", slot: "Carrier Vest", name: "Throwing Weapons Harness", location: "Eastern gas station; break the padlocked metal grate on the side of the building to enter the sealed storage room.", tag: "Dressed for Success" },
+      { id: 7, chapter: "The Volga", type: "suit", slot: "Helmet / Mask", name: "Reinforced Helmet", location: "Bandit camp on the island east of Fisherman's Isle (near Duke); clear the courtyard and loot the interior room.", tag: "Dressed for Success" },
+      { id: 8, chapter: "The Volga", type: "suit", slot: "Electrical", name: "Battery Charge Controller", location: "Small island south of the train tracks; fuel the shed generator to open the locked metal door, then flip the switch in the electric torture room.", tag: "Dressed for Success" },
+      { id: 9, chapter: "The Volga", type: "suit", slot: "Bracer", name: "Metal Detector", location: "Small rusty shore shack right next to the central silo/crane (Teddy Bear area); break the padlock, on the desk to your left.", tag: "Dressed for Success" },
+      { id: 10, chapter: "The Volga", type: "suit", slot: "Helmet / Utility", name: "Night Vision Goggles", location: "Flooded Terminal warehouse; climb the stairs after the humanimal corridor and unlock the door with the freed prisoners' key (on an altar inside).", tag: "Key Needed" },
+      { id: 11, chapter: "The Volga", type: "weapon", slot: "Base Weapon (Special)", name: "Tikhar Rifle", location: "Given automatically by Tokarev at the Aurora workbench early in The Volga.", tag: "Story Unlock" },
+      { id: 12, chapter: "The Volga", type: "weapon", slot: "Base Weapon", name: "Bastard SMG", location: "Dropped by bandits in early Volga outposts or found at the perimeter camps near the tracks.", tag: "Volga" },
+      { id: 13, chapter: "The Volga", type: "weapon", slot: "Base Weapon", name: "Ashot Shotgun", location: "Found in early Volga bandit camps and along the path toward the church/crane.", tag: "Volga" },
+      { id: 14, chapter: "The Volga", type: "mod", slot: "Kalash / Optic", name: "Kalash 4x Scope", location: "Attached to a Kalash near the crashed plane (same area as the Compass).", tag: "Optic" },
+      { id: 15, chapter: "The Volga", type: "mod", slot: "Kalash Mod", name: "Kalash Short Barrel & Suppressor + Reflex Sight", location: "Found on bandit rifles in the early northern camps and church perimeter huts.", tag: "Stealth" },
+      { id: 16, chapter: "The Volga", type: "mod", slot: "Kalash Mod", name: "Kalash 45-Round Extended Mag", location: "Attached to a Kalash inside a bandit camp in northern/central Volga.", tag: "Magazine" },
+      { id: 17, chapter: "The Volga", type: "mod", slot: "Kalash Mod", name: "Kalash Heavy Stock & Semi-Grip Stock", location: "Semi-grip is on a Kalash south of the Terminal (in the 3 flooded rectangular pits); Heavy Stock is in eastern Volga bandit safehouses.", tag: "Rare Mod" },
+      { id: 18, chapter: "The Volga", type: "mod", slot: "Ashot / Shambler Mod", name: "Ashot Double Barrels & Suppressor", location: "Found on Ashots at Volga bandit camps (suppressor is shared with the Shambler).", tag: "Stealth" },
+      { id: 19, chapter: "The Volga", type: "mod", slot: "Tikhar Mod", name: "Tikhar Airtight Pneumatic System & Rotor Mag", location: "Found on a Tikhar at a Volga stalker/bandit stash; Horizontal Mag unlocks via the Aurora workbench.", tag: "Special Mod" },
+      { id: 20, chapter: "The Volga", type: "mod", slot: "Bastard Mod", name: "Bastard 50-Round Drum Mag & Heavy Barrel", location: "Attached to a Bastard at the eastern Volga bandit camp/tower.", tag: "Magazine" },
+      { id: 21, chapter: "The Volga", type: "mod", slot: "Revolver Mod", name: "Revolver 8-Shot Cylinder", location: "Found on a Revolver inside a Volga bandit hideout/safehouse.", tag: "Cylinder" },
+
+      // YAMANTAU
+      { id: 22, chapter: "Yamantau", type: "weapon", slot: "Base Weapon", name: "Gatling Gun", location: "Dropped by the armored heavy cannibal boss near the end of the bunker escape (also available later in Caspian).", tag: "Heavy" },
+      { id: 23, chapter: "Yamantau", type: "mod", slot: "Optic (Shared)", name: "Night Vision Scope", location: "Attached to a Kalash on a table right next to a yellow junction box (light switch) during the bunker escape.", tag: "Rare Mod" },
+
+      // THE CASPIAN
+      { id: 24, chapter: "The Caspian", type: "suit", slot: "Bracer", name: "Motion Scanner", location: "Slaver shipwreck in the northwest; climb the ladders to the upper deck, enter the door ahead, on the table to the right.", tag: "Dressed for Success" },
+      { id: 25, chapter: "The Caspian", type: "suit", slot: "Electrical", name: "Extra Bright Flashlight", location: "Inside the cabin of a beached old boat / booby-trapped safehouse southwest of the lighthouse; watch for tripwires, lit up on a chest.", tag: "Tripwires" },
+      { id: 26, chapter: "The Caspian", type: "suit", slot: "Helmet / Mask", name: "Armored Glass", location: "Unmarked desert canyon Arena ('?' after Baron's radio broadcast); kill the slavers to drop the rope ladder, loot the crate in the top cave.", tag: "Dressed for Success" },
+      { id: 27, chapter: "The Caspian", type: "suit", slot: "Electrical", name: "NVD Amplifier", location: "Northern airport Air Traffic Control (ATC) Tower; fight through guards and mutants to the top control room, sitting among the chairs.", tag: "Dressed for Success" },
+      { id: 28, chapter: "The Caspian", type: "suit", slot: "Carrier Vest", name: "Consumables Carrier", location: "Tiny cliffside cave on the far east near the oil refinery / fake Baron lookout; follow the left cliff path down into the cave.", tag: "Dressed for Success" },
+      { id: 29, chapter: "The Caspian", type: "weapon", slot: "Base Weapon", name: "Shambler Shotgun", location: "Dropped by the bandit who ambushes you on the rooftop during the opening Caspian mission to get the Bukhanka van (comes with 3-round cylinder).", tag: "Story Path" },
+      { id: 30, chapter: "The Caspian", type: "weapon", slot: "Base Weapon", name: "Valve Sniper Rifle", location: "Small watchtower left of the road between the Aurora and the main desert ruins, or looted from desert snipers.", tag: "Sniper" },
+      { id: 31, chapter: "The Caspian", type: "weapon", slot: "Base Weapon", name: "Bulldog Assault Rifle", location: "Dropped by Munai-Bailer thugs attacking Giul's lighthouse (and found across Caspian outposts).", tag: "Caspian" },
+      { id: 32, chapter: "The Caspian", type: "mod", slot: "Valve / Optic", name: "Night Vision Scope (Backup) & Valve 5-Round Mag / Heavy Stock", location: "Inside the booby-trapped desert safehouse (great backup if you missed the NV Scope in Yamantau).", tag: "Tripwires" },
+      { id: 33, chapter: "The Caspian", type: "mod", slot: "Optic (Valve / Bulldog)", name: "6x Sniper Scope", location: "Looted from the sniper rifle at the very top of the tall desert crane.", tag: "Optic" },
+      { id: 34, chapter: "The Caspian", type: "mod", slot: "Kalash Mod", name: "Kalash 75-Round Drum Magazine", location: "Small desert bandit camp near the Hermit's ship (guarded by 3 bandits; campfire is easy to spot at night).", tag: "Rare Mod" },
+      { id: 35, chapter: "The Caspian", type: "mod", slot: "Bulldog Mod", name: "Bulldog 60-Round High-Capacity Magazine", location: "Northeast of the sniper crane, inside the upper cabin of the broken ship split in two (jump from the cliff or park the van to climb in).", tag: "Rare Mod" },
+      { id: 36, chapter: "The Caspian", type: "mod", slot: "Ashot Mod", name: "Ashot Four Barrels (Quad Barrel)", location: "Upper bridge at the top/back of the second slaver shipwreck (the one with two slave-cage switches).", tag: "Rare Mod" },
+      { id: 37, chapter: "The Caspian", type: "mod", slot: "Valve Mod", name: "Valve Semi-Auto Conversion & 15-Round Mag", location: "Next to the workbench inside the tiny cliffside cave near the fake Baron and mannequins (same cave as Consumables Carrier).", tag: "Rare Mod" },
+      { id: 38, chapter: "The Caspian", type: "mod", slot: "Gadget (Shared)", name: "Green Laser Sight", location: "Attached to weapons found inside Caspian desert bandit camps and safehouses.", tag: "Gadget" },
+      { id: 39, chapter: "The Caspian", type: "mod", slot: "Shambler Mod", name: "Shambler Duckbill Choke & 10-Round Box Mag", location: "Found on Shamblers carried by heavy Caspian slavers and inside shipwreck weapon stashes.", tag: "Shotgun Mod" },
+
+      // THE TAIGA
+      { id: 40, chapter: "The Taiga", type: "weapon", slot: "Base Weapon (Special)", name: "Helsing Crossbow", location: "Story-unlocked right at the start of The Taiga (equips in your 3rd Special slot).", tag: "Story Unlock" },
+      { id: 41, chapter: "The Taiga", type: "mod", slot: "Helsing Mod", name: "Helsing Compound Bow", location: "Cave with a fire-pit behind the Forest Court (follow the creek), or hanging next to the workbench on the top floor of the Forest Court two-story building.", tag: "Bow Frame" },
+      { id: 42, chapter: "The Taiga", type: "mod", slot: "Helsing Mod", name: "Helsing Twin Bow", location: "Catacombs underneath the church bell tower; descend the rope ladder after meeting Olga and enter the southwest doorway (on a barrel).", tag: "Rare Mod" },
+      { id: 43, chapter: "The Taiga", type: "mod", slot: "Helsing Mod", name: "Helsing 8-Bolt Extended Mag & Explosive Bolts", location: "Pirate/Pioneer weapon stashes and next to a dead pirate on the abandoned lumber mill scaffolding (reached via tree zip-line).", tag: "Rare Mod" },
+      { id: 44, chapter: "The Taiga", type: "mod", slot: "Helsing Mod", name: "Helsing Heavy Stock", location: "On shelving inside the northwest storehouse of the abandoned lumber mill (also carried by select Forest Court guards).", tag: "Stock" },
+
+      // THE DEAD CITY
+      { id: 45, chapter: "The Dead City", type: "mod", slot: "Tikhar Mod", name: "Tikhar Railgun (Electromagnetic System)", location: "Automatically given and installed by Miller early in Dead City (converts Tikhar into a charged railgun).", tag: "Story Unlock" },
+      { id: 46, chapter: "The Dead City", type: "mod", slot: "Shambler Mod", name: "Shambler 20-Shell Box Magazine", location: "During the putrid tunnel boat ride (after ringing the bell), enter the side passage to your left midway through; on a Shambler at the end.", tag: "Rare Mod" },
+
+      // THE TWO COLONELS
+      { id: 47, chapter: "The Two Colonels", type: "weapon", slot: "DLC Weapon", name: "Flamethrower", location: "Story-given to Colonel Khlebnikov in Novosibirsk; tank and nozzle upgrades are acquired along the linear story path.", tag: "Story Unlock" },
+
+      // SAM'S STORY
+      { id: 48, chapter: "Sam's Story", type: "suit_dlc", slot: "Helmet / Utility", name: "Night Vision Goggles (Sam's Story)", location: "Two-story building marked '?' southeast of the submarine (after getting the motorboat); loot from a mutant on the second floor.", tag: "Sam's Story" },
+      { id: 49, chapter: "Sam's Story", type: "suit_dlc", slot: "Carrier Vest", name: "Throwing Weapons Harness (Sam's Story)", location: "Inside the same two-story building southeast of the submarine as the Night Vision Goggles.", tag: "Sam's Story" },
+      { id: 50, chapter: "Sam's Story", type: "suit_dlc", slot: "Electrical", name: "Battery Charge Controller (Sam's Story)", location: "Building where the Captain is besieged by mutants; go from the workbench apartment out the balcony into the kitchen and smash the glassware on the left shelf.", tag: "Night Hunter Stash" },
+      { id: 51, chapter: "Sam's Story", type: "suit_dlc", slot: "Helmet / Mask", name: "Reinforced Helmet (Sam's Story)", location: "Captain's backup base (upper floor); enter the adjacent apartment and kick through the painting/wardrobe barricade.", tag: "Night Hunter Stash" },
+      { id: 52, chapter: "Sam's Story", type: "suit_dlc", slot: "Carrier Vest", name: "Ammo Pouches (Sam's Story)", location: "Southern Scout Outpost; cross the bridge into the three-story building and go up to the scouts, sitting on a table.", tag: "Sam's Story" },
+      { id: 53, chapter: "Sam's Story", type: "suit_dlc", slot: "Carrier Vest", name: "Consumables Carrier (Sam's Story)", location: "Unfinished Construction Site bandit camp (south-center); first-floor office on the right, flip the 3 switches in order: Right -> Left -> Center.", tag: "Night Hunter Stash" },
+      { id: 54, chapter: "Sam's Story", type: "suit_dlc", slot: "Electrical", name: "NVD Amplifier (Sam's Story)", location: "Back room of the large mutant lair southeast of the Scout Outpost (reached via boat or bridge).", tag: "Sam's Story" },
+      { id: 55, chapter: "Sam's Story", type: "suit_dlc", slot: "Helmet / Mask", name: "Extended Filter (Sam's Story)", location: "Upstairs armory of the Fire Department, right after acquiring the radiation suits.", tag: "Sam's Story" },
+      { id: 56, chapter: "Sam's Story", type: "suit_dlc", slot: "Helmet / Mask", name: "Armored Glass (Sam's Story)", location: "Naval HQ, inside the first workbench room where the electric spider cutscene triggers.", tag: "Sam's Story" },
+      { id: 57, chapter: "Sam's Story", type: "weapon", slot: "DLC Weapons", name: "Sammy Assault Rifle & Stallion Pistol", location: "Unlocked automatically early in Sam's Story as Sam's signature Vladivostok weapons.", tag: "Story Unlock" },
+      { id: 58, chapter: "Sam's Story", type: "mod", slot: "Sammy Mod", name: "Sammy Burst Fire System & Standard Mag", location: "Same two-story Humanimal building as the NVGs; drop from the 2nd-floor balcony onto wooden planks leading to an upper stairwell.", tag: "Lord of War" },
+      { id: 59, chapter: "Sam's Story", type: "mod", slot: "Sammy Mod", name: "Sammy Semi-Auto System & Sniper Stock", location: "Found on Korzh's rifle (with scope) and in the workbench room once Klim's rebellion starts.", tag: "Lord of War" },
+      { id: 60, chapter: "Sam's Story", type: "mod", slot: "Sammy Mod", name: "Sammy Heavy Stock & High-Capacity Mag", location: "Police station bandit islet in the south; on a corpse aboard a small boat at the dock to the right of the entrance.", tag: "Lord of War" },
+      { id: 61, chapter: "Sam's Story", type: "mod", slot: "Stallion Mod", name: "Stallion Suppressor, Balanced Grip & Reflex Sight", location: "Captain's backup base (3rd floor behind the painting/wardrobe barricade with the Reinforced Helmet); tucked under the pillow on the bed.", tag: "Lord of War" },
+      { id: 62, chapter: "Sam's Story", type: "mod", slot: "Stallion Mod", name: "Stallion High-Capacity Mag", location: "Back room of the outermost building across the lake from the police station (mutant lair where the NVD Amplifier is).", tag: "Lord of War" },
+      { id: 63, chapter: "Sam's Story", type: "mod", slot: "Stallion Mod", name: "Stallion Full-Auto Long Barrel & Heavy Grip", location: "Unfinished Construction Site bandit camp; inside the hidden vault unlocked by pulling the 3 wall levers in order: Right -> Left -> Center.", tag: "Lord of War" }
+    ];
+
+    const STORAGE_KEY = "mex_gear_mods_checklist_v1";
+
+    // App State
+    let state = loadState(); // { obtained: { [id]: boolean }, notes: { [id]: string } }
+    let statusFilter = "all"; // 'all' | 'obtained' | 'remaining'
+    let typeFilter = "all"; // 'all' | 'suit_all' | 'weapon' | 'mod'
+    let chapterFilter = "all"; // 'all' | chapter name
+    let searchQuery = "";
+
+    // DOM References
+    const checklistContainer = document.getElementById("checklistContainer");
+    const emptyState = document.getElementById("emptyState");
+    const completionCount = document.getElementById("completionCount");
+    const completionPercent = document.getElementById("completionPercent");
+    const completionProgressBar = document.getElementById("completionProgressBar");
+    const countMainSuit = document.getElementById("countMainSuit");
+    const countBaseWeapons = document.getElementById("countBaseWeapons");
+    const countWeaponMods = document.getElementById("countWeaponMods");
+    const countDlcSuit = document.getElementById("countDlcSuit");
+    const searchInput = document.getElementById("searchInput");
+    const typeFilters = document.getElementById("typeFilters");
+    const chapterFilters = document.getElementById("chapterFilters");
+    const statusBanner = document.getElementById("statusBanner");
+    const statusBannerText = document.getElementById("statusBannerText");
+    const dismissBannerBtn = document.getElementById("dismissBannerBtn");
+    const copySummaryBtn = document.getElementById("copySummaryBtn");
+    const copySummaryLabel = document.getElementById("copySummaryLabel");
+    const exportJsonBtn = document.getElementById("exportJsonBtn");
+    const importJsonBtn = document.getElementById("importJsonBtn");
+    const importFileInput = document.getElementById("importFileInput");
+    const resetBtn = document.getElementById("resetBtn");
+    const resetModal = document.getElementById("resetModal");
+    const cancelResetBtn = document.getElementById("cancelResetBtn");
+    const confirmResetBtn = document.getElementById("confirmResetBtn");
+
+    function createDefaultState() {
+      return { obtained: {}, notes: {} };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          obtained: parsed && typeof parsed.obtained === "object" && parsed.obtained !== null ? parsed.obtained : {},
+          notes: parsed && typeof parsed.notes === "object" && parsed.notes !== null ? parsed.notes : {}
+        };
+      } catch (err) {
+        return createDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        showBanner("Could not save to localStorage (storage quota or privacy mode).", "error");
+      }
+    }
+
+    function showBanner(message, type = "info") {
+      statusBanner.classList.remove(
+        "hidden",
+        "border-emerald-700/60", "bg-emerald-950/40", "text-emerald-300",
+        "border-red-700/60", "bg-red-950/40", "text-red-300",
+        "border-amber-700/60", "bg-amber-950/40", "text-amber-300"
+      );
+      if (type === "success") {
+        statusBanner.classList.add("border-emerald-700/60", "bg-emerald-950/40", "text-emerald-300");
+      } else if (type === "error") {
+        statusBanner.classList.add("border-red-700/60", "bg-red-950/40", "text-red-300");
+      } else {
+        statusBanner.classList.add("border-amber-700/60", "bg-amber-950/40", "text-amber-300");
+      }
+      statusBannerText.textContent = message;
+    }
+
+    function hideBanner() {
+      statusBanner.classList.add("hidden");
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function getSlotBadgeClasses(type) {
+      switch (type) {
+        case "suit":
+          return "bg-emerald-500/15 text-emerald-300 border-emerald-500/35";
+        case "suit_dlc":
+          return "bg-violet-500/15 text-violet-300 border-violet-500/35";
+        case "weapon":
+          return "bg-sky-500/15 text-sky-300 border-sky-500/35";
+        case "mod":
+          return "bg-amber-500/15 text-amber-300 border-amber-500/35";
+        default:
+          return "bg-metro-card text-metro-muted border-metro-border";
+      }
+    }
+
+    function getTagBadgeClasses(tag) {
+      if (tag === "Key Needed" || tag === "Tripwires") {
+        return "bg-red-950/60 text-red-300 border-red-700/50";
+      }
+      if (tag === "Dressed for Success" || tag === "Lord of War") {
+        return "bg-emerald-950/50 text-emerald-300 border-emerald-700/50";
+      }
+      if (tag === "Rare Mod" || tag === "Night Hunter Stash") {
+        return "bg-orange-950/60 text-orange-300 border-orange-700/50";
+      }
+      return "bg-metro-card text-metro-muted border-metro-border";
+    }
+
+    function toggleItem(id) {
+      state.obtained[id] = !state.obtained[id];
+      saveState();
+      render();
+    }
+
+    function updateNote(id, value) {
+      state.notes[id] = value;
+      saveState();
+    }
+
+    // Build dynamic Type & Chapter filter buttons
+    function renderFilterButtons() {
+      // Types
+      typeFilters.innerHTML = "";
+      TYPE_FILTERS.forEach((opt) => {
+        const active = typeFilter === opt.value;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = opt.label;
+        btn.className = `px-2.5 py-1.5 rounded-lg text-xs font-mono border transition-colors ${
+          active
+            ? "border-amber-500/70 bg-amber-500/15 text-amber-300"
+            : "border-metro-border bg-metro-card text-metro-muted hover:text-white"
+        }`;
+        btn.addEventListener("click", () => {
+          typeFilter = opt.value;
+          renderFilterButtons();
+          render();
+        });
+        typeFilters.appendChild(btn);
+      });
+
+      // Chapters
+      chapterFilters.innerHTML = "";
+      const chapterOptions = [{ label: "All Chapters", value: "all" }].concat(
+        CHAPTER_ORDER.map((ch) => ({ label: ch, value: ch }))
+      );
+
+      chapterOptions.forEach((opt) => {
+        const active = chapterFilter === opt.value;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = opt.label;
+        btn.className = `px-2.5 py-1.5 rounded-lg text-xs font-mono border transition-colors ${
+          active
+            ? "border-amber-500/70 bg-amber-500/15 text-amber-300"
+            : "border-metro-border bg-metro-card text-metro-muted hover:text-white"
+        }`;
+        btn.addEventListener("click", () => {
+          chapterFilter = opt.value;
+          renderFilterButtons();
+          render();
+        });
+        chapterFilters.appendChild(btn);
+      });
+    }
+
+    // Update overall & 4-card breakdown stats dynamically
+    function updateProgress() {
+      const total = GEAR_ITEMS.length;
+      const done = GEAR_ITEMS.filter((i) => Boolean(state.obtained[i.id])).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      completionCount.textContent = `${done} / ${total}`;
+      completionPercent.textContent = `${pct}%`;
+      completionProgressBar.style.width = `${pct}%`;
+
+      const mainSuitTotal = GEAR_ITEMS.filter((i) => i.type === "suit").length;
+      const mainSuitDone = GEAR_ITEMS.filter((i) => i.type === "suit" && state.obtained[i.id]).length;
+      countMainSuit.textContent = `${mainSuitDone} / ${mainSuitTotal}`;
+
+      const weaponsTotal = GEAR_ITEMS.filter((i) => i.type === "weapon").length;
+      const weaponsDone = GEAR_ITEMS.filter((i) => i.type === "weapon" && state.obtained[i.id]).length;
+      countBaseWeapons.textContent = `${weaponsDone} / ${weaponsTotal}`;
+
+      const modsTotal = GEAR_ITEMS.filter((i) => i.type === "mod").length;
+      const modsDone = GEAR_ITEMS.filter((i) => i.type === "mod" && state.obtained[i.id]).length;
+      countWeaponMods.textContent = `${modsDone} / ${modsTotal}`;
+
+      const dlcSuitTotal = GEAR_ITEMS.filter((i) => i.type === "suit_dlc").length;
+      const dlcSuitDone = GEAR_ITEMS.filter((i) => i.type === "suit_dlc" && state.obtained[i.id]).length;
+      countDlcSuit.textContent = `${dlcSuitDone} / ${dlcSuitTotal}`;
+    }
+
+    // Main render
+    function render() {
+      updateProgress();
+      checklistContainer.innerHTML = "";
+
+      const q = searchQuery.trim().toLowerCase();
+      let anyRendered = false;
+
+      CHAPTER_ORDER.forEach((chapterName) => {
+        if (chapterFilter !== "all" && chapterFilter !== chapterName) return;
+
+        const chapterAll = GEAR_ITEMS.filter((i) => i.chapter === chapterName);
+        const chapterObtainedCount = chapterAll.filter((i) => Boolean(state.obtained[i.id])).length;
+
+        const filteredItems = chapterAll.filter((item) => {
+          const isObtained = Boolean(state.obtained[item.id]);
+          if (statusFilter === "obtained" && !isObtained) return false;
+          if (statusFilter === "remaining" && isObtained) return false;
+
+          if (typeFilter === "suit_all" && item.type !== "suit" && item.type !== "suit_dlc") return false;
+          if (typeFilter === "weapon" && item.type !== "weapon") return false;
+          if (typeFilter === "mod" && item.type !== "mod") return false;
+
+          if (q) {
+            const userNote = (state.notes[item.id] || "").toLowerCase();
+            const haystack = `${item.name} ${item.slot} ${item.location} ${item.chapter} ${item.tag || ""} ${userNote}`.toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (filteredItems.length === 0) return;
+        anyRendered = true;
+
+        // Chapter Section Card
+        const section = document.createElement("section");
+        section.className = "bg-metro-panel border border-metro-border rounded-2xl overflow-hidden shadow-lg";
+
+        const allDoneInChapter = chapterObtainedCount === chapterAll.length;
+        const header = document.createElement("div");
+        header.className =
+          "px-5 py-3.5 bg-metro-card/80 border-b border-metro-border flex flex-wrap items-center justify-between gap-2";
+        header.innerHTML = `
+          <h2 class="text-sm sm:text-base font-semibold text-white flex items-center gap-2.5">
+            <span class="w-1.5 h-4 rounded-full ${allDoneInChapter ? "bg-emerald-500" : "bg-amber-500"}"></span>
+            ${escapeHtml(chapterName)}
+          </h2>
+          <span class="font-mono text-xs font-semibold ${allDoneInChapter ? "text-emerald-400" : "text-amber-400"}">
+            ${chapterObtainedCount} / ${chapterAll.length} obtained
+          </span>
+        `;
+        section.appendChild(header);
+
+        // Items List
+        const list = document.createElement("div");
+        list.className = "divide-y divide-metro-border/70";
+
+        filteredItems.forEach((item) => {
+          const isObtained = Boolean(state.obtained[item.id]);
+          const userNote = state.notes[item.id] || "";
+          const hasNote = userNote.trim().length > 0;
+
+          const row = document.createElement("div");
+          row.setAttribute("role", "checkbox");
+          row.setAttribute("aria-checked", String(isObtained));
+          row.tabIndex = 0;
+          row.className = `group px-4 sm:px-5 py-3.5 cursor-pointer transition-colors ${
+            isObtained ? "bg-black/25 hover:bg-black/35" : "hover:bg-white/[0.03]"
+          }`;
+
+          row.addEventListener("click", () => toggleItem(item.id));
+          row.addEventListener("keydown", (e) => {
+            if (e.target.tagName === "INPUT" || e.target.tagName === "BUTTON") return;
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              toggleItem(item.id);
+            }
+          });
+
+          const checkboxHTML = isObtained
+            ? `<div class="mt-0.5 w-5 h-5 rounded-md bg-emerald-500 border border-emerald-400 flex items-center justify-center shrink-0 text-black shadow-sm">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>`
+            : `<div class="mt-0.5 w-5 h-5 rounded-md bg-metro-bg border border-metro-border group-hover:border-amber-500/70 flex items-center justify-center shrink-0 transition-colors"></div>`;
+
+          const tagBadgeHTML = item.tag
+            ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md font-mono text-[11px] border ${getTagBadgeClasses(item.tag)}">
+                ${escapeHtml(item.tag)}
+              </span>`
+            : "";
+
+          row.innerHTML = `
+            <div class="flex items-start gap-3.5">
+              ${checkboxHTML}
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-mono text-xs text-metro-muted">#${String(item.id).padStart(2, "0")}</span>
+                    <span class="text-sm sm:text-[15px] font-medium ${
+                      isObtained ? "line-through text-metro-muted" : "text-zinc-100"
+                    }">
+                      ${escapeHtml(item.name)}
+                    </span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-md font-mono text-[11px] font-medium border ${getSlotBadgeClasses(item.type)}">
+                      ${escapeHtml(item.slot)}
+                    </span>
+                    ${tagBadgeHTML}
+                  </div>
+                  <button
+                    type="button"
+                    data-note-toggle="${item.id}"
+                    class="text-xs font-mono text-metro-muted hover:text-amber-300 transition-colors shrink-0"
+                  >
+                    ${hasNote ? "Edit Note" : "+ Note"}
+                  </button>
+                </div>
+
+                <p class="text-xs sm:text-[13px] mt-1 ${
+                  isObtained ? "text-zinc-600 line-through" : "text-metro-muted"
+                }">
+                  ${escapeHtml(item.location)}
+                </p>
+
+                <div data-note-box="${item.id}" class="${hasNote ? "mt-2.5" : "hidden mt-2.5"}">
+                  <input
+                    type="text"
+                    value="${escapeHtml(userNote)}"
+                    placeholder="Add personal note..."
+                    class="w-full px-3 py-1.5 rounded-xl bg-metro-bg border border-metro-border text-xs sm:text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-amber-500/60"
+                  />
+                </div>
+              </div>
+            </div>
+          `;
+
+          const noteToggle = row.querySelector(`[data-note-toggle="${item.id}"]`);
+          const noteBox = row.querySelector(`[data-note-box="${item.id}"]`);
+          const noteInput = noteBox.querySelector("input");
+
+          noteToggle.addEventListener("click", (e) => {
+            e.stopPropagation();
+            noteBox.classList.toggle("hidden");
+            if (!noteBox.classList.contains("hidden")) {
+              noteInput.focus();
+            }
+          });
+
+          noteInput.addEventListener("click", (e) => e.stopPropagation());
+          noteInput.addEventListener("input", (e) => {
+            updateNote(item.id, e.target.value);
+            noteToggle.textContent = e.target.value.trim().length > 0 ? "Edit Note" : "+ Note";
+          });
+
+          list.appendChild(row);
+        });
+
+        section.appendChild(list);
+        checklistContainer.appendChild(section);
+      });
+
+      emptyState.classList.toggle("hidden", anyRendered);
+    }
+
+    // Copy Summary with clipboard fallback
+    function buildSummaryText() {
+      const done = GEAR_ITEMS.filter((i) => Boolean(state.obtained[i.id])).length;
+      const lines = [`Metro Exodus — Suit, Utility & Weapon Mods Checklist (${done}/${GEAR_ITEMS.length})`];
+      CHAPTER_ORDER.forEach((ch) => {
+        const items = GEAR_ITEMS.filter((i) => i.chapter === ch);
+        const chDone = items.filter((i) => Boolean(state.obtained[i.id])).length;
+        lines.push(`\n[${ch}] (${chDone}/${items.length})`);
+        items.forEach((item) => {
+          const mark = state.obtained[item.id] ? "[x]" : "[ ]";
+          const note = state.notes[item.id] ? ` — Note: ${state.notes[item.id]}` : "";
+          lines.push(`${mark} #${String(item.id).padStart(2, "0")} [${item.slot}] ${item.name}${note}`);
+        });
+      });
+      return lines.join("\n");
+    }
+
+    async function copySummary() {
+      const text = buildSummaryText();
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        }
+      } catch (_) {
+        copied = false;
+      }
+
+      if (!copied) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          copied = document.execCommand("copy");
+        } catch (_) {
+          copied = false;
+        }
+        document.body.removeChild(ta);
+      }
+
+      if (copied) {
+        copySummaryLabel.textContent = "Copied!";
+        showBanner("Gear & mods summary copied to clipboard.", "success");
+        setTimeout(() => {
+          copySummaryLabel.textContent = "Copy Summary";
+        }, 1800);
+      } else {
+        showBanner("Clipboard access blocked by browser. Try Export JSON instead.", "error");
+      }
+    }
+
+    // Export JSON
+    function exportJson() {
+      const payload = {
+        app: STORAGE_KEY,
+        exportedAt: new Date().toISOString(),
+        obtainedCount: GEAR_ITEMS.filter((i) => Boolean(state.obtained[i.id])).length,
+        totalCount: GEAR_ITEMS.length,
+        state
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "mex-gear-mods-checklist.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showBanner("Exported mex-gear-mods-checklist.json.", "success");
+    }
+
+    // Import JSON
+    function handleImportFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          const source = parsed.state && typeof parsed.state === "object" ? parsed.state : parsed;
+          const nextObtained = {};
+          const nextNotes = {};
+
+          GEAR_ITEMS.forEach((item) => {
+            if (source.obtained && typeof source.obtained[item.id] === "boolean") {
+              nextObtained[item.id] = source.obtained[item.id];
+            }
+            if (source.notes && typeof source.notes[item.id] === "string") {
+              nextNotes[item.id] = source.notes[item.id];
+            }
+          });
+
+          state = { obtained: nextObtained, notes: nextNotes };
+          saveState();
+          render();
+          showBanner("Imported gear & mods checklist progress successfully.", "success");
+        } catch (err) {
+          showBanner("Invalid JSON file. Could not import checklist.", "error");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Event Listeners: Status Filter
+    document.querySelectorAll(".status-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        statusFilter = btn.dataset.status;
+        document.querySelectorAll(".status-btn").forEach((b) => {
+          const active = b.dataset.status === statusFilter;
+          b.className = `status-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors ${
+            active ? "bg-amber-500 text-black" : "text-metro-muted hover:text-white"
+          }`;
+        });
+        render();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      render();
+    });
+
+    dismissBannerBtn.addEventListener("click", hideBanner);
+    copySummaryBtn.addEventListener("click", copySummary);
+    exportJsonBtn.addEventListener("click", exportJson);
+    importJsonBtn.addEventListener("click", () => importFileInput.click());
+    importFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      handleImportFile(file);
+      e.target.value = "";
+    });
+
+    resetBtn.addEventListener("click", () => resetModal.classList.remove("hidden"));
+    cancelResetBtn.addEventListener("click", () => resetModal.classList.add("hidden"));
+    confirmResetBtn.addEventListener("click", () => {
+      state = createDefaultState();
+      saveState();
+      resetModal.classList.add("hidden");
+      render();
+      showBanner("Gear & mods checklist reset.", "info");
+    });
+    resetModal.addEventListener("click", (e) => {
+      if (e.target === resetModal) resetModal.classList.add("hidden");
+    });
+
+    // Initialize
+    renderFilterButtons();
+    render();
+  </script>
+</body>
+</html>

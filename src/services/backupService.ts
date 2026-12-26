@@ -20,7 +20,9 @@ export const ALL_ITEM_CATEGORIES: ItemCategory[] = [
   'diary',
   'postcard',
   'sheet_music',
+  'night_hunter_stash',
   'side_item',
+  'base_weapon',
   'weapon_upgrade',
   'suit_upgrade',
 ];
@@ -78,6 +80,11 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
 function isBooleanRecord(value: unknown): value is Record<string, boolean> {
   if (!isPlainObject(value)) return false;
   return Object.values(value).every((v) => typeof v === 'boolean');
+}
+
+function isStringRecord(value: unknown): value is Record<string, string> {
+  if (!isPlainObject(value)) return false;
+  return Object.values(value).every((v) => typeof v === 'string');
 }
 
 function countTrue(record: Record<string, boolean>): number {
@@ -256,6 +263,12 @@ export function validateProgressBackup(rawText: string): BackupValidationResult 
         error: `Profile "${rawProfile.name}" has an invalid "obtainedItems" map (expected boolean values).`,
       };
     }
+    if (rawProfile.itemNotes !== undefined && !isStringRecord(rawProfile.itemNotes)) {
+      return {
+        ok: false,
+        error: `Profile "${rawProfile.name}" has an invalid "itemNotes" map (expected string values).`,
+      };
+    }
 
     validatedProfiles[key] = {
       id: rawProfile.id,
@@ -264,6 +277,7 @@ export function validateProgressBackup(rawText: string): BackupValidationResult 
       isNewGamePlus: rawProfile.isNewGamePlus,
       createdAt: rawProfile.createdAt,
       obtainedItems: { ...rawProfile.obtainedItems },
+      itemNotes: rawProfile.itemNotes ? { ...rawProfile.itemNotes } : {},
     };
   }
 

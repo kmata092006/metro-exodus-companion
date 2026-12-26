@@ -14,6 +14,27 @@ export interface ObtainablesStats {
   byChapter: Record<string, CompletionStat>;
 }
 
+export interface ObtainablesGroupStats {
+  collectibles: CompletionStat;
+  gearMods: CompletionStat;
+}
+
+export interface CollectiblesBreakdown {
+  overall: CompletionStat;
+  diaries: CompletionStat;
+  postcards: CompletionStat;
+  sheetMusic: CompletionStat;
+  stashesCrew: CompletionStat;
+}
+
+export interface GearModsBreakdown {
+  overall: CompletionStat;
+  mainSuit: CompletionStat;
+  baseWeapons: CompletionStat;
+  weaponMods: CompletionStat;
+  dlcSuit: CompletionStat;
+}
+
 export interface AchievementsStats {
   overall: CompletionStat;
   base: CompletionStat;
@@ -23,6 +44,20 @@ export interface AchievementsStats {
 const CHAPTER_SEGMENT_MAP: Record<string, GameSegment> = Object.fromEntries(
   CHAPTERS.map((chapter) => [chapter.id, chapter.segment]),
 );
+
+export const COLLECTIBLE_CATEGORIES = new Set<string>([
+  'diary',
+  'postcard',
+  'sheet_music',
+  'night_hunter_stash',
+  'side_item',
+]);
+
+export const GEAR_MOD_CATEGORIES = new Set<string>([
+  'suit_upgrade',
+  'base_weapon',
+  'weapon_upgrade',
+]);
 
 export function computePercent(completed: number, total: number): number {
   if (total <= 0) return 0;
@@ -92,20 +127,6 @@ export function computeObtainablesStats(
   };
 }
 
-export interface ObtainablesGroupStats {
-  collectibles: CompletionStat;
-  gearMods: CompletionStat;
-}
-
-const COLLECTIBLE_CATEGORIES = new Set<string>([
-  'diary',
-  'postcard',
-  'sheet_music',
-  'side_item',
-]);
-
-const GEAR_MOD_CATEGORIES = new Set<string>(['suit_upgrade', 'weapon_upgrade']);
-
 export function computeObtainablesGroupCounts(
   obtainedItems: Record<string, boolean>,
 ): ObtainablesGroupStats {
@@ -116,10 +137,10 @@ export function computeObtainablesGroupCounts(
 
   for (const item of ITEMS) {
     const obtained = Boolean(obtainedItems[item.id]);
-    if (COLLECTIBLE_CATEGORIES.has(item.category)) {
+    if (item.checklistGroup === 'collectibles') {
       collectiblesTotal++;
       if (obtained) collectiblesCompleted++;
-    } else if (GEAR_MOD_CATEGORIES.has(item.category)) {
+    } else {
       gearTotal++;
       if (obtained) gearCompleted++;
     }
@@ -128,6 +149,102 @@ export function computeObtainablesGroupCounts(
   return {
     collectibles: makeStat(collectiblesCompleted, collectiblesTotal),
     gearMods: makeStat(gearCompleted, gearTotal),
+  };
+}
+
+export function computeCollectiblesBreakdown(
+  obtainedItems: Record<string, boolean>,
+): CollectiblesBreakdown {
+  let overallDone = 0;
+  let overallTotal = 0;
+  let diariesDone = 0;
+  let diariesTotal = 0;
+  let postcardsDone = 0;
+  let postcardsTotal = 0;
+  let sheetDone = 0;
+  let sheetTotal = 0;
+  let stashCrewDone = 0;
+  let stashCrewTotal = 0;
+
+  for (const item of ITEMS) {
+    if (item.checklistGroup !== 'collectibles') continue;
+    const obtained = Boolean(obtainedItems[item.id]);
+    overallTotal++;
+    if (obtained) overallDone++;
+
+    switch (item.category) {
+      case 'diary':
+        diariesTotal++;
+        if (obtained) diariesDone++;
+        break;
+      case 'postcard':
+        postcardsTotal++;
+        if (obtained) postcardsDone++;
+        break;
+      case 'sheet_music':
+        sheetTotal++;
+        if (obtained) sheetDone++;
+        break;
+      case 'night_hunter_stash':
+      case 'side_item':
+        stashCrewTotal++;
+        if (obtained) stashCrewDone++;
+        break;
+    }
+  }
+
+  return {
+    overall: makeStat(overallDone, overallTotal),
+    diaries: makeStat(diariesDone, diariesTotal),
+    postcards: makeStat(postcardsDone, postcardsTotal),
+    sheetMusic: makeStat(sheetDone, sheetTotal),
+    stashesCrew: makeStat(stashCrewDone, stashCrewTotal),
+  };
+}
+
+export function computeGearModsBreakdown(
+  obtainedItems: Record<string, boolean>,
+): GearModsBreakdown {
+  let overallDone = 0;
+  let overallTotal = 0;
+  let mainSuitDone = 0;
+  let mainSuitTotal = 0;
+  let baseWeaponsDone = 0;
+  let baseWeaponsTotal = 0;
+  let weaponModsDone = 0;
+  let weaponModsTotal = 0;
+  let dlcSuitDone = 0;
+  let dlcSuitTotal = 0;
+
+  for (const item of ITEMS) {
+    if (item.checklistGroup !== 'gear-mods') continue;
+    const obtained = Boolean(obtainedItems[item.id]);
+    overallTotal++;
+    if (obtained) overallDone++;
+
+    if (item.category === 'suit_upgrade') {
+      if (item.chapterId === 'sams-story') {
+        dlcSuitTotal++;
+        if (obtained) dlcSuitDone++;
+      } else {
+        mainSuitTotal++;
+        if (obtained) mainSuitDone++;
+      }
+    } else if (item.category === 'base_weapon') {
+      baseWeaponsTotal++;
+      if (obtained) baseWeaponsDone++;
+    } else if (item.category === 'weapon_upgrade') {
+      weaponModsTotal++;
+      if (obtained) weaponModsDone++;
+    }
+  }
+
+  return {
+    overall: makeStat(overallDone, overallTotal),
+    mainSuit: makeStat(mainSuitDone, mainSuitTotal),
+    baseWeapons: makeStat(baseWeaponsDone, baseWeaponsTotal),
+    weaponMods: makeStat(weaponModsDone, weaponModsTotal),
+    dlcSuit: makeStat(dlcSuitDone, dlcSuitTotal),
   };
 }
 

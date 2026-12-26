@@ -9,8 +9,27 @@ const ICONS_DIR = join(PUBLIC_DIR, 'assets', 'icons');
 
 const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
 const VALID_SEGMENTS = new Set(['base', 'dlc']);
-const VALID_ITEM_CATS = new Set(['diary', 'postcard', 'sheet_music', 'side_item', 'weapon_upgrade', 'suit_upgrade']);
-const VALID_POI_CATS = new Set(['safehouse', 'craft_bench', 'rowboat', 'motorboat', 'bandit_camp', 'mutant_nest', 'wolf_den', 'bonfire']);
+const VALID_ITEM_CATS = new Set([
+  'diary',
+  'postcard',
+  'sheet_music',
+  'night_hunter_stash',
+  'side_item',
+  'base_weapon',
+  'weapon_upgrade',
+  'suit_upgrade',
+]);
+const VALID_GROUPS = new Set(['collectibles', 'gear-mods']);
+const VALID_POI_CATS = new Set([
+  'safehouse',
+  'craft_bench',
+  'rowboat',
+  'motorboat',
+  'bandit_camp',
+  'mutant_nest',
+  'wolf_den',
+  'bonfire',
+]);
 
 const EXPECTED_ICONS = [
   'safehouse.png',
@@ -85,7 +104,6 @@ for (const c of chapters) {
 // Load all map JSONs
 const mapFiles = readdirSync(MAPS_DATA_DIR).filter((f) => f.endsWith('.json')).sort();
 const mapById = new Map();
-const mapByChapterId = new Map();
 const pinById = new Map();
 let totalPins = 0;
 let bundledPins = 0;
@@ -100,8 +118,7 @@ for (const f of mapFiles) {
     fail(`Map ${m.id} bounds ${JSON.stringify(m.bounds)} != ${JSON.stringify(expectedBounds)}`);
   }
 
-  const assetAbs = join(PUBLIC_DIR, m.imagePath.replace(/^\//, ''));
-  assertValidPng(assetAbs, `map ${m.imagePath}`);
+  assertValidPng(join(PUBLIC_DIR, m.imagePath.replace(/^\//, '')), `map ${m.imagePath}`);
 
   const localPoiIds = new Set();
   for (const poi of m.pois) {
@@ -127,10 +144,8 @@ for (const f of mapFiles) {
   }
 
   mapById.set(m.id, m);
-  mapByChapterId.set(m.chapterId, m);
 }
 
-// Check every chapter with hasMap: true matches a map file
 for (const c of chapters) {
   if (c.hasMap) {
     if (!c.mapId || !mapById.has(c.mapId)) fail(`Chapter ${c.id} hasMap=true but mapId=${c.mapId} missing`);
@@ -141,12 +156,18 @@ for (const c of chapters) {
 
 // Items validation
 const itemById = new Map();
-let linearItems = 0;
 let mappedItems = 0;
+let unpinnedItems = 0;
+let collectiblesCount = 0;
+let gearModsCount = 0;
+
 for (const it of items) {
   if (itemById.has(it.id)) fail(`Duplicate item id: ${it.id}`);
   if (!chapterById.has(it.chapterId)) fail(`Item ${it.id} has unknown chapterId: ${it.chapterId}`);
   if (!VALID_ITEM_CATS.has(it.category)) fail(`Invalid item category: ${it.id} -> ${it.category}`);
+  if (!VALID_GROUPS.has(it.checklistGroup)) fail(`Invalid checklistGroup: ${it.id} -> ${it.checklistGroup}`);
+  if (it.checklistGroup === 'collectibles') collectiblesCount++;
+  else gearModsCount++;
   itemById.set(it.id, it);
 
   if (it.pinId) {
@@ -163,12 +184,13 @@ for (const it of items) {
       }
     }
   } else {
-    linearItems++;
-    if (mapByChapterId.has(it.chapterId)) {
-      fail(`Item ${it.id} belongs to mapped chapter ${it.chapterId} but is missing pinId`);
-    }
+    unpinnedItems++;
   }
 }
+
+if (collectiblesCount !== 132) fail(`Expected 132 collectibles, found ${collectiblesCount}`);
+if (gearModsCount !== 63) fail(`Expected 63 gear-mods, found ${gearModsCount}`);
+if (items.length !== 195) fail(`Expected 195 total items, found ${items.length}`);
 
 // Reverse check: every pin.itemIds entry exists and matches chapter
 for (const { pin, map } of pinById.values()) {
@@ -195,11 +217,9 @@ for (const a of achievements) {
   else dlcAch++;
 }
 
-// Icons validation
 for (const iconName of EXPECTED_ICONS) {
   assertValidPng(join(ICONS_DIR, iconName), `icon /assets/icons/${iconName}`);
 }
-
 const allIconFiles = readdirSync(ICONS_DIR).filter((f) => f.endsWith('.png'));
 
 if (errors.length > 0) {
@@ -208,9 +228,10 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log('=== PHASE 1 DATA INTEGRITY PASSED ===');
+console.log('=== PHASE 3 DATA INTEGRITY PASSED ===');
 console.log(`Chapters:     ${chapters.length} (${chapters.filter((c) => c.hasMap).length} mapped, ${chapters.filter((c) => !c.hasMap).length} linear)`);
-console.log(`Items:        ${items.length} (${mappedItems} mapped, ${linearItems} linear)`);
+console.log(`Items:        ${items.length} (${collectiblesCount} collectibles, ${gearModsCount} gear-mods)`);
+console.log(`Pin Links:    ${mappedItems} mapped, ${unpinnedItems} unpinned/linear`);
 console.log(`Map Pins:     ${totalPins} (${bundledPins} bundled multi-item pins)`);
 console.log(`Map POIs:     ${totalPois} (strictly map-only)`);
 console.log(`Achievements: ${achievements.length} (${baseAch} base, ${dlcAch} dlc)`);
@@ -220,16 +241,11 @@ console.log(`Icon PNGs:    ${allIconFiles.length} valid local PNGs`);
 console.log('\n--- Per-Map Breakdown ---');
 for (const m of mapById.values()) {
   const chItems = items.filter((i) => i.chapterId === m.chapterId).length;
-  console.log(`  ${m.id.padEnd(14)} bounds=${m.bounds.join('x').padEnd(9)} pins=${String(m.pins.length).padStart(2)} pois=${String(m.pois.length).padStart(2)} items=${String(chItems).padStart(2)}`);
+  const chPinned = items.filter((i) => i.chapterId === m.chapterId && i.pinId).length;
+  console.log(`  ${m.id.padEnd(14)} bounds=${m.bounds.join('x').padEnd(9)} pins=${String(m.pins.length).padStart(2)} pois=${String(m.pois.length).padStart(2)} items=${String(chItems).padStart(2)} (${chPinned} pinned)`);
 }
 
 console.log('\n--- Item Breakdown by Category ---');
 for (const cat of VALID_ITEM_CATS) {
-  console.log(`  ${cat.padEnd(15)} ${items.filter((i) => i.category === cat).length}`);
-}
-
-console.log('\n--- Linear Chapter Breakdown ---');
-for (const c of chapters.filter((x) => !x.hasMap)) {
-  const cnt = items.filter((i) => i.chapterId === c.id).length;
-  if (cnt > 0) console.log(`  ${c.id.padEnd(18)} ${cnt}`);
+  console.log(`  ${cat.padEnd(20)} ${items.filter((i) => i.category === cat).length}`);
 }

@@ -14,320 +14,308 @@
       "x": 229.3,
       "y": 135.4,
       "category": "diary",
-      "title": "Diary #45",
-      "description": "Collectible diary entry located in The Taiga (Wiki pin #45).",
+      "title": "Note on a Crossbow Bolt",
       "itemIds": [
-        "taiga-diary-45"
-      ]
+        "col-063"
+      ],
+      "description": "Open wooden gate straight past Lenin statue; shot into left gate post as you approach (reload if bugged)."
     },
     {
       "id": "taiga-pin-10",
       "x": 411.87,
       "y": 101.7,
       "category": "diary",
-      "title": "Diary #46",
-      "description": "Collectible diary entry located in The Taiga (Wiki pin #46).",
+      "title": "Unsent Letter",
       "itemIds": [
-        "taiga-diary-46"
-      ]
+        "col-064"
+      ],
+      "description": "Children's camp right past giant Lenin statue; enter blue classroom on right, on desk ahead."
     },
     {
       "id": "taiga-pin-13",
       "x": 454.59,
       "y": 127.28,
       "category": "diary",
-      "title": "Diary #47",
-      "description": "Collectible diary entry located in The Taiga (Wiki pin #47).",
+      "title": "Little Kid's Note",
       "itemIds": [
-        "taiga-diary-47"
-      ]
+        "col-066"
+      ],
+      "description": "Across ruined bridge in Pioneer camp; right-hand classroom, on drawer beside teddy bear."
     },
     {
       "id": "taiga-pin-14",
       "x": 538.59,
       "y": 208.18,
       "category": "diary",
-      "title": "Diary #48",
-      "description": "Collectible diary entry located in The Taiga (Wiki pin #48).",
+      "title": "Solemn Oath",
       "itemIds": [
-        "taiga-diary-48"
-      ]
+        "col-067"
+      ],
+      "description": "Top of zipline lookout tower in same Pioneer camp; on crate beside zipline."
     },
     {
       "id": "taiga-pin-15",
       "x": 662.88,
       "y": 343.1,
       "category": "diary",
-      "title": "Diary #49",
-      "description": "Collectible diary entry located in The Taiga (Wiki pin #49).",
+      "title": "Dusty Diary",
       "itemIds": [
-        "taiga-diary-49"
-      ]
+        "col-068"
+      ],
+      "description": "After zipline and bear-vs-wolves cutscene; keep left up path to treehouse, on crate by fire."
     },
     {
       "id": "taiga-pin-16",
       "x": 625.38,
       "y": 468.06,
       "category": "diary",
-      "title": "Diary #50",
-      "description": "Collectible diary entry located in The Taiga (Wiki pin #50).",
+      "title": "Alchemist's Log",
       "itemIds": [
-        "taiga-diary-50"
-      ]
+        "col-069"
+      ],
+      "description": "Cross bridge and zipline from treehouse; inside small hut on bed."
     },
     {
       "id": "taiga-pin-17",
       "x": 869.95,
       "y": 342.49,
       "category": "diary",
-      "title": "Diary #51",
-      "description": "Collectible diary entry located in The Taiga (Wiki pin #51).",
+      "title": "Lost Diary",
       "itemIds": [
-        "taiga-diary-51"
-      ]
+        "col-070"
+      ],
+      "description": "Zipline back to treehouse, climb down and go down path right to shoreline hut; straight ahead inside."
     },
     {
       "id": "taiga-pin-18",
       "x": 730.42,
       "y": 452.99,
       "category": "diary",
-      "title": "Diary #52",
-      "description": "Collectible diary entry located in The Taiga (Wiki pin #52).",
+      "title": "Dusty Notebook",
       "itemIds": [
-        "taiga-diary-52"
-      ]
+        "col-071"
+      ],
+      "description": "Directly across path opposite shoreline hut; inside small cliff opening room in plain sight."
     },
     {
       "id": "taiga-pin-19",
       "x": 759.43,
       "y": 554.49,
       "category": "diary",
-      "title": "Diary #53",
-      "description": "Collectible diary entry located in The Taiga (Wiki pin #53).",
+      "title": "Calligraphic Note",
       "itemIds": [
-        "taiga-diary-53"
-      ]
+        "col-072"
+      ],
+      "description": "After recovering backpack and hiding under tree; head forward then left to standalone wooden lodge, on table."
     },
     {
       "id": "taiga-pin-20",
       "x": 555.44,
       "y": 690.88,
       "category": "diary",
-      "title": "Diary #54",
-      "description": "Collectible diary entry located in The Taiga (Wiki pin #54).",
+      "title": "Scribbled Note",
       "itemIds": [
-        "taiga-diary-54"
-      ]
+        "col-073"
+      ],
+      "description": "Main bandit camp; large lodge on right side of camp by bonfire, on long dining table by candle."
     },
     {
       "id": "taiga-pin-21",
       "x": 729.74,
       "y": 960.08,
       "category": "diary",
-      "title": "Diary #55",
-      "description": "Collectible diary entry located in The Taiga (Wiki pin #55).",
+      "title": "Worn-Out Letter",
       "itemIds": [
-        "taiga-diary-55"
-      ]
+        "col-074"
+      ],
+      "description": "Zipline out of bandit camp into cave ahead on right; immediately to right at cave entrance."
     },
     {
       "id": "taiga-pin-22",
       "x": 817.71,
       "y": 840.8,
       "category": "diary",
-      "title": "Diary #56",
-      "description": "Collectible diary entry located in The Taiga (Wiki pin #56).",
+      "title": "Crumpled Note",
       "itemIds": [
-        "taiga-diary-56"
-      ]
+        "col-075"
+      ],
+      "description": "Deeper inside same cave; beside corpse in plain sight."
     },
     {
       "id": "taiga-pin-23",
       "x": 1015.03,
       "y": 785.69,
       "category": "diary",
-      "title": "Diary #57",
-      "description": "Collectible diary entry located in The Taiga (Wiki pin #57).",
+      "title": "Dirty Diary",
       "itemIds": [
-        "taiga-diary-57"
-      ]
+        "col-077"
+      ],
+      "description": "Past digger out of camp, follow path right to dock waterfront; on table next to corpse with axe."
     },
     {
       "id": "taiga-pin-24",
       "x": 801.48,
       "y": 970.01,
       "category": "diary",
-      "title": "Diary #58",
-      "description": "Collectible diary entry located in The Taiga (Wiki pin #58).",
+      "title": "Hunter's Note",
       "itemIds": [
-        "taiga-diary-58"
-      ]
+        "col-078"
+      ],
+      "description": "Backtrack to big squeeze-through gates leading to graveyard/church; next to corpse right of gate."
     },
     {
       "id": "taiga-pin-25",
       "x": 959.91,
       "y": 1047.66,
       "category": "diary",
-      "title": "Diary #59",
-      "description": "Collectible diary entry located in The Taiga (Wiki pin #59).",
+      "title": "Weathered Note",
       "itemIds": [
-        "taiga-diary-59"
-      ]
+        "col-079"
+      ],
+      "description": "After fighting Bear and meeting Olga at church; upper path past billboard into gazebo by zipline, on pillow to left."
     },
     {
       "id": "taiga-pin-26",
       "x": 698.04,
       "y": 1242.46,
       "category": "diary",
-      "title": "Diary #60",
-      "description": "Collectible diary entry located in The Taiga (Wiki pin #60).",
+      "title": "Folded Note",
       "itemIds": [
-        "taiga-diary-60"
-      ]
+        "col-080"
+      ],
+      "description": "Swamp pirate camp; dock boat below gate-lever building, enter ground-floor room on left, on table."
     },
     {
       "id": "taiga-pin-27",
       "x": 721.25,
       "y": 1664.23,
       "category": "diary",
-      "title": "Diary #61",
-      "description": "Collectible diary entry located in The Taiga (Wiki pin #61).",
+      "title": "Blood-Soaked Letter",
       "itemIds": [
-        "taiga-diary-61"
-      ]
+        "col-082"
+      ],
+      "description": "Spider-infested hydro building; after turning on generator power, through red doors beside corpse on floor."
     },
     {
       "id": "taiga-pin-28",
       "x": 854.24,
       "y": 1624.24,
       "category": "diary",
-      "title": "Diary #62",
-      "description": "Collectible diary entry located in The Taiga (Wiki pin #62).",
+      "title": "Unfinished Letter",
       "itemIds": [
-        "taiga-diary-62"
-      ]
+        "col-083"
+      ],
+      "description": "Ruined village after reuniting with Alyosha; enter 2nd house on right before green truck, on table ahead."
     },
     {
       "id": "taiga-pin-12",
       "x": 243.76,
       "y": 97.76,
       "category": "postcard",
-      "title": "Postcard #15",
-      "description": "Collectible postcard #15 located in The Taiga.",
+      "title": "Postcard 15",
       "itemIds": [
-        "taiga-postcard-15"
-      ]
+        "col-062"
+      ],
+      "description": "Start of chapter after taking Helsing crossbow; enter cabin to right, back room on mirror above dresser."
     },
     {
       "id": "taiga-pin-30",
       "x": 382.88,
       "y": 131.34,
       "category": "postcard",
-      "title": "Postcard #16",
-      "description": "Collectible postcard #16 located in The Taiga.",
+      "title": "Postcard 16",
       "itemIds": [
-        "taiga-postcard-16"
-      ]
+        "col-065"
+      ],
+      "description": "Drop off bridge where Pioneers warn you; hug left through fence hole into building, right side of bookcase by corpse."
     },
     {
       "id": "taiga-pin-31",
       "x": 862.14,
       "y": 881,
       "category": "postcard",
-      "title": "Postcard #17",
-      "description": "Collectible postcard #17 located in The Taiga.",
+      "title": "Postcard 17",
       "itemIds": [
-        "taiga-postcard-17"
-      ]
+        "col-076"
+      ],
+      "description": "Bandit village exiting cave; house left of yellow digger, on wall left of kneeling captive/bandit."
     },
     {
       "id": "taiga-pin-32",
       "x": 678.96,
       "y": 1454.58,
       "category": "postcard",
-      "title": "Postcard #18",
-      "description": "Collectible postcard #18 located in The Taiga.",
+      "title": "Postcard 18",
       "itemIds": [
-        "taiga-postcard-18"
-      ]
+        "col-081"
+      ],
+      "description": "Inside Admiral's room during story (tea party); pinned on wall to the right."
     },
     {
       "id": "taiga-pin-33",
       "x": 872.14,
       "y": 1619.17,
       "category": "postcard",
-      "title": "Postcard #19",
-      "description": "Collectible postcard #19 located in The Taiga.",
+      "title": "Postcard 19",
       "itemIds": [
-        "taiga-postcard-19"
-      ]
-    },
-    {
-      "id": "taiga-pin-29",
-      "x": 409.01,
-      "y": 144.94,
-      "category": "suit_upgrade",
-      "title": "Night Vision Goggles",
-      "description": "In the basement where Artyom needs to wear a gas mask. It's on a shelf guarded by a snake.",
-      "itemIds": [
-        "taiga-suit-nvg"
-      ]
+        "col-084"
+      ],
+      "description": "Same house as Unfinished Letter; step into small room on left and turn around, on wall to right."
     },
     {
       "id": "taiga-pin-helsing-base",
       "x": 295,
       "y": 135,
-      "category": "weapon_upgrade",
+      "category": "base_weapon",
       "title": "Helsing Crossbow",
-      "description": "Strapped to the back of the statue outdoors right at the start of The Taiga after the railcar crash. (Estimated map coordinate)",
       "itemIds": [
-        "taiga-mod-helsing-crossbow"
-      ]
+        "gear-40"
+      ],
+      "description": "Story-unlocked right at the start of The Taiga (equips in your 3rd Special slot). (Estimated map coordinate)"
     },
     {
-      "id": "taiga-pin-helsing-heavy-stock",
+      "id": "taiga-pin-helsing-compound",
       "x": 485,
       "y": 225,
       "category": "weapon_upgrade",
-      "title": "Helsing Heavy Stock & Forend",
-      "description": "Scavenged in the Pioneer camp shed/workshop area near the school. (Estimated map coordinate)",
+      "title": "Helsing Compound Bow",
       "itemIds": [
-        "taiga-mod-helsing-heavy-stock"
-      ]
-    },
-    {
-      "id": "taiga-pin-helsing-8bolt-mag",
-      "x": 640,
-      "y": 745,
-      "category": "weapon_upgrade",
-      "title": "Helsing 8-Bolt Magazine",
-      "description": "High-capacity 8-bolt magazine found on a stashed Helsing along the Pioneer outpost / cemetery approach. (Estimated map coordinate)",
-      "itemIds": [
-        "taiga-mod-helsing-8bolt-mag"
-      ]
+        "gear-41"
+      ],
+      "description": "Cave with a fire-pit behind the Forest Court (follow the creek), or hanging next to the workbench on the top floor of the Forest Court two-story building. (Estimated map coordinate)"
     },
     {
       "id": "taiga-pin-helsing-twin-bow",
       "x": 755,
       "y": 1160,
       "category": "weapon_upgrade",
-      "title": "Helsing Twin Bow System",
-      "description": "Pulley twin-bow mechanism found north of the pirate swamp camp in an elevated shack reached via zipline (or near the swamp gazebo). (Estimated map coordinate)",
+      "title": "Helsing Twin Bow",
       "itemIds": [
-        "taiga-mod-helsing-twin-bow"
-      ]
+        "gear-42"
+      ],
+      "description": "Catacombs underneath the church bell tower; descend the rope ladder after meeting Olga and enter the southwest doorway (on a barrel). (Estimated map coordinate)"
     },
     {
-      "id": "taiga-pin-pirate-watchtower",
+      "id": "taiga-pin-helsing-8bolt",
+      "x": 640,
+      "y": 745,
+      "category": "weapon_upgrade",
+      "title": "Helsing 8-Bolt Extended Mag & Explosive Bolts",
+      "itemIds": [
+        "gear-43"
+      ],
+      "description": "Pirate/Pioneer weapon stashes and next to a dead pirate on the abandoned lumber mill scaffolding (reached via tree zip-line). (Estimated map coordinate)"
+    },
+    {
+      "id": "taiga-pin-helsing-heavy-stock",
       "x": 785,
       "y": 1525,
       "category": "weapon_upgrade",
-      "title": "Pirate Watchtower Rifle Cache",
-      "description": "Pirate watchtower overlooking the forest approach holding upgraded Valve and Kalash attachments. (Estimated map coordinate)",
+      "title": "Helsing Heavy Stock",
       "itemIds": [
-        "taiga-mod-valve-watchtower",
-        "taiga-mod-kalash-watchtower"
-      ]
+        "gear-44"
+      ],
+      "description": "On shelving inside the northwest storehouse of the abandoned lumber mill (also carried by select Forest Court guards). (Estimated map coordinate)"
     }
   ],
   "pois": [

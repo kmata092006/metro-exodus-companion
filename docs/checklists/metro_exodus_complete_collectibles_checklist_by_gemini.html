@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metro Exodus — Complete Collectibles Checklist</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            metro: {
+              bg: '#0c0d0f',
+              panel: '#141619',
+              card: '#1a1d21',
+              border: '#2a2f36',
+              amber: '#f59e0b',
+              amberGlow: '#fbbf24',
+              rust: '#b45309',
+              muted: '#8b949e',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0c0d0f;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(245, 158, 11, 0.06), transparent 35%),
+        radial-gradient(circle at 85% 10%, rgba(180, 83, 9, 0.05), transparent 30%);
+      color: #e6edf3;
+    }
+
+    /* Subtle Nixie-tube glow for primary counters */
+    .nixie-glow {
+      text-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+    }
+
+    /* Custom dark industrial scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0c0d0f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a2f36;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3d444d;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+  <!-- Main Container -->
+  <div class="w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex-1">
+    <!-- Top Header / HUD Panel -->
+    <header class="bg-metro-panel border border-metro-border rounded-2xl p-5 sm:p-6 shadow-2xl mb-6">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+            <span class="font-mono text-xs uppercase tracking-widest text-amber-500/90 font-semibold">
+              METRO EXODUS • MAIN STORY &amp; DLCS
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+            Complete Collectibles Checklist
+          </h1>
+          <p class="text-sm text-metro-muted mt-1">
+            All 132 Diaries, Postcards, Sheet Music, Night Hunter Stashes &amp; Crew Items. Progress and notes auto-save in your browser.
+          </p>
+        </div>
+
+        <!-- Action Toolbar -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="copySummaryBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl border border-metro-border bg-metro-card hover:bg-white/[0.06] text-zinc-200 text-xs font-mono font-medium uppercase tracking-wider transition-colors flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="copySummaryLabel">Copy Summary</span>
+          </button>
+
+          <button
+            id="exportJsonBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl border border-metro-border bg-metro-card hover:bg-white/[0.06] text-zinc-200 text-xs font-mono font-medium uppercase tracking-wider transition-colors flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Export JSON
+          </button>
+
+          <button
+            id="importJsonBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl border border-metro-border bg-metro-card hover:bg-white/[0.06] text-zinc-200 text-xs font-mono font-medium uppercase tracking-wider transition-colors flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            Import JSON
+          </button>
+          <input id="importFileInput" type="file" accept="application/json,.json" class="hidden" />
+
+          <button
+            id="resetBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl border border-red-900/60 bg-red-950/30 hover:bg-red-900/40 text-red-300 text-xs font-mono font-medium uppercase tracking-wider transition-colors flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Reset All
+          </button>
+        </div>
+      </div>
+
+      <!-- Overall Progress Bar Panel -->
+      <div class="bg-metro-card border border-metro-border rounded-xl p-4 mt-5">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <span class="text-xs font-mono uppercase tracking-wider text-metro-muted">
+            Overall Collectibles Obtained
+          </span>
+          <div class="flex items-baseline gap-3">
+            <span id="completionPercent" class="font-mono text-sm font-semibold text-emerald-400">
+              0%
+            </span>
+            <span id="completionCount" class="font-mono text-xl font-bold text-amber-400 nixie-glow">
+              0 / 132
+            </span>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-black/50 rounded-full overflow-hidden border border-metro-border/70">
+          <div
+            id="completionProgressBar"
+            class="h-full bg-gradient-to-r from-amber-600 via-amber-400 to-emerald-400 rounded-full transition-all duration-300"
+            style="width: 0%"
+          ></div>
+        </div>
+      </div>
+
+      <!-- 4-Card Breakdown Row -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-3">
+        <div class="bg-metro-card border border-metro-border rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <span class="text-xs font-mono text-amber-300/90">Diaries</span>
+          <span id="countDiaries" class="font-mono text-sm font-bold text-white">0 / 91</span>
+        </div>
+        <div class="bg-metro-card border border-metro-border rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <span class="text-xs font-mono text-sky-300/90">Postcards</span>
+          <span id="countPostcards" class="font-mono text-sm font-bold text-white">0 / 21</span>
+        </div>
+        <div class="bg-metro-card border border-metro-border rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <span class="text-xs font-mono text-violet-300/90">Sheet Music</span>
+          <span id="countSheetMusic" class="font-mono text-sm font-bold text-white">0 / 9</span>
+        </div>
+        <div class="bg-metro-card border border-metro-border rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <span class="text-xs font-mono text-emerald-300/90">Stashes &amp; Crew</span>
+          <span id="countStashesCrew" class="font-mono text-sm font-bold text-white">0 / 11</span>
+        </div>
+      </div>
+
+      <!-- Status Feedback Banner -->
+      <div
+        id="statusBanner"
+        class="hidden mt-3 px-3.5 py-2 rounded-xl border text-xs font-mono flex items-center justify-between gap-2"
+      >
+        <span id="statusBannerText"></span>
+        <button id="dismissBannerBtn" type="button" class="opacity-70 hover:opacity-100 px-1" aria-label="Dismiss banner">✕</button>
+      </div>
+
+      <!-- Controls: Search + Status + Chapters + Types -->
+      <div class="mt-5 space-y-3.5">
+        <!-- Search & Status Row -->
+        <div class="flex flex-col md:flex-row gap-3">
+          <div class="relative flex-1">
+            <svg
+              class="w-4 h-4 text-metro-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search item name, location, chapter, type, tag, or notes..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-metro-card border border-metro-border text-sm text-white placeholder:text-metro-muted focus:outline-none focus:border-amber-500/70 focus:ring-1 focus:ring-amber-500/40 transition"
+            />
+          </div>
+
+          <div class="flex bg-metro-card border border-metro-border rounded-xl p-1 gap-1 self-start md:self-auto">
+            <button
+              type="button"
+              data-status="all"
+              class="status-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors bg-amber-500 text-black"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              data-status="obtained"
+              class="status-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors text-metro-muted hover:text-white"
+            >
+              Obtained
+            </button>
+            <button
+              type="button"
+              data-status="remaining"
+              class="status-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors text-metro-muted hover:text-white"
+            >
+              Remaining
+            </button>
+          </div>
+        </div>
+
+        <!-- Chapter / Location Filter Buttons -->
+        <div>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-metro-muted mb-1.5">
+            Chapters &amp; DLCs
+          </div>
+          <div id="chapterFilters" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Type Filter Pills -->
+        <div>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-metro-muted mb-1.5">
+            Collectible Type
+          </div>
+          <div id="typeFilters" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Checklist Container -->
+    <main id="checklistContainer" class="space-y-6"></main>
+
+    <!-- Empty State -->
+    <div
+      id="emptyState"
+      class="hidden bg-metro-panel border border-metro-border rounded-2xl p-10 text-center"
+    >
+      <p class="font-mono text-sm text-metro-muted">
+        No collectibles match your current search or filters.
+      </p>
+    </div>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal (no native confirm()) -->
+  <div
+    id="resetModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+  >
+    <div class="bg-metro-panel border border-metro-border rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+      <h2 class="text-lg font-bold text-white">Reset Collectibles Checklist?</h2>
+      <p class="text-sm text-metro-muted mt-2">
+        This will uncheck all 132 collectibles and clear any personal notes saved in your browser.
+      </p>
+      <div class="flex justify-end gap-2.5 mt-6">
+        <button
+          id="cancelResetBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl border border-metro-border bg-metro-card hover:bg-zinc-800 text-sm text-zinc-200 transition-colors"
+        >
+          Cancel
+        </button>
+        <button
+          id="confirmResetBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-sm font-medium text-white transition-colors"
+        >
+          Reset All
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="w-full max-w-5xl mx-auto px-4 sm:px-6 pb-8 text-center">
+    <p class="font-mono text-xs text-metro-muted">
+      Metro Exodus • All 132 collectibles tracked locally under <span class="text-amber-400">mex_collectibles_checklist_v1</span>.
+    </p>
+  </footer>
+
+  <script>
+    // Ordered list of chapters for grouping & filter tabs
+    const CHAPTER_ORDER = [
+      "Moscow",
+      "Winter",
+      "The Volga",
+      "Spring",
+      "Yamantau",
+      "The Caspian",
+      "Summer",
+      "The Taiga",
+      "Autumn",
+      "The Dead City",
+      "DLC: Two Colonels",
+      "DLC: Sam's Story"
+    ];
+
+    const TYPE_ORDER = [
+      "Diary",
+      "Postcard",
+      "Sheet Music",
+      "Night Hunter Stash",
+      "Crew Item"
+    ];
+
+    // Complete verbatim dataset of all 132 collectibles
+    const COLLECTIBLES = [
+      // MOSCOW (12 items)
+      { id: 1, chapter: "Moscow", type: "Diary", name: "Half-Torn Notebook", location: "After first Watchmen tunnel fight, proceed up track; on candlelit desk to immediate right." },
+      { id: 2, chapter: "Moscow", type: "Diary", name: "Patient File", location: "Clinic after waking up from ambush; on desk to the right." },
+      { id: 3, chapter: "Moscow", type: "Postcard", name: "Postcard 1", location: "Small room right after Patient File, before green door to Anna/Miller; on green locker to right." },
+      { id: 4, chapter: "Moscow", type: "Postcard", name: "Postcard 2", location: "Outside with Anna, after 1st set of stairs enter apartment doorway to left; on wall by kitchen window." },
+      { id: 5, chapter: "Moscow", type: "Diary", name: "Dusty Diary", location: "Living room connected to kitchen of Postcard 2; on small end table beside couch." },
+      { id: 6, chapter: "Moscow", type: "Diary", name: "Shopping List", location: "Commercial hall after Watchmen ambush; on corpse leaning against bookstore door on left." },
+      { id: 7, chapter: "Moscow", type: "Diary", name: "Shura's Note", location: "Down escalators inside wrecked blue bus; on bench to the right as you enter." },
+      { id: 8, chapter: "Moscow", type: "Diary", name: "Crumpled Letter", location: "Ravine after crawling under logs and grabbing medkit; next to snow-covered corpse ahead." },
+      { id: 9, chapter: "Moscow", type: "Diary", name: "Official Note", location: "Hansa command room after reuniting with Anna; middle of the radio jammer console." },
+      { id: 10, chapter: "Moscow", type: "Diary", name: "Memo", location: "After sneaking past courtyard through red door; on green desk to the left." },
+      { id: 11, chapter: "Moscow", type: "Diary", name: "Official Letter", location: "Aboard armored train after window takedown; crouch left into compartment, on desk on left." },
+      { id: 12, chapter: "Moscow", type: "Diary", name: "Crumpled Note", location: "Last armored train car past mounted MG section; on crate/desk to the right." },
+
+      // WINTER (1 item)
+      { id: 13, chapter: "Winter", type: "Diary", name: "Survey Report", location: "On the Aurora once Anna finishes talking to Alyosha; go down stairs, on box directly ahead." },
+
+      // THE VOLGA (20 items)
+      { id: 14, chapter: "The Volga", type: "Postcard", name: "Postcard 3", location: "Church basement after meeting Katya & Nastya; through sewing-machine room, up yellow ladder in kids' cove on right wall.", tag: "Missable" },
+      { id: 15, chapter: "The Volga", type: "Diary", name: "Mouldy Log", location: "Behind Duke after Tsar-fish escape near crashed plane; on sleeping mat beside dead plane crew." },
+      { id: 16, chapter: "The Volga", type: "Diary", name: "Faded Note (1st)", location: "Trainyard south of long rectangular building near crane; down basement stairs through wire door, far shelves." },
+      { id: 17, chapter: "The Volga", type: "Postcard", name: "Postcard 4", location: "Top of giant crane in Krest's hideout; pinned on wall next to exit door." },
+      { id: 18, chapter: "The Volga", type: "Diary", name: "Water-Logged Note", location: "Hazardous bunker where you rescue Anna; drop in, follow right path to locked door, shoot padlock, on crate by bed." },
+      { id: 19, chapter: "The Volga", type: "Crew Item", name: "Stepan's Guitar", location: "Top of bandit watchtower on small southern island; unlocks Friend of the Crew with Teddy Bear.", tag: "Friend of the Crew" },
+      { id: 20, chapter: "The Volga", type: "Diary", name: "Patient Ledger", location: "Half-flooded rundown clinic on small island in southern lake; inside on desk." },
+      { id: 21, chapter: "The Volga", type: "Diary", name: "Folded Letter", location: "Fortified bandit camp (northeast central island); ground floor table by skinned chicken (also free prisoners for Terminal key)." },
+      { id: 22, chapter: "The Volga", type: "Diary", name: "Dusty Workbook", location: "Overgrown fungus/cobweb safehouse container in north-central area; burn webs, on desk beside corpse." },
+      { id: 23, chapter: "The Volga", type: "Postcard", name: "Postcard 5", location: "Transport truck safehouse southeast of main bridge; glued on shelf/equipment to right as you enter." },
+      { id: 24, chapter: "The Volga", type: "Diary", name: "Torn Page", location: "Same transport truck safehouse as Postcard 5; on shelving unit right next to the postcard." },
+      { id: 25, chapter: "The Volga", type: "Diary", name: "Sturdy Envelope", location: "Half-buried white van east along tracks past bridge overpass near gas station; inside van." },
+      { id: 26, chapter: "The Volga", type: "Diary", name: "Weathered Notice", location: "East bandit gas station; hop through broken left window, on rusty green shelf/locker inside." },
+      { id: 27, chapter: "The Volga", type: "Diary", name: "Bandit's Note", location: "Small island west of pier before entering Terminal; row boat west, lying on wooden planks among corpses.", tag: "Missable" },
+      { id: 28, chapter: "The Volga", type: "Diary", name: "Thick Ledger", location: "Inside Terminal warehouse just before red exit door; fenced altar room (Tsar-fish trap room), on chair to left." },
+      { id: 29, chapter: "The Volga", type: "Postcard", name: "Postcard 6", location: "Safehouse just south of the Terminal right after leaving with the railcar; on wall straight ahead." },
+      { id: 30, chapter: "The Volga", type: "Diary", name: "Faded Note (2nd)", location: "Ruined structure west of turntable; climb red container and beams up yellow ladder to shed, on crate by corpse." },
+      { id: 31, chapter: "The Volga", type: "Crew Item", name: "Nastya's Teddy Bear", location: "Top of Demon's nest atop central silo near shore shack; unlocks Friend of the Crew with Guitar.", tag: "Friend of the Crew" },
+      { id: 32, chapter: "The Volga", type: "Diary", name: "Blood-Stained Diary", location: "Padlocked shore shack right next to Teddy Bear silo; break lock, on wooden shelf to right." },
+      { id: 33, chapter: "The Volga", type: "Postcard", name: "Postcard 7", location: "Bridge cult infiltration near chapter end; past chanting fanatics into room with guard, on wall left by fire barrel.", tag: "Missable" },
+
+      // SPRING (1 item)
+      { id: 34, chapter: "Spring", type: "Diary", name: "Nastya's Letter", location: "On the Aurora; leave Artyom's cabin, turn right into next sleeper compartment between two bunks, on table." },
+
+      // YAMANTAU (8 items)
+      { id: 35, chapter: "Yamantau", type: "Diary", name: "Diary Page 1", location: "After elevator separation from crew; through doorway on table immediately to left." },
+      { id: 36, chapter: "Yamantau", type: "Postcard", name: "Postcard 8", location: "Frozen morgue after squeezing between shelves; flip yellow wall light switch, crawl into side room, on wall ahead." },
+      { id: 37, chapter: "Yamantau", type: "Diary", name: "Diary Page 2", location: "Same crawl-space room as Postcard 8; on crate to left (requires flipping the yellow room light switch to appear).", tag: "Switch Required" },
+      { id: 38, chapter: "Yamantau", type: "Diary", name: "Diary Page 3", location: "End of flashing red-light corridor; climb boxes on right into small room, next to candle." },
+      { id: 39, chapter: "Yamantau", type: "Diary", name: "Officer's Diary 1", location: "Room with 6 cells after heavy minigun cannibal; enter middle cell on right marked with skull, on shelf/cart." },
+      { id: 40, chapter: "Yamantau", type: "Postcard", name: "Postcard 9", location: "Room where you rescue Anna; on wall left of black-yellow striped double doors behind her chair." },
+      { id: 41, chapter: "Yamantau", type: "Diary", name: "Officer's Diary 2", location: "Corridor through double doors right after rescuing Anna; on barrel at end before elevator." },
+      { id: 42, chapter: "Yamantau", type: "Diary", name: "Officer's Diary 3", location: "Large room with 'A4' sign after reuniting with Miller & Idiot; on crate to left before elevator." },
+
+      // THE CASPIAN (18 items)
+      { id: 43, chapter: "The Caspian", type: "Postcard", name: "Postcard 10", location: "Old building south of Aurora at chapter start; step inside and turn around, on right wall of doorway." },
+      { id: 44, chapter: "The Caspian", type: "Diary", name: "First Mate's Diary", location: "West slave-camp shipwreck along road to lighthouse; up stairs, turn right, on table on right." },
+      { id: 45, chapter: "The Caspian", type: "Diary", name: "Leader's Letter", location: "Deeper in same west shipwreck; up ladder at hall end, past bandits up next stairs, right room on radio table." },
+      { id: 46, chapter: "The Caspian", type: "Diary", name: "Letter to Son", location: "Cave en route to lighthouse; past bandit dragging body by stone bridge, on ground left of blue glowstick." },
+      { id: 47, chapter: "The Caspian", type: "Postcard", name: "Postcard 11", location: "Inside Lighthouse right after defending Giul; turn immediately around, on left side of entrance doorway." },
+      { id: 48, chapter: "The Caspian", type: "Diary", name: "Memo", location: "Spider-filled comms bunker; drop through floor hole, walk forward then left, first right cubicle by pillar clock on desk." },
+      { id: 49, chapter: "The Caspian", type: "Diary", name: "Image Analysis", location: "Comms bunker long corridor with blue double doors; crouch through small right opening, on desk to right." },
+      { id: 50, chapter: "The Caspian", type: "Diary", name: "Last Orders", location: "Comms bunker; drop from vent into map archive room, turn around into doorway on right, far end of skeleton table." },
+      { id: 51, chapter: "The Caspian", type: "Crew Item", name: "Giul's Mother's Photograph", location: "Comms bunker room adjacent to satellite map archive; pinned on wall next to corpses/console (give to Giul for karma).", tag: "Moral Point" },
+      { id: 52, chapter: "The Caspian", type: "Diary", name: "Diary Fragments", location: "Ruined central ship (Hermit's hideout); climb all the way to top room, on crate to left." },
+      { id: 53, chapter: "The Caspian", type: "Diary", name: "Baron's Letter", location: "Outside slaver canyon entrance southwest of Oasis; on table/stool under umbrella next to cage truck." },
+      { id: 54, chapter: "The Caspian", type: "Diary", name: "Death Note", location: "Inside same slaver canyon; eliminate slavers to drop rope ladder, climb into cave, on barrel straight ahead." },
+      { id: 55, chapter: "The Caspian", type: "Diary", name: "Letter to the Artist", location: "Oasis crater after sliding down slope with Damir; go left up makeshift wooden ramp to lookout top, on crate." },
+      { id: 56, chapter: "The Caspian", type: "Postcard", name: "Postcard 12", location: "Down rope ladder from Letter to the Artist; enter rusty boat cabin ahead, turn around, on left by entrance." },
+      { id: 57, chapter: "The Caspian", type: "Diary", name: "Shopping List", location: "Northern coast slave tanker marked by Anna; top control room on console left of slave-release lever." },
+      { id: 58, chapter: "The Caspian", type: "Postcard", name: "Postcard 13", location: "Same tanker control room as Shopping List; pinned on wall just right of the slave-release switch." },
+      { id: 59, chapter: "The Caspian", type: "Diary", name: "Charred Note", location: "Small bandit camp just east of the northern slave tanker; climb short ladder on right, on crate immediately right." },
+      { id: 60, chapter: "The Caspian", type: "Postcard", name: "Postcard 14", location: "Southeast airfield hangar marked by Anna; right hangar at back where ghouls ambush, next to blue crate on right." },
+
+      // SUMMER (1 item)
+      { id: 61, chapter: "Summer", type: "Diary", name: "Tokarev's Note", location: "On the Aurora; exit passenger car onto diesel fuel car, pass fuel tank and turn right, on workbench across from van." },
+
+      // THE TAIGA (23 items)
+      { id: 62, chapter: "The Taiga", type: "Postcard", name: "Postcard 15", location: "Start of chapter after taking Helsing crossbow; enter cabin to right, back room on mirror above dresser." },
+      { id: 63, chapter: "The Taiga", type: "Diary", name: "Note on a Crossbow Bolt", location: "Open wooden gate straight past Lenin statue; shot into left gate post as you approach (reload if bugged)." },
+      { id: 64, chapter: "The Taiga", type: "Diary", name: "Unsent Letter", location: "Children's camp right past giant Lenin statue; enter blue classroom on right, on desk ahead." },
+      { id: 65, chapter: "The Taiga", type: "Postcard", name: "Postcard 16", location: "Drop off bridge where Pioneers warn you; hug left through fence hole into building, right side of bookcase by corpse." },
+      { id: 66, chapter: "The Taiga", type: "Diary", name: "Little Kid's Note", location: "Across ruined bridge in Pioneer camp; right-hand classroom, on drawer beside teddy bear." },
+      { id: 67, chapter: "The Taiga", type: "Diary", name: "Solemn Oath", location: "Top of zipline lookout tower in same Pioneer camp; on crate beside zipline." },
+      { id: 68, chapter: "The Taiga", type: "Diary", name: "Dusty Diary", location: "After zipline and bear-vs-wolves cutscene; keep left up path to treehouse, on crate by fire." },
+      { id: 69, chapter: "The Taiga", type: "Diary", name: "Alchemist's Log", location: "Cross bridge and zipline from treehouse; inside small hut on bed." },
+      { id: 70, chapter: "The Taiga", type: "Diary", name: "Lost Diary", location: "Zipline back to treehouse, climb down and go down path right to shoreline hut; straight ahead inside." },
+      { id: 71, chapter: "The Taiga", type: "Diary", name: "Dusty Notebook", location: "Directly across path opposite shoreline hut; inside small cliff opening room in plain sight." },
+      { id: 72, chapter: "The Taiga", type: "Diary", name: "Calligraphic Note", location: "After recovering backpack and hiding under tree; head forward then left to standalone wooden lodge, on table." },
+      { id: 73, chapter: "The Taiga", type: "Diary", name: "Scribbled Note", location: "Main bandit camp; large lodge on right side of camp by bonfire, on long dining table by candle." },
+      { id: 74, chapter: "The Taiga", type: "Diary", name: "Worn-Out Letter", location: "Zipline out of bandit camp into cave ahead on right; immediately to right at cave entrance." },
+      { id: 75, chapter: "The Taiga", type: "Diary", name: "Crumpled Note", location: "Deeper inside same cave; beside corpse in plain sight." },
+      { id: 76, chapter: "The Taiga", type: "Postcard", name: "Postcard 17", location: "Bandit village exiting cave; house left of yellow digger, on wall left of kneeling captive/bandit." },
+      { id: 77, chapter: "The Taiga", type: "Diary", name: "Dirty Diary", location: "Past digger out of camp, follow path right to dock waterfront; on table next to corpse with axe." },
+      { id: 78, chapter: "The Taiga", type: "Diary", name: "Hunter's Note", location: "Backtrack to big squeeze-through gates leading to graveyard/church; next to corpse right of gate." },
+      { id: 79, chapter: "The Taiga", type: "Diary", name: "Weathered Note", location: "After fighting Bear and meeting Olga at church; upper path past billboard into gazebo by zipline, on pillow to left." },
+      { id: 80, chapter: "The Taiga", type: "Diary", name: "Folded Note", location: "Swamp pirate camp; dock boat below gate-lever building, enter ground-floor room on left, on table." },
+      { id: 81, chapter: "The Taiga", type: "Postcard", name: "Postcard 18", location: "Inside Admiral's room during story (tea party); pinned on wall to the right." },
+      { id: 82, chapter: "The Taiga", type: "Diary", name: "Blood-Soaked Letter", location: "Spider-infested hydro building; after turning on generator power, through red doors beside corpse on floor." },
+      { id: 83, chapter: "The Taiga", type: "Diary", name: "Unfinished Letter", location: "Ruined village after reuniting with Alyosha; enter 2nd house on right before green truck, on table ahead.", tag: "Missable" },
+      { id: 84, chapter: "The Taiga", type: "Postcard", name: "Postcard 19", location: "Same house as Unfinished Letter; step into small room on left and turn around, on wall to right.", tag: "Missable" },
+
+      // AUTUMN (1 item)
+      { id: 85, chapter: "Autumn", type: "Diary", name: "Katya's Note", location: "On the Aurora after talking to Miller at train front; backtrack into passenger car, on counter across from bathroom/workbench." },
+
+      // THE DEAD CITY (10 items)
+      { id: 86, chapter: "The Dead City", type: "Postcard", name: "Postcard 20", location: "After first mutant tunnel encounter; through door at tunnel end, on right beside blue locker." },
+      { id: 87, chapter: "The Dead City", type: "Diary", name: "Radiogram Transcript", location: "After wading through deep water into corpse-filled room; climb up to right, on table." },
+      { id: 88, chapter: "The Dead City", type: "Diary", name: "Weathered Report", location: "Up escalator/service rooms where Miller checks wall map; room with red/white walls left before Miller, on desk." },
+      { id: 89, chapter: "The Dead City", type: "Postcard", name: "Postcard 21", location: "Kirill's hideout room; pinned on left pillar (unlocks Old World Pictures).", tag: "Old World Pictures" },
+      { id: 90, chapter: "The Dead City", type: "Diary", name: "Orders", location: "Kirill's command room right past Postcard 21; pinned on map board where Miller radios Aurora." },
+      { id: 91, chapter: "The Dead City", type: "Diary", name: "Notebook", location: "Abandoned metro settlement right after leaving Kirill; up stairs on right, inside train car on right." },
+      { id: 92, chapter: "The Dead City", type: "Diary", name: "Worn-Out Diary", location: "First boat stop in slug/leech tunnel; squeeze through gate into side room, on desk." },
+      { id: 93, chapter: "The Dead City", type: "Diary", name: "Browned Note", location: "Up escalators after boat section; enter room on left, on top of old TV." },
+      { id: 94, chapter: "The Dead City", type: "Diary", name: "Dusty Notebook", location: "After tank hallucination, drop down hole underground; turn left to dead-end, beside corpse." },
+      { id: 95, chapter: "The Dead City", type: "Diary", name: "Shipping List", location: "Institute after Anna mask hallucination; enter building, drop down broken stairs on right, through door ahead (unlocks Librarian).", tag: "Librarian" },
+
+      // DLC: TWO COLONELS (9 items)
+      { id: 96, chapter: "DLC: Two Colonels", type: "Diary", name: "Foreman's Diary 1", location: "First metro workshop at start; on workbench beside ammunition case." },
+      { id: 97, chapter: "DLC: Two Colonels", type: "Diary", name: "Foreman's Diary 2", location: "Room with first workbench; go down side hallway past battery tables, inside locker/cabinet at end." },
+      { id: 98, chapter: "DLC: Two Colonels", type: "Diary", name: "Worker's Note", location: "Past 2nd workbench down narrow hallway; kick door open, inside cage/opening immediately left on control board." },
+      { id: 99, chapter: "DLC: Two Colonels", type: "Diary", name: "Trader's Note", location: "Prospekt after General Vinogradov; inside elevated train-car bar on shelf beside bar (grab before NYE speech).", tag: "Missable" },
+      { id: 100, chapter: "DLC: Two Colonels", type: "Diary", name: "Letter", location: "Prospekt after speaking to Petrovich about green stuff; on green weighing stall opposite his house." },
+      { id: 101, chapter: "DLC: Two Colonels", type: "Diary", name: "Investigation Report", location: "Riot suppression start after talking to Kirill; through medbay on table to left." },
+      { id: 102, chapter: "DLC: Two Colonels", type: "Diary", name: "Stalker's Diary 1", location: "Novosibirsk expedition after cutscenes; walk down stairs, lying on floor ahead." },
+      { id: 103, chapter: "DLC: Two Colonels", type: "Diary", name: "Stalker's Diary 2", location: "Follow wall arrows through Sat-Com garage and rooms; on desk/console along route." },
+      { id: 104, chapter: "DLC: Two Colonels", type: "Diary", name: "Stalker's Diary 3", location: "After Blind One fight and elevator shaft fall; climb scaffolding/pipes right in front of vent tunnel (unlocks The Whole Picture).", tag: "The Whole Picture" },
+
+      // DLC: SAM'S STORY (28 items)
+      { id: 105, chapter: "DLC: Sam's Story", type: "Diary", name: "Note to Korzh", location: "First building after leaving sub and motorboat; upstairs near corpse." },
+      { id: 106, chapter: "DLC: Sam's Story", type: "Night Hunter Stash", name: "Night Hunter Stash #1", location: "Starting flooded area/car dealership skull emblem; drop into room up stairs (Munitions mod & Sammy parts).", tag: "Great Owl" },
+      { id: 107, chapter: "DLC: Sam's Story", type: "Diary", name: "Absence Note", location: "Primary school across flooded square from cinema; classroom by barricaded stairs on desk." },
+      { id: 108, chapter: "DLC: Sam's Story", type: "Sheet Music", name: "Melody 1", location: "Same primary school classroom as Absence Note; pinned on wall next to piano.", tag: "Music Lover" },
+      { id: 109, chapter: "DLC: Sam's Story", type: "Sheet Music", name: "Melody 2", location: "Cinema across from school; upstairs left window, cross wooden plank into instrument room, on notice board.", tag: "Music Lover" },
+      { id: 110, chapter: "DLC: Sam's Story", type: "Diary", name: "Survivor's Note", location: "Apartment building where Captain fights humanimals; on window ledge right before sliding down pipe." },
+      { id: 111, chapter: "DLC: Sam's Story", type: "Night Hunter Stash", name: "Night Hunter Stash #2", location: "Bottom floor of Captain's first apartment building; right to red door, cut trap rope through left hole.", tag: "Great Owl" },
+      { id: 112, chapter: "DLC: Sam's Story", type: "Night Hunter Stash", name: "Night Hunter Stash #3", location: "3rd floor of same Captain building; workbench balcony walkway, kick wooden door, shoot food jars on left wall.", tag: "Great Owl" },
+      { id: 113, chapter: "DLC: Sam's Story", type: "Sheet Music", name: "Melody 3", location: "After defeating Korzh, downstairs at end of dock before boarding Captain's boat; through door on cupboard.", tag: "Music Lover" },
+      { id: 114, chapter: "DLC: Sam's Story", type: "Diary", name: "A Note from Korzh", location: "Half-flooded building during sniper ambush after disembarking; climb ladder, on sofa to right." },
+      { id: 115, chapter: "DLC: Sam's Story", type: "Night Hunter Stash", name: "Night Hunter Stash #4", location: "Same flooded sniper building; right of skull icon past hanging white cloth, crawl under desk opening.", tag: "Great Owl" },
+      { id: 116, chapter: "DLC: Sam's Story", type: "Sheet Music", name: "Melody 4", location: "Captain's hideout after drinking scene; two floors down, hallway 2nd right, hole in left wall, column by piano.", tag: "Music Lover" },
+      { id: 117, chapter: "DLC: Sam's Story", type: "Night Hunter Stash", name: "Night Hunter Stash #5", location: "Captain's secondary hideout building/rooftop route; follow skull icon to Reinforced Helmet stash.", tag: "Great Owl" },
+      { id: 118, chapter: "DLC: Sam's Story", type: "Sheet Music", name: "Melody 5", location: "Building where the two scouts are stationed; pinned to the left of the workbench.", tag: "Music Lover" },
+      { id: 119, chapter: "DLC: Sam's Story", type: "Diary", name: "Company Charter", location: "Auto saloon safe next to junkyard; collect both safe-code halves from the two feuding brothers." },
+      { id: 120, chapter: "DLC: Sam's Story", type: "Diary", name: "Engineer's Note", location: "After lurker-infested minefield; climb ladder into building, on safe immediately to right." },
+      { id: 121, chapter: "DLC: Sam's Story", type: "Night Hunter Stash", name: "Night Hunter Stash #6", location: "Bandit territory / junkyard area past minefield; follow white skull marker into hidden upper room.", tag: "Great Owl" },
+      { id: 122, chapter: "DLC: Sam's Story", type: "Sheet Music", name: "Melody 6", location: "Building past gates through open window & blue doors; wall behind door left of balalaika table.", tag: "Music Lover" },
+      { id: 123, chapter: "DLC: Sam's Story", type: "Sheet Music", name: "Melody 7", location: "Climb outside ladder to sandbag balcony; open green door to right, immediately on right by workbench.", tag: "Music Lover" },
+      { id: 124, chapter: "DLC: Sam's Story", type: "Diary", name: "A Note from the Boss", location: "Toxic fog zone, first worm-infested building; on crate right after disembarking boat." },
+      { id: 125, chapter: "DLC: Sam's Story", type: "Diary", name: "Tail's Diary", location: "Ship with glowing pharmacy sign right of worm building; upstairs on table beside guitar." },
+      { id: 126, chapter: "DLC: Sam's Story", type: "Night Hunter Stash", name: "Night Hunter Stash #7", location: "Toxic fog / port approach building before fire station; contains Stallion Heavy Grip, Full-Auto Barrel & Consumables Carrier.", tag: "Great Owl" },
+      { id: 127, chapter: "DLC: Sam's Story", type: "Sheet Music", name: "Melody 8", location: "Bandit outpost near boat zipline; upstairs walkway, attached to outhouse at far end.", tag: "Music Lover" },
+      { id: 128, chapter: "DLC: Sam's Story", type: "Sheet Music", name: "Melody 9", location: "Bus workbench area; behind un-fueled generator by bonfire, hanging on green cart to left (unlocks Music Lover).", tag: "Music Lover" },
+      { id: 129, chapter: "DLC: Sam's Story", type: "Diary", name: "A Guard's Journal", location: "Inside bus workbench area after toxic fog; right across from workbench (grab before fire station).", tag: "Missable" },
+      { id: 130, chapter: "DLC: Sam's Story", type: "Night Hunter Stash", name: "Night Hunter Stash #8", location: "Bus workbench area; fuel generator to lift crane's blue crate, drop to grate and crawl through pipe (unlocks Great Owl).", tag: "Great Owl" },
+      { id: 131, chapter: "DLC: Sam's Story", type: "Diary", name: "Boss' Notice", location: "Fire station right after grabbing radiation suits; upstairs on desk facing staircase (grab before zipline).", tag: "Missable" },
+      { id: 132, chapter: "DLC: Sam's Story", type: "Diary", name: "Seryi's Note", location: "Ruined house right after fire station zipline; on dresser left of workbench (grab immediately).", tag: "Missable" }
+    ];
+
+    const STORAGE_KEY = "mex_collectibles_checklist_v1";
+
+    // App State
+    let state = loadState(); // { obtained: { [id]: boolean }, notes: { [id]: string } }
+    let statusFilter = "all"; // 'all' | 'obtained' | 'remaining'
+    let chapterFilter = "all"; // 'all' | chapter name
+    let typeFilter = "all"; // 'all' | type name
+    let searchQuery = "";
+
+    // DOM References
+    const checklistContainer = document.getElementById("checklistContainer");
+    const emptyState = document.getElementById("emptyState");
+    const completionCount = document.getElementById("completionCount");
+    const completionPercent = document.getElementById("completionPercent");
+    const completionProgressBar = document.getElementById("completionProgressBar");
+    const countDiaries = document.getElementById("countDiaries");
+    const countPostcards = document.getElementById("countPostcards");
+    const countSheetMusic = document.getElementById("countSheetMusic");
+    const countStashesCrew = document.getElementById("countStashesCrew");
+    const searchInput = document.getElementById("searchInput");
+    const chapterFilters = document.getElementById("chapterFilters");
+    const typeFilters = document.getElementById("typeFilters");
+    const statusBanner = document.getElementById("statusBanner");
+    const statusBannerText = document.getElementById("statusBannerText");
+    const dismissBannerBtn = document.getElementById("dismissBannerBtn");
+    const copySummaryBtn = document.getElementById("copySummaryBtn");
+    const copySummaryLabel = document.getElementById("copySummaryLabel");
+    const exportJsonBtn = document.getElementById("exportJsonBtn");
+    const importJsonBtn = document.getElementById("importJsonBtn");
+    const importFileInput = document.getElementById("importFileInput");
+    const resetBtn = document.getElementById("resetBtn");
+    const resetModal = document.getElementById("resetModal");
+    const cancelResetBtn = document.getElementById("cancelResetBtn");
+    const confirmResetBtn = document.getElementById("confirmResetBtn");
+
+    function createDefaultState() {
+      return { obtained: {}, notes: {} };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          obtained: parsed && typeof parsed.obtained === "object" && parsed.obtained !== null ? parsed.obtained : {},
+          notes: parsed && typeof parsed.notes === "object" && parsed.notes !== null ? parsed.notes : {}
+        };
+      } catch (err) {
+        return createDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        showBanner("Could not save to localStorage (storage quota or privacy mode).", "error");
+      }
+    }
+
+    function showBanner(message, type = "info") {
+      statusBanner.classList.remove(
+        "hidden",
+        "border-emerald-700/60", "bg-emerald-950/40", "text-emerald-300",
+        "border-red-700/60", "bg-red-950/40", "text-red-300",
+        "border-amber-700/60", "bg-amber-950/40", "text-amber-300"
+      );
+      if (type === "success") {
+        statusBanner.classList.add("border-emerald-700/60", "bg-emerald-950/40", "text-emerald-300");
+      } else if (type === "error") {
+        statusBanner.classList.add("border-red-700/60", "bg-red-950/40", "text-red-300");
+      } else {
+        statusBanner.classList.add("border-amber-700/60", "bg-amber-950/40", "text-amber-300");
+      }
+      statusBannerText.textContent = message;
+    }
+
+    function hideBanner() {
+      statusBanner.classList.add("hidden");
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function getTypeBadgeClasses(type) {
+      switch (type) {
+        case "Diary":
+          return "bg-amber-500/15 text-amber-300 border-amber-500/35";
+        case "Postcard":
+          return "bg-sky-500/15 text-sky-300 border-sky-500/35";
+        case "Sheet Music":
+          return "bg-violet-500/15 text-violet-300 border-violet-500/35";
+        case "Night Hunter Stash":
+          return "bg-orange-500/15 text-orange-300 border-orange-500/35";
+        case "Crew Item":
+          return "bg-emerald-500/15 text-emerald-300 border-emerald-500/35";
+        default:
+          return "bg-metro-card text-metro-muted border-metro-border";
+      }
+    }
+
+    function getTagBadgeClasses(tag) {
+      if (tag === "Missable" || tag === "Switch Required") {
+        return "bg-red-950/60 text-red-300 border-red-700/50";
+      }
+      return "bg-emerald-950/50 text-emerald-300 border-emerald-700/50";
+    }
+
+    function toggleItem(id) {
+      state.obtained[id] = !state.obtained[id];
+      saveState();
+      render();
+    }
+
+    function updateNote(id, value) {
+      state.notes[id] = value;
+      saveState();
+    }
+
+    // Build dynamic Chapter & Type filter buttons
+    function renderFilterButtons() {
+      // Chapters
+      chapterFilters.innerHTML = "";
+      const chapterOptions = [{ label: "All Chapters", value: "all" }].concat(
+        CHAPTER_ORDER.map((ch) => ({ label: ch, value: ch }))
+      );
+
+      chapterOptions.forEach((opt) => {
+        const active = chapterFilter === opt.value;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = opt.label;
+        btn.className = `px-2.5 py-1.5 rounded-lg text-xs font-mono border transition-colors ${
+          active
+            ? "border-amber-500/70 bg-amber-500/15 text-amber-300"
+            : "border-metro-border bg-metro-card text-metro-muted hover:text-white"
+        }`;
+        btn.addEventListener("click", () => {
+          chapterFilter = opt.value;
+          renderFilterButtons();
+          render();
+        });
+        chapterFilters.appendChild(btn);
+      });
+
+      // Types
+      typeFilters.innerHTML = "";
+      const typeOptions = [{ label: "All Types", value: "all" }].concat(
+        TYPE_ORDER.map((t) => ({ label: t, value: t }))
+      );
+
+      typeOptions.forEach((opt) => {
+        const active = typeFilter === opt.value;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = opt.label;
+        btn.className = `px-2.5 py-1.5 rounded-lg text-xs font-mono border transition-colors ${
+          active
+            ? "border-amber-500/70 bg-amber-500/15 text-amber-300"
+            : "border-metro-border bg-metro-card text-metro-muted hover:text-white"
+        }`;
+        btn.addEventListener("click", () => {
+          typeFilter = opt.value;
+          renderFilterButtons();
+          render();
+        });
+        typeFilters.appendChild(btn);
+      });
+    }
+
+    // Update overall & 4-card breakdown stats
+    function updateProgress() {
+      const total = COLLECTIBLES.length;
+      const done = COLLECTIBLES.filter((c) => Boolean(state.obtained[c.id])).length;
+      const pct = Math.round((done / total) * 100);
+
+      completionCount.textContent = `${done} / ${total}`;
+      completionPercent.textContent = `${pct}%`;
+      completionProgressBar.style.width = `${pct}%`;
+
+      const diariesTotal = COLLECTIBLES.filter((c) => c.type === "Diary").length;
+      const diariesDone = COLLECTIBLES.filter((c) => c.type === "Diary" && state.obtained[c.id]).length;
+      countDiaries.textContent = `${diariesDone} / ${diariesTotal}`;
+
+      const postcardsTotal = COLLECTIBLES.filter((c) => c.type === "Postcard").length;
+      const postcardsDone = COLLECTIBLES.filter((c) => c.type === "Postcard" && state.obtained[c.id]).length;
+      countPostcards.textContent = `${postcardsDone} / ${postcardsTotal}`;
+
+      const sheetTotal = COLLECTIBLES.filter((c) => c.type === "Sheet Music").length;
+      const sheetDone = COLLECTIBLES.filter((c) => c.type === "Sheet Music" && state.obtained[c.id]).length;
+      countSheetMusic.textContent = `${sheetDone} / ${sheetTotal}`;
+
+      const stashesCrewTotal = COLLECTIBLES.filter(
+        (c) => c.type === "Night Hunter Stash" || c.type === "Crew Item"
+      ).length;
+      const stashesCrewDone = COLLECTIBLES.filter(
+        (c) => (c.type === "Night Hunter Stash" || c.type === "Crew Item") && state.obtained[c.id]
+      ).length;
+      countStashesCrew.textContent = `${stashesCrewDone} / ${stashesCrewTotal}`;
+    }
+
+    // Main render
+    function render() {
+      updateProgress();
+      checklistContainer.innerHTML = "";
+
+      const q = searchQuery.trim().toLowerCase();
+      let anyRendered = false;
+
+      CHAPTER_ORDER.forEach((chapterName) => {
+        if (chapterFilter !== "all" && chapterFilter !== chapterName) return;
+
+        const chapterAll = COLLECTIBLES.filter((c) => c.chapter === chapterName);
+        const chapterObtainedCount = chapterAll.filter((c) => Boolean(state.obtained[c.id])).length;
+
+        const filteredItems = chapterAll.filter((item) => {
+          const isObtained = Boolean(state.obtained[item.id]);
+          if (statusFilter === "obtained" && !isObtained) return false;
+          if (statusFilter === "remaining" && isObtained) return false;
+          if (typeFilter !== "all" && item.type !== typeFilter) return false;
+
+          if (q) {
+            const userNote = (state.notes[item.id] || "").toLowerCase();
+            const haystack = `${item.name} ${item.location} ${item.chapter} ${item.type} ${item.tag || ""} ${userNote}`.toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (filteredItems.length === 0) return;
+        anyRendered = true;
+
+        // Chapter Section Card
+        const section = document.createElement("section");
+        section.className = "bg-metro-panel border border-metro-border rounded-2xl overflow-hidden shadow-lg";
+
+        const allDoneInChapter = chapterObtainedCount === chapterAll.length;
+        const header = document.createElement("div");
+        header.className =
+          "px-5 py-3.5 bg-metro-card/80 border-b border-metro-border flex flex-wrap items-center justify-between gap-2";
+        header.innerHTML = `
+          <h2 class="text-sm sm:text-base font-semibold text-white flex items-center gap-2.5">
+            <span class="w-1.5 h-4 rounded-full ${allDoneInChapter ? "bg-emerald-500" : "bg-amber-500"}"></span>
+            ${escapeHtml(chapterName)}
+          </h2>
+          <span class="font-mono text-xs font-semibold ${allDoneInChapter ? "text-emerald-400" : "text-amber-400"}">
+            ${chapterObtainedCount} / ${chapterAll.length} obtained
+          </span>
+        `;
+        section.appendChild(header);
+
+        // Items List
+        const list = document.createElement("div");
+        list.className = "divide-y divide-metro-border/70";
+
+        filteredItems.forEach((item) => {
+          const isObtained = Boolean(state.obtained[item.id]);
+          const userNote = state.notes[item.id] || "";
+          const hasNote = userNote.trim().length > 0;
+
+          const row = document.createElement("div");
+          row.setAttribute("role", "checkbox");
+          row.setAttribute("aria-checked", String(isObtained));
+          row.tabIndex = 0;
+          row.className = `group px-4 sm:px-5 py-3.5 cursor-pointer transition-colors ${
+            isObtained ? "bg-black/25 hover:bg-black/35" : "hover:bg-white/[0.03]"
+          }`;
+
+          row.addEventListener("click", () => toggleItem(item.id));
+          row.addEventListener("keydown", (e) => {
+            if (e.target.tagName === "INPUT" || e.target.tagName === "BUTTON") return;
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              toggleItem(item.id);
+            }
+          });
+
+          const checkboxHTML = isObtained
+            ? `<div class="mt-0.5 w-5 h-5 rounded-md bg-emerald-500 border border-emerald-400 flex items-center justify-center shrink-0 text-black shadow-sm">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>`
+            : `<div class="mt-0.5 w-5 h-5 rounded-md bg-metro-bg border border-metro-border group-hover:border-amber-500/70 flex items-center justify-center shrink-0 transition-colors"></div>`;
+
+          const tagBadgeHTML = item.tag
+            ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md font-mono text-[11px] border ${getTagBadgeClasses(item.tag)}">
+                ${escapeHtml(item.tag)}
+              </span>`
+            : "";
+
+          row.innerHTML = `
+            <div class="flex items-start gap-3.5">
+              ${checkboxHTML}
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-mono text-xs text-metro-muted">#${String(item.id).padStart(3, "0")}</span>
+                    <span class="text-sm sm:text-[15px] font-medium ${
+                      isObtained ? "line-through text-metro-muted" : "text-zinc-100"
+                    }">
+                      ${escapeHtml(item.name)}
+                    </span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-md font-mono text-[11px] font-medium border ${getTypeBadgeClasses(item.type)}">
+                      ${escapeHtml(item.type)}
+                    </span>
+                    ${tagBadgeHTML}
+                  </div>
+                  <button
+                    type="button"
+                    data-note-toggle="${item.id}"
+                    class="text-xs font-mono text-metro-muted hover:text-amber-300 transition-colors shrink-0"
+                  >
+                    ${hasNote ? "Edit Note" : "+ Note"}
+                  </button>
+                </div>
+
+                <p class="text-xs sm:text-[13px] mt-1 ${
+                  isObtained ? "text-zinc-600 line-through" : "text-metro-muted"
+                }">
+                  ${escapeHtml(item.location)}
+                </p>
+
+                <div data-note-box="${item.id}" class="${hasNote ? "mt-2.5" : "hidden mt-2.5"}">
+                  <input
+                    type="text"
+                    value="${escapeHtml(userNote)}"
+                    placeholder="Add personal note..."
+                    class="w-full px-3 py-1.5 rounded-xl bg-metro-bg border border-metro-border text-xs sm:text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-amber-500/60"
+                  />
+                </div>
+              </div>
+            </div>
+          `;
+
+          const noteToggle = row.querySelector(`[data-note-toggle="${item.id}"]`);
+          const noteBox = row.querySelector(`[data-note-box="${item.id}"]`);
+          const noteInput = noteBox.querySelector("input");
+
+          noteToggle.addEventListener("click", (e) => {
+            e.stopPropagation();
+            noteBox.classList.toggle("hidden");
+            if (!noteBox.classList.contains("hidden")) {
+              noteInput.focus();
+            }
+          });
+
+          noteInput.addEventListener("click", (e) => e.stopPropagation());
+          noteInput.addEventListener("input", (e) => {
+            updateNote(item.id, e.target.value);
+            noteToggle.textContent = e.target.value.trim().length > 0 ? "Edit Note" : "+ Note";
+          });
+
+          list.appendChild(row);
+        });
+
+        section.appendChild(list);
+        checklistContainer.appendChild(section);
+      });
+
+      emptyState.classList.toggle("hidden", anyRendered);
+    }
+
+    // Copy Summary with clipboard fallback
+    function buildSummaryText() {
+      const done = COLLECTIBLES.filter((c) => Boolean(state.obtained[c.id])).length;
+      const lines = [`Metro Exodus — Complete Collectibles Checklist (${done}/${COLLECTIBLES.length})`];
+      CHAPTER_ORDER.forEach((ch) => {
+        const items = COLLECTIBLES.filter((c) => c.chapter === ch);
+        const chDone = items.filter((c) => Boolean(state.obtained[c.id])).length;
+        lines.push(`\n[${ch}] (${chDone}/${items.length})`);
+        items.forEach((item) => {
+          const mark = state.obtained[item.id] ? "[x]" : "[ ]";
+          const note = state.notes[item.id] ? ` — Note: ${state.notes[item.id]}` : "";
+          lines.push(`${mark} #${item.id} [${item.type}] ${item.name}${note}`);
+        });
+      });
+      return lines.join("\n");
+    }
+
+    async function copySummary() {
+      const text = buildSummaryText();
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        }
+      } catch (_) {
+        copied = false;
+      }
+
+      if (!copied) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          copied = document.execCommand("copy");
+        } catch (_) {
+          copied = false;
+        }
+        document.body.removeChild(ta);
+      }
+
+      if (copied) {
+        copySummaryLabel.textContent = "Copied!";
+        showBanner("Collectibles summary copied to clipboard.", "success");
+        setTimeout(() => {
+          copySummaryLabel.textContent = "Copy Summary";
+        }, 1800);
+      } else {
+        showBanner("Clipboard access blocked by browser. Try Export JSON instead.", "error");
+      }
+    }
+
+    // Export JSON
+    function exportJson() {
+      const payload = {
+        app: STORAGE_KEY,
+        exportedAt: new Date().toISOString(),
+        obtainedCount: COLLECTIBLES.filter((c) => Boolean(state.obtained[c.id])).length,
+        totalCount: COLLECTIBLES.length,
+        state
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "mex-collectibles-checklist.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showBanner("Exported mex-collectibles-checklist.json.", "success");
+    }
+
+    // Import JSON
+    function handleImportFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          const source = parsed.state && typeof parsed.state === "object" ? parsed.state : parsed;
+          const nextObtained = {};
+          const nextNotes = {};
+
+          COLLECTIBLES.forEach((c) => {
+            if (source.obtained && typeof source.obtained[c.id] === "boolean") {
+              nextObtained[c.id] = source.obtained[c.id];
+            }
+            if (source.notes && typeof source.notes[c.id] === "string") {
+              nextNotes[c.id] = source.notes[c.id];
+            }
+          });
+
+          state = { obtained: nextObtained, notes: nextNotes };
+          saveState();
+          render();
+          showBanner("Imported collectibles checklist progress successfully.", "success");
+        } catch (err) {
+          showBanner("Invalid JSON file. Could not import checklist.", "error");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Event Listeners: Status Filter
+    document.querySelectorAll(".status-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        statusFilter = btn.dataset.status;
+        document.querySelectorAll(".status-btn").forEach((b) => {
+          const active = b.dataset.status === statusFilter;
+          b.className = `status-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors ${
+            active ? "bg-amber-500 text-black" : "text-metro-muted hover:text-white"
+          }`;
+        });
+        render();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      render();
+    });
+
+    dismissBannerBtn.addEventListener("click", hideBanner);
+    copySummaryBtn.addEventListener("click", copySummary);
+    exportJsonBtn.addEventListener("click", exportJson);
+    importJsonBtn.addEventListener("click", () => importFileInput.click());
+    importFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      handleImportFile(file);
+      e.target.value = "";
+    });
+
+    resetBtn.addEventListener("click", () => resetModal.classList.remove("hidden"));
+    cancelResetBtn.addEventListener("click", () => resetModal.classList.add("hidden"));
+    confirmResetBtn.addEventListener("click", () => {
+      state = createDefaultState();
+      saveState();
+      resetModal.classList.add("hidden");
+      render();
+      showBanner("Collectibles checklist reset.", "info");
+    });
+    resetModal.addEventListener("click", (e) => {
+      if (e.target === resetModal) resetModal.classList.add("hidden");
+    });
+
+    // Initialize
+    renderFilterButtons();
+    render();
+  </script>
+</body>
+</html>

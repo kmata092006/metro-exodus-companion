@@ -14,291 +14,298 @@
       "x": 412.63,
       "y": 1006.93,
       "category": "diary",
-      "title": "Diary #32",
-      "description": "Collectible diary entry located in The Caspian (Wiki pin #32).",
+      "title": "First Mate's Diary",
       "itemIds": [
-        "caspian-diary-32"
-      ]
+        "col-044"
+      ],
+      "description": "West slave-camp shipwreck along road to lighthouse; up stairs, turn right, on table on right."
     },
     {
       "id": "caspian-pin-51",
       "x": 371.8,
       "y": 1031.38,
       "category": "diary",
-      "title": "Diary #33",
-      "description": "Collectible diary entry located in The Caspian (Wiki pin #33).",
+      "title": "Leader's Letter",
       "itemIds": [
-        "caspian-diary-33"
-      ]
+        "col-045"
+      ],
+      "description": "Deeper in same west shipwreck; up ladder at hall end, past bandits up next stairs, right room on radio table."
     },
     {
       "id": "caspian-pin-78",
       "x": 631.55,
       "y": 1342.06,
       "category": "diary",
-      "title": "Diary #34",
-      "description": "Collectible diary entry located in The Caspian (Wiki pin #34).",
+      "title": "Letter to Son",
       "itemIds": [
-        "caspian-diary-34"
-      ]
+        "col-046"
+      ],
+      "description": "Cave en route to lighthouse; past bandit dragging body by stone bridge, on ground left of blue glowstick."
     },
     {
       "id": "caspian-pin-75",
       "x": 787.07,
       "y": 1366.17,
       "category": "diary",
-      "title": "Diary #35",
-      "description": "Located underground inside the lighthouse cave complex.",
+      "title": "Memo",
       "itemIds": [
-        "caspian-diary-35"
-      ]
+        "col-048"
+      ],
+      "description": "Spider-filled comms bunker; drop through floor hole, walk forward then left, first right cubicle by pillar clock on desk."
     },
     {
       "id": "caspian-pin-76",
       "x": 782.48,
       "y": 1341.48,
       "category": "diary",
-      "title": "Diary #36",
-      "description": "Located underground inside the lighthouse cave complex.",
+      "title": "Image Analysis",
       "itemIds": [
-        "caspian-diary-36"
-      ]
+        "col-049"
+      ],
+      "description": "Comms bunker long corridor with blue double doors; crouch through small right opening, on desk to right."
     },
     {
       "id": "caspian-pin-77",
       "x": 826.67,
       "y": 1366.22,
       "category": "diary",
-      "title": "Diary #37",
-      "description": "Located underground inside the lighthouse cave complex.",
+      "title": "Last Orders",
       "itemIds": [
-        "caspian-diary-37"
-      ]
+        "col-050"
+      ],
+      "description": "Comms bunker; drop from vent into map archive room, turn around into doorway on right, far end of skeleton table."
     },
     {
       "id": "caspian-pin-59",
       "x": 723.81,
       "y": 619,
       "category": "diary",
-      "title": "Diary #38",
-      "description": "Collectible diary entry located in The Caspian (Wiki pin #38).",
+      "title": "Diary Fragments",
       "itemIds": [
-        "caspian-diary-38"
-      ]
+        "col-052"
+      ],
+      "description": "Ruined central ship (Hermit's hideout); climb all the way to top room, on crate to left."
     },
     {
       "id": "caspian-pin-80",
       "x": 314.34,
       "y": 1343.54,
       "category": "diary",
-      "title": "Diary #39",
-      "description": "Collectible diary entry located in The Caspian (Wiki pin #39).",
+      "title": "Baron's Letter",
       "itemIds": [
-        "caspian-diary-39"
-      ]
+        "col-053"
+      ],
+      "description": "Outside slaver canyon entrance southwest of Oasis; on table/stool under umbrella next to cage truck."
     },
     {
       "id": "caspian-pin-54",
       "x": 233.45,
       "y": 1329.16,
       "category": "diary",
-      "title": "Diary #40",
-      "description": "Collectible diary entry located in The Caspian (Wiki pin #40).",
+      "title": "Death Note",
       "itemIds": [
-        "caspian-diary-40"
-      ]
+        "col-054"
+      ],
+      "description": "Inside same slaver canyon; eliminate slavers to drop rope ladder, climb into cave, on barrel straight ahead."
     },
     {
       "id": "caspian-pin-81",
       "x": 432.43,
       "y": 1632.16,
       "category": "diary",
-      "title": "Diary #41",
-      "description": "Collectible diary entry located in The Caspian (Wiki pin #41).",
+      "title": "Letter to the Artist",
       "itemIds": [
-        "caspian-diary-41"
-      ]
+        "col-055"
+      ],
+      "description": "Oasis crater after sliding down slope with Damir; go left up makeshift wooden ramp to lookout top, on crate."
     },
     {
       "id": "caspian-pin-63",
       "x": 1352.27,
       "y": 631.78,
       "category": "diary",
-      "title": "Diary #42",
-      "description": "Collectible diary entry located in The Caspian (Wiki pin #42).",
+      "title": "Shopping List",
       "itemIds": [
-        "caspian-diary-42"
-      ]
+        "col-057"
+      ],
+      "description": "Northern coast slave tanker marked by Anna; top control room on console left of slave-release lever."
     },
     {
       "id": "caspian-pin-61",
       "x": 1323.77,
       "y": 729.06,
       "category": "diary",
-      "title": "Diary #43",
-      "description": "Collectible diary entry located in The Caspian (Wiki pin #43).",
+      "title": "Charred Note",
       "itemIds": [
-        "caspian-diary-43"
-      ]
+        "col-059"
+      ],
+      "description": "Small bandit camp just east of the northern slave tanker; climb short ladder on right, on crate immediately right."
     },
     {
       "id": "caspian-pin-48",
       "x": 744.6,
       "y": 299.52,
       "category": "postcard",
-      "title": "Postcard #10",
-      "description": "Collectible postcard #10 located in The Caspian.",
+      "title": "Postcard 10",
       "itemIds": [
-        "caspian-postcard-10"
-      ]
+        "col-043"
+      ],
+      "description": "Old building south of Aurora at chapter start; step inside and turn around, on right wall of doorway."
     },
     {
       "id": "caspian-pin-58",
       "x": 737.07,
       "y": 1357.07,
       "category": "postcard",
-      "title": "Postcard #11",
-      "description": "In the Lighthouse: As soon as you walk in, check to your right on the wooden window frame.",
+      "title": "Postcard 11",
       "itemIds": [
-        "caspian-postcard-11"
-      ]
+        "col-047"
+      ],
+      "description": "Inside Lighthouse right after defending Giul; turn immediately around, on left side of entrance doorway."
     },
     {
       "id": "caspian-pin-62",
       "x": 1289.39,
       "y": 737.39,
       "category": "postcard",
-      "title": "Postcard #12",
-      "description": "Collectible postcard #12 located in The Caspian.",
+      "title": "Postcard 12",
       "itemIds": [
-        "caspian-postcard-12"
-      ]
+        "col-056"
+      ],
+      "description": "Down rope ladder from Letter to the Artist; enter rusty boat cabin ahead, turn around, on left by entrance."
     },
     {
       "id": "caspian-pin-82",
       "x": 456.65,
       "y": 1632.75,
       "category": "postcard",
-      "title": "Postcard #13",
-      "description": "Collectible postcard #13 located in The Caspian.",
+      "title": "Postcard 13",
       "itemIds": [
-        "caspian-postcard-13"
-      ]
+        "col-058"
+      ],
+      "description": "Same tanker control room as Shopping List; pinned on wall just right of the slave-release switch."
     },
     {
       "id": "caspian-pin-41",
       "x": 1555.08,
       "y": 510.7,
       "category": "postcard",
-      "title": "Postcard #14",
-      "description": "Collectible postcard #14 located in The Caspian.",
+      "title": "Postcard 14",
       "itemIds": [
-        "caspian-postcard-14"
-      ]
-    },
-    {
-      "id": "caspian-pin-24",
-      "x": 1547.24,
-      "y": 543.32,
-      "category": "suit_upgrade",
-      "title": "NVD Amplifier Upgrade",
-      "description": "Enhances Night Vision Goggles clarity and range.",
-      "itemIds": [
-        "caspian-suit-nvd-amplifier"
-      ]
-    },
-    {
-      "id": "caspian-pin-27",
-      "x": 1535.9,
-      "y": 707.03,
-      "category": "suit_upgrade",
-      "title": "Consumables Carrier Upgrade",
-      "description": "Increases carrying capacity for crafting consumables and medkits.",
-      "itemIds": [
-        "caspian-suit-consumables-carrier"
-      ]
+        "col-060"
+      ],
+      "description": "Southeast airfield hangar marked by Anna; right hangar at back where ghouls ambush, next to blue crate on right."
     },
     {
       "id": "caspian-pin-52",
       "x": 357.53,
       "y": 1039.8,
       "category": "suit_upgrade",
-      "title": "Motion Sensor Upgrade",
-      "description": "Bracer upgrade highlighting nearby moving enemies on the detector.",
+      "title": "Motion Scanner",
       "itemIds": [
-        "caspian-suit-motion-sensor"
-      ]
-    },
-    {
-      "id": "caspian-pin-55",
-      "x": 212.06,
-      "y": 1341.97,
-      "category": "suit_upgrade",
-      "title": "Armored Glass Upgrade",
-      "description": "Reinforces gas mask visor against cracking in combat.",
-      "itemIds": [
-        "caspian-suit-armored-glass"
-      ]
+        "gear-24"
+      ],
+      "description": "Slaver shipwreck in the northwest; climb the ladders to the upper deck, enter the door ahead, on the table to the right."
     },
     {
       "id": "caspian-pin-79",
       "x": 532.91,
       "y": 1276.69,
       "category": "suit_upgrade",
-      "title": "Extra Bright Flashlight Upgrade",
-      "description": "Upgrades headlamp brightness for dark tunnels and spider nests.",
+      "title": "Extra Bright Flashlight",
       "itemIds": [
-        "caspian-suit-extra-bright-flashlight"
-      ]
+        "gear-25"
+      ],
+      "description": "Inside the cabin of a beached old boat / booby-trapped safehouse southwest of the lighthouse; watch for tripwires, lit up on a chest."
     },
     {
-      "id": "caspian-pin-84",
-      "x": 424,
-      "y": 978,
-      "category": "weapon_upgrade",
-      "title": "Shipwreck Weapons & Attachments",
-      "description": "Enter the shipwreck on the right, head up and toward the back to find the Gatling gun, a note, and Bastard SMG attachments.",
+      "id": "caspian-pin-55",
+      "x": 212.06,
+      "y": 1341.97,
+      "category": "suit_upgrade",
+      "title": "Armored Glass",
       "itemIds": [
-        "caspian-mod-gatling-shipwreck",
-        "caspian-mod-bastard-shipwreck"
-      ]
+        "gear-26"
+      ],
+      "description": "Unmarked desert canyon Arena ('?' after Baron's radio broadcast); kill the slavers to drop the rope ladder, loot the crate in the top cave."
     },
     {
-      "id": "caspian-pin-85",
-      "x": 1598,
-      "y": 540,
-      "category": "weapon_upgrade",
-      "title": "Outpost Arsenal Cache",
-      "description": "Green laser on a Revolver inside the small shack to the right of the main building, plus an upgraded Kalash, Gatling gun, Shambler upgrade, and thermal NVG scope.",
+      "id": "caspian-pin-24",
+      "x": 1547.24,
+      "y": 543.32,
+      "category": "suit_upgrade",
+      "title": "NVD Amplifier",
       "itemIds": [
-        "caspian-mod-revolver-green-laser",
-        "caspian-mod-kalash-outpost",
-        "caspian-mod-gatling-outpost",
-        "caspian-mod-shambler-outpost",
-        "caspian-mod-thermal-nvg-scope"
-      ]
+        "gear-27"
+      ],
+      "description": "Northern airport Air Traffic Control (ATC) Tower; fight through guards and mutants to the top control room, sitting among the chairs."
+    },
+    {
+      "id": "caspian-pin-27",
+      "x": 1535.9,
+      "y": 707.03,
+      "category": "suit_upgrade",
+      "title": "Consumables Carrier",
+      "itemIds": [
+        "gear-28"
+      ],
+      "description": "Tiny cliffside cave on the far east near the oil refinery / fake Baron lookout; follow the left cliff path down into the cave."
+    },
+    {
+      "id": "caspian-pin-87",
+      "x": 483.6,
+      "y": 586.36,
+      "category": "base_weapon",
+      "title": "Valve Sniper Rifle",
+      "itemIds": [
+        "gear-30"
+      ],
+      "description": "Small watchtower left of the road between the Aurora and the main desert ruins, or looted from desert snipers."
     },
     {
       "id": "caspian-pin-86",
       "x": 904,
       "y": 884,
       "category": "weapon_upgrade",
-      "title": "Shambler 10-Round Magazine",
-      "description": "Inside a van parked off the side of the road beneath the oil pipe platform.",
+      "title": "Shambler Duckbill Choke & 10-Round Box Mag",
       "itemIds": [
-        "caspian-mod-shambler-10-round"
-      ]
+        "gear-39"
+      ],
+      "description": "Found on Shamblers carried by heavy Caspian slavers and inside shipwreck weapon stashes."
     },
     {
-      "id": "caspian-pin-87",
-      "x": 483.6,
-      "y": 586.36,
+      "id": "caspian-pin-85",
+      "x": 1598,
+      "y": 540,
       "category": "weapon_upgrade",
-      "title": "Valve Marksman Rifle",
-      "description": "On the top right of the platform — walk to the end of the platform and turn right to find the Valve on a crate beside the campfire.",
+      "title": "Outpost Weapons & Optics Cache",
       "itemIds": [
-        "caspian-mod-valve-platform"
-      ]
+        "gear-38",
+        "gear-32"
+      ],
+      "description": "Green Laser Sight plus backup Night Vision Scope and Valve attachments."
+    },
+    {
+      "id": "caspian-pin-84",
+      "x": 424,
+      "y": 978,
+      "category": "weapon_upgrade",
+      "title": "Ashot Four Barrels (Quad Barrel)",
+      "itemIds": [
+        "gear-36"
+      ],
+      "description": "Upper bridge at the top/back of the second slaver shipwreck (the one with two slave-cage switches)."
+    },
+    {
+      "id": "caspian-pin-giul-photo",
+      "x": 838,
+      "y": 1352,
+      "category": "side_item",
+      "title": "Giul's Mother's Photograph",
+      "itemIds": [
+        "col-051"
+      ],
+      "description": "Comms bunker room adjacent to satellite map archive; pinned on wall next to corpses/console (give to Giul for karma). (Estimated map coordinate)"
     }
   ],
   "pois": [

@@ -152,17 +152,55 @@ export function ProfileSwitcher({ open, onClose }: ProfileSwitcherProps) {
             const isConfirmDelete =
               confirmAction?.type === 'delete' && confirmAction.profileId === profile.id;
 
+            const isInteractive = !isActive && !isEditing;
+
             return (
               <div
                 key={profile.id}
-                className={`rounded-xl border p-4 transition-colors ${
+                role={isInteractive ? 'button' : undefined}
+                tabIndex={isInteractive ? 0 : undefined}
+                aria-label={isInteractive ? `Switch to ${profile.name}` : undefined}
+                onClick={
+                  isInteractive
+                    ? () => {
+                        switchProfile(profile.id);
+                        onClose();
+                      }
+                    : undefined
+                }
+                onKeyDown={
+                  isInteractive
+                    ? (e) => {
+                        if (
+                          e.target instanceof HTMLInputElement ||
+                          e.target instanceof HTMLButtonElement ||
+                          e.target instanceof HTMLSelectElement
+                        ) {
+                          return;
+                        }
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          switchProfile(profile.id);
+                          onClose();
+                        }
+                      }
+                    : undefined
+                }
+                className={`rounded-xl border p-4 transition-all ${
                   isActive
                     ? 'border-[var(--pill-diary-border)] bg-[var(--bg-card-hover)]'
-                    : 'border-[var(--border-hairline)] bg-[var(--bg-sidebar)]'
+                    : isEditing
+                      ? 'border-[var(--border-hairline)] bg-[var(--bg-sidebar)]'
+                      : 'dossier-card-interactive cursor-pointer border-[var(--border-hairline)] bg-[var(--bg-sidebar)] hover:border-[var(--accent-nixie)]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-nixie)]'
                 }`}
               >
                 {isEditing ? (
-                  <form onSubmit={(e) => saveEdit(e, profile.id)} className="space-y-3">
+                  <form
+                    onSubmit={(e) => saveEdit(e, profile.id)}
+                    onClick={(e) => e.stopPropagation()}
+                    onKeyDown={(e) => e.stopPropagation()}
+                    className="space-y-3"
+                  >
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="space-y-1 text-xs">
                         <span className="font-medium text-[var(--text-secondary)]">
@@ -253,16 +291,6 @@ export function ProfileSwitcher({ open, onClose }: ProfileSwitcherProps) {
                           Created {new Date(profile.createdAt).toLocaleDateString()}
                         </p>
                       </div>
-
-                      {!isActive && (
-                        <button
-                          type="button"
-                          onClick={() => switchProfile(profile.id)}
-                          className="launcher-control min-h-[36px] shrink-0 rounded-lg border border-[var(--pill-diary-border)] bg-[var(--pill-diary-bg)] px-3 text-xs font-semibold text-[var(--pill-diary-text)] hover:bg-[var(--accent-nixie)] hover:text-[#0E0F12]"
-                        >
-                          Switch to Run
-                        </button>
-                      )}
                     </div>
 
                     <NixieProgressBar
@@ -274,21 +302,29 @@ export function ProfileSwitcher({ open, onClose }: ProfileSwitcherProps) {
 
                     {/* Profile Actions */}
                     {isConfirmReset ? (
-                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--pill-missable-border)] bg-[var(--pill-missable-bg)] px-3 py-2">
+                      <div
+                        onClick={(e) => e.stopPropagation()}
+                        onKeyDown={(e) => e.stopPropagation()}
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--pill-missable-border)] bg-[var(--pill-missable-bg)] px-3 py-2"
+                      >
                         <span className="text-xs text-[var(--pill-missable-text)]">
                           Clear all obtained items in this run? (Global achievements stay unlocked.)
                         </span>
                         <div className="flex items-center gap-2">
                           <button
                             type="button"
-                            onClick={() => setConfirmAction(null)}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setConfirmAction(null);
+                            }}
                             className="launcher-control h-7 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                           >
                             Cancel
                           </button>
                           <button
                             type="button"
-                            onClick={() => {
+                            onClick={(e) => {
+                              e.stopPropagation();
                               resetProfile(profile.id);
                               setConfirmAction(null);
                             }}
@@ -299,21 +335,29 @@ export function ProfileSwitcher({ open, onClose }: ProfileSwitcherProps) {
                         </div>
                       </div>
                     ) : isConfirmDelete ? (
-                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--pill-missable-border)] bg-[var(--pill-missable-bg)] px-3 py-2">
+                      <div
+                        onClick={(e) => e.stopPropagation()}
+                        onKeyDown={(e) => e.stopPropagation()}
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--pill-missable-border)] bg-[var(--pill-missable-bg)] px-3 py-2"
+                      >
                         <span className="text-xs text-[var(--pill-missable-text)]">
                           Permanently delete &ldquo;{profile.name}&rdquo;?
                         </span>
                         <div className="flex items-center gap-2">
                           <button
                             type="button"
-                            onClick={() => setConfirmAction(null)}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setConfirmAction(null);
+                            }}
                             className="launcher-control h-7 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                           >
                             Cancel
                           </button>
                           <button
                             type="button"
-                            onClick={() => {
+                            onClick={(e) => {
+                              e.stopPropagation();
                               deleteProfile(profile.id);
                               setConfirmAction(null);
                             }}
@@ -327,7 +371,10 @@ export function ProfileSwitcher({ open, onClose }: ProfileSwitcherProps) {
                       <div className="flex flex-wrap items-center gap-1.5 pt-1">
                         <button
                           type="button"
-                          onClick={() => startEditing(profile.id)}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            startEditing(profile.id);
+                          }}
                           className="launcher-control inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-chrome)] hover:text-[var(--text-primary)]"
                         >
                           <Pencil className="h-3 w-3" />
@@ -335,7 +382,10 @@ export function ProfileSwitcher({ open, onClose }: ProfileSwitcherProps) {
                         </button>
                         <button
                           type="button"
-                          onClick={() => duplicateProfile(profile.id)}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            duplicateProfile(profile.id);
+                          }}
                           className="launcher-control inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-chrome)] hover:text-[var(--text-primary)]"
                         >
                           <Copy className="h-3 w-3" />
@@ -343,7 +393,10 @@ export function ProfileSwitcher({ open, onClose }: ProfileSwitcherProps) {
                         </button>
                         <button
                           type="button"
-                          onClick={() => setConfirmAction({ type: 'reset', profileId: profile.id })}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setConfirmAction({ type: 'reset', profileId: profile.id });
+                          }}
                           className="launcher-control inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 text-xs text-[var(--text-secondary)] hover:border-[var(--pill-diary-border)] hover:text-[var(--pill-diary-text)]"
                         >
                           <RotateCcw className="h-3 w-3" />
@@ -352,7 +405,10 @@ export function ProfileSwitcher({ open, onClose }: ProfileSwitcherProps) {
                         <button
                           type="button"
                           disabled={!canDelete}
-                          onClick={() => setConfirmAction({ type: 'delete', profileId: profile.id })}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setConfirmAction({ type: 'delete', profileId: profile.id });
+                          }}
                           title={canDelete ? 'Delete profile' : 'At least one profile must exist'}
                           className="launcher-control inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 text-xs text-[var(--text-secondary)] hover:border-[var(--pill-missable-border)] hover:text-[var(--pill-missable-text)] disabled:cursor-not-allowed disabled:opacity-40"
                         >

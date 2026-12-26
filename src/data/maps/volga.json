@@ -14,453 +14,374 @@
       "x": 328.44,
       "y": 952.42,
       "category": "diary",
-      "title": "Diary #12",
-      "description": "Collectible diary entry located in The Volga (Wiki pin #12).",
+      "title": "Mouldy Log",
       "itemIds": [
-        "volga-diary-12"
-      ]
+        "col-015"
+      ],
+      "description": "Behind Duke after Tsar-fish escape near crashed plane; on sleeping mat beside dead plane crew."
     },
     {
       "id": "volga-pin-84",
       "x": 602.14,
       "y": 461.64,
       "category": "diary",
-      "title": "Diary #13",
-      "description": "Collectible diary entry located in The Volga (Wiki pin #13).",
+      "title": "Faded Note (1st)",
       "itemIds": [
-        "volga-diary-13"
-      ]
+        "col-016"
+      ],
+      "description": "Trainyard south of long rectangular building near crane; down basement stairs through wire door, far shelves."
     },
     {
       "id": "volga-pin-83",
       "x": 358.27,
       "y": 536.16,
       "category": "diary",
-      "title": "Diary #14",
-      "description": "Collectible diary entry located in The Volga (Wiki pin #14).",
+      "title": "Water-Logged Note",
       "itemIds": [
-        "volga-diary-14"
-      ]
+        "col-018"
+      ],
+      "description": "Hazardous bunker where you rescue Anna; drop in, follow right path to locked door, shoot padlock, on crate by bed."
     },
     {
       "id": "volga-pin-86",
       "x": 935.04,
       "y": 1060.95,
       "category": "diary",
-      "title": "Diary #15",
-      "description": "Collectible diary entry located in The Volga (Wiki pin #15).",
+      "title": "Patient Ledger",
       "itemIds": [
-        "volga-diary-15"
-      ]
+        "col-020"
+      ],
+      "description": "Half-flooded rundown clinic on small island in southern lake; inside on desk."
     },
     {
       "id": "volga-pin-50",
       "x": 1196.15,
       "y": 1082.97,
       "category": "diary",
-      "title": "Diary #16",
-      "description": "Collectible diary entry located in The Volga (Wiki pin #16).",
+      "title": "Folded Letter",
       "itemIds": [
-        "volga-diary-16"
-      ]
+        "col-021"
+      ],
+      "description": "Fortified bandit camp (northeast central island); ground floor table by skinned chicken (also free prisoners for Terminal key)."
     },
     {
       "id": "volga-pin-79",
       "x": 1478.76,
       "y": 1119.54,
       "category": "diary",
-      "title": "Diary #17",
-      "description": "Collectible diary entry located in The Volga (Wiki pin #17).",
+      "title": "Dusty Workbook",
       "itemIds": [
-        "volga-diary-17"
-      ]
+        "col-022"
+      ],
+      "description": "Overgrown fungus/cobweb safehouse container in north-central area; burn webs, on desk beside corpse."
     },
     {
       "id": "volga-pin-82",
       "x": 1554.81,
       "y": 967.58,
       "category": "diary",
-      "title": "Diary #18",
-      "description": "Collectible diary entry located in The Volga (Wiki pin #18).",
+      "title": "Torn Page",
       "itemIds": [
-        "volga-diary-18"
-      ]
+        "col-024"
+      ],
+      "description": "Same transport truck safehouse as Postcard 5; on shelving unit right next to the postcard."
     },
     {
       "id": "volga-pin-78",
       "x": 1388.83,
       "y": 924.96,
       "category": "diary",
-      "title": "Diary #19",
-      "description": "Collectible diary entry located in The Volga (Wiki pin #19).",
+      "title": "Sturdy Envelope",
       "itemIds": [
-        "volga-diary-19"
-      ]
+        "col-025"
+      ],
+      "description": "Half-buried white van east along tracks past bridge overpass near gas station; inside van."
     },
     {
       "id": "volga-pin-54",
       "x": 1452.77,
       "y": 794.94,
       "category": "diary",
-      "title": "Diary #20",
-      "description": "Collectible diary entry located in The Volga (Wiki pin #20).",
+      "title": "Weathered Notice",
       "itemIds": [
-        "volga-diary-20"
-      ]
+        "col-026"
+      ],
+      "description": "East bandit gas station; hop through broken left window, on rusty green shelf/locker inside."
     },
     {
       "id": "volga-pin-75",
       "x": 1141.15,
       "y": 463.14,
       "category": "diary",
-      "title": "Diary #21",
-      "description": "Collectible diary entry located in The Volga (Wiki pin #21).",
+      "title": "Bandit's Note",
       "itemIds": [
-        "volga-diary-21"
-      ]
+        "col-027"
+      ],
+      "description": "Small island west of pier before entering Terminal; row boat west, lying on wooden planks among corpses."
     },
     {
       "id": "volga-pin-89",
       "x": 1549.97,
       "y": 346.8,
       "category": "diary",
-      "title": "Diary #22",
-      "description": "Collectible diary entry located in The Volga (Wiki pin #22).",
+      "title": "Thick Ledger",
       "itemIds": [
-        "volga-diary-22"
-      ]
+        "col-028"
+      ],
+      "description": "Inside Terminal warehouse just before red exit door; fenced altar room (Tsar-fish trap room), on chair to left."
     },
     {
       "id": "volga-pin-88",
       "x": 1654.06,
       "y": 697.38,
       "category": "diary",
-      "title": "Diary #23",
-      "description": "Collectible diary entry located in The Volga (Wiki pin #23).",
+      "title": "Faded Note (2nd)",
       "itemIds": [
-        "volga-diary-23"
-      ]
+        "col-030"
+      ],
+      "description": "Ruined structure west of turntable; climb red container and beams up yellow ladder to shed, on crate by corpse."
     },
     {
       "id": "volga-pin-87",
       "x": 1782.99,
       "y": 1036.36,
       "category": "diary",
-      "title": "Diary #24",
-      "description": "Collectible diary entry located in The Volga (Wiki pin #24).",
+      "title": "Blood-Stained Diary",
       "itemIds": [
-        "volga-diary-24"
-      ]
+        "col-032"
+      ],
+      "description": "Padlocked shore shack right next to Teddy Bear silo; break lock, on wooden shelf to right."
     },
     {
       "id": "volga-pin-69",
       "x": 689.62,
       "y": 1317.4,
       "category": "postcard",
-      "title": "Postcard #3",
-      "description": "If you enter the half-flooded church from the docks, you’ll be on the left side of the rafters (second floor). Head toward Silantius’ podium, enter the first room on the left, and climb the ladder. The postcard is at the far end, pinned on the wall to your right.",
+      "title": "Postcard 3",
       "itemIds": [
-        "volga-postcard-03"
-      ]
+        "col-014"
+      ],
+      "description": "Church basement after meeting Katya & Nastya; through sewing-machine room, up yellow ladder in kids' cove on right wall."
     },
     {
       "id": "volga-pin-81",
       "x": 533.45,
       "y": 326.82,
       "category": "postcard",
-      "title": "Postcard #4",
-      "description": "Inside Krest's crane, there is a postcard on the wall right next to the exit, right before you use the zipline.",
+      "title": "Postcard 4",
       "itemIds": [
-        "volga-postcard-04"
-      ]
+        "col-017"
+      ],
+      "description": "Top of giant crane in Krest's hideout; pinned on wall next to exit door."
     },
     {
       "id": "volga-pin-62",
       "x": 1484.21,
       "y": 1109.5,
       "category": "postcard",
-      "title": "Postcard #5",
-      "description": "In the trailer, a postcard is pinned on the radio right next to the shelves.",
+      "title": "Postcard 5",
       "itemIds": [
-        "volga-postcard-05"
-      ]
+        "col-023"
+      ],
+      "description": "Transport truck safehouse southeast of main bridge; glued on shelf/equipment to right as you enter."
     },
     {
       "id": "volga-pin-58",
       "x": 1794.89,
       "y": 791.59,
       "category": "postcard",
-      "title": "Postcard #6",
-      "description": "There is a shack that is also a safe-house. You will see the postcard on the wall as soon as you enter.",
+      "title": "Postcard 6",
       "itemIds": [
-        "volga-postcard-06"
-      ]
+        "col-029"
+      ],
+      "description": "Safehouse just south of the Terminal right after leaving with the railcar; on wall straight ahead."
     },
     {
       "id": "volga-pin-63",
       "x": 1430.1,
       "y": 1366.84,
       "category": "postcard",
-      "title": "Postcard #7",
-      "description": "On the Fanatics' bridge, you’ll find a group listening to Silantius’ sermon. Sneak past them on the right to a locked door. Break it, go through the hallway into the next room, and skip the stairs. At the far end, the postcard is on the wall by a small door. Only available in the last mission.",
+      "title": "Postcard 7",
       "itemIds": [
-        "volga-postcard-07"
-      ]
-    },
-    {
-      "id": "volga-pin-11",
-      "x": 1618.92,
-      "y": 347.9,
-      "category": "side_item",
-      "title": "Nastya's Teddy",
-      "description": "If you want to find the teddy bear for one of the side missions, it’s on top of a big cylindrical gas tower here. Be careful because there’s a lot of radiation.",
-      "itemIds": [
-        "volga-side-nastyas-teddy"
-      ]
+        "col-033"
+      ],
+      "description": "Bridge cult infiltration near chapter end; past chanting fanatics into room with guard, on wall left by fire barrel."
     },
     {
       "id": "volga-pin-17",
       "x": 796.56,
       "y": 640.64,
       "category": "side_item",
-      "title": "Guitar",
-      "description": "If you want to recover the guitar for one of the side missions you’ll find it here atop a tower filled with bandits. There’s also a prisoner you can release.",
+      "title": "Stepan's Guitar",
       "itemIds": [
-        "volga-side-guitar"
-      ]
+        "col-019"
+      ],
+      "description": "Top of bandit watchtower on small southern island; unlocks Friend of the Crew with Teddy Bear."
     },
     {
-      "id": "volga-pin-92",
-      "x": 1198,
-      "y": 1053,
+      "id": "volga-pin-11",
+      "x": 1618.92,
+      "y": 347.9,
       "category": "side_item",
-      "title": "Tsar-Fish Room Key",
-      "description": "Rescue the prisoners here to receive the key unlocking the room containing the Night Vision Goggles.",
+      "title": "Nastya's Teddy Bear",
       "itemIds": [
-        "volga-side-tsar-fish-key"
-      ]
-    },
-    {
-      "id": "volga-pin-102",
-      "x": 1712,
-      "y": 837,
-      "category": "side_item",
-      "title": "Fish Trinket (Spawn A — Bar)",
-      "description": "In the bar where a fight broke out over a poker table, on the left side of the doorway before entering the second room.",
-      "itemIds": [
-        "volga-side-fish-trinket"
-      ]
-    },
-    {
-      "id": "volga-pin-103",
-      "x": 1323.5,
-      "y": 976,
-      "category": "side_item",
-      "title": "Fish Trinket (Spawn B — Rail)",
-      "description": "Alternate spawn location under the train rail inside a radioactive zone with skeletons outside.",
-      "itemIds": [
-        "volga-side-fish-trinket"
-      ]
-    },
-    {
-      "id": "volga-pin-39",
-      "x": 1301.08,
-      "y": 632.4,
-      "category": "suit_upgrade",
-      "title": "Reinforced Helmet Upgrade",
-      "description": "Reduces incoming headshot and melee damage in combat.",
-      "itemIds": [
-        "volga-suit-reinforced-helmet"
-      ]
-    },
-    {
-      "id": "volga-pin-40",
-      "x": 1554.22,
-      "y": 328.8,
-      "category": "suit_upgrade",
-      "title": "Metal Detector Upgrade",
-      "description": "There’s a metal detector here that will help you locate resources if you equip it to your bracer. Look for a broken down crane and it’ll be in a small rusted house in front of that. You’ll have to break the lock off to get inside",
-      "itemIds": [
-        "volga-suit-metal-detector"
-      ]
-    },
-    {
-      "id": "volga-pin-41",
-      "x": 1163.9,
-      "y": 1045.1,
-      "category": "suit_upgrade",
-      "title": "Ammo Pouches Upgrade",
-      "description": "Ammo Pouches upstairs that let you carry more bullets",
-      "itemIds": [
-        "volga-suit-ammo-pouches"
-      ]
-    },
-    {
-      "id": "volga-pin-42",
-      "x": 1577.97,
-      "y": 974.44,
-      "category": "suit_upgrade",
-      "title": "Throwing Weapons Harness Upgrade",
-      "description": "This gas station has a few bandits inside so kill them and explore inside to find the throwing weapon harness, which lets you carry more knives, grenades and molotov cocktails.",
-      "itemIds": [
-        "volga-suit-throwing-harness"
-      ]
-    },
-    {
-      "id": "volga-pin-43",
-      "x": 930.55,
-      "y": 1084.7,
-      "category": "suit_upgrade",
-      "title": "Extended Filter Upgrade",
-      "description": "There’s a small shack here full of fungus and spiders where you can find the Extended Filter, an upgrade that makes your gas mask filters last longer",
-      "itemIds": [
-        "volga-suit-extended-filter"
-      ]
-    },
-    {
-      "id": "volga-pin-45",
-      "x": 1800.28,
-      "y": 1053.79,
-      "category": "suit_upgrade",
-      "title": "Night Vision Goggles Upgrade",
-      "description": "Can be accessed early using the Tsar-Fish Room Key from the rescued prisoners, or during the railcar mission after the Tsar-Fish encounter.",
-      "itemIds": [
-        "volga-suit-night-vision-goggles"
-      ]
+        "col-031"
+      ],
+      "description": "Top of Demon's nest atop central silo near shore shack; unlocks Friend of the Crew with Guitar."
     },
     {
       "id": "volga-pin-65",
       "x": 314.14,
       "y": 1112.77,
       "category": "suit_upgrade",
-      "title": "Compass Upgrade",
-      "description": "Located in the cockpit of the crashed plane.",
+      "title": "Compass",
       "itemIds": [
-        "volga-suit-compass"
-      ]
+        "gear-03"
+      ],
+      "description": "Inside the crashed plane cockpit north of the tracks, behind Duke's post after escaping the church (auto-unlocked on Reader difficulty)."
+    },
+    {
+      "id": "volga-pin-43",
+      "x": 930.55,
+      "y": 1084.7,
+      "category": "suit_upgrade",
+      "title": "Extended Filter",
+      "itemIds": [
+        "gear-04"
+      ],
+      "description": "Far north of the northern island inside a hazardous safe-house container, on a box at the far end of the room."
+    },
+    {
+      "id": "volga-pin-41",
+      "x": 1163.9,
+      "y": 1045.1,
+      "category": "suit_upgrade",
+      "title": "Ammo Pouches",
+      "itemIds": [
+        "gear-05"
+      ],
+      "description": "Bandit prison camp northwest of the train tracks; on a wooden crate left of the ground-floor exit door (free the prisoners here for the Terminal key)."
+    },
+    {
+      "id": "volga-pin-42",
+      "x": 1577.97,
+      "y": 974.44,
+      "category": "suit_upgrade",
+      "title": "Throwing Weapons Harness",
+      "itemIds": [
+        "gear-06"
+      ],
+      "description": "Eastern gas station; break the padlocked metal grate on the side of the building to enter the sealed storage room."
+    },
+    {
+      "id": "volga-pin-39",
+      "x": 1301.08,
+      "y": 632.4,
+      "category": "suit_upgrade",
+      "title": "Reinforced Helmet",
+      "itemIds": [
+        "gear-07"
+      ],
+      "description": "Bandit camp on the island east of Fisherman's Isle (near Duke); clear the courtyard and loot the interior room."
     },
     {
       "id": "volga-pin-72",
       "x": 950.44,
       "y": 491.11,
       "category": "suit_upgrade",
-      "title": "Battery Charge Controller Upgrade",
-      "description": "There’s a Charge Controller here that will extend your battery life. You’ll find a large building with electrically sealed doors and a smaller shed with a generator. There’s a gas can around the back of the shed you can use to power up the doors and open them to retrieve the battery upgrade",
+      "title": "Battery Charge Controller",
       "itemIds": [
-        "volga-suit-battery-charge-controller"
-      ]
+        "gear-08"
+      ],
+      "description": "Small island south of the train tracks; fuel the shed generator to open the locked metal door, then flip the switch in the electric torture room."
     },
     {
-      "id": "volga-pin-91",
-      "x": 774.28,
-      "y": 509.82,
-      "category": "weapon_upgrade",
-      "title": "Kalash Upgrade",
-      "description": "Kalash attachment pickup marked on the central-west island.",
+      "id": "volga-pin-40",
+      "x": 1554.22,
+      "y": 328.8,
+      "category": "suit_upgrade",
+      "title": "Metal Detector",
       "itemIds": [
-        "volga-mod-kalash-island"
-      ]
+        "gear-09"
+      ],
+      "description": "Small rusty shore shack right next to the central silo/crane (Teddy Bear area); break the padlock, on the desk to your left."
     },
     {
-      "id": "volga-pin-93",
-      "x": 1667.21,
-      "y": 704.77,
-      "category": "weapon_upgrade",
-      "title": "Kalash Ruined Building Outpost",
-      "description": "Climb the ramps and shipping crates up the ruined concrete beams to reach a ladder leading to an outpost containing Kalash attachments.",
+      "id": "volga-pin-45",
+      "x": 1800.28,
+      "y": 1053.79,
+      "category": "suit_upgrade",
+      "title": "Night Vision Goggles",
       "itemIds": [
-        "volga-mod-kalash-heavy-stock",
-        "volga-mod-kalash-long-barrel"
-      ]
-    },
-    {
-      "id": "volga-pin-94",
-      "x": 1464,
-      "y": 451,
-      "category": "weapon_upgrade",
-      "title": "Kalash Suppressor & Sniper Scope",
-      "description": "Inside the safehouse, pick up the Kalash suppressor barrel and an additional sniper scope.",
-      "itemIds": [
-        "volga-mod-kalash-suppressor",
-        "volga-mod-kalash-sniper-scope"
-      ]
+        "gear-10"
+      ],
+      "description": "Flooded Terminal warehouse; climb the stairs after the humanimal corridor and unlock the door with the freed prisoners' key (on an altar inside)."
     },
     {
       "id": "volga-pin-95",
       "x": 329.87,
       "y": 1112.28,
       "category": "weapon_upgrade",
-      "title": "Scope 4x Upgrade",
-      "description": "4x variable zoom scope. Compatible with Helsing, Kalash, and Revolver.",
+      "title": "Kalash 4x Scope",
       "itemIds": [
-        "volga-mod-scope-4x"
-      ]
-    },
-    {
-      "id": "volga-pin-96",
-      "x": 619.5,
-      "y": 1221.5,
-      "category": "weapon_upgrade",
-      "title": "Standard Stock Upgrade",
-      "description": "Basic grip and wooden stock improving comfort and stability. Compatible with Bastard and Revolver.",
-      "itemIds": [
-        "volga-mod-standard-stock"
-      ]
-    },
-    {
-      "id": "volga-pin-97",
-      "x": 45,
-      "y": 661.5,
-      "category": "weapon_upgrade",
-      "title": "Standard Stock and Grip Upgrade",
-      "description": "Wooden stock and grip. Compatible with Bulldog, Kalash, and Shambler.",
-      "itemIds": [
-        "volga-mod-stock-and-grip"
-      ]
+        "gear-14"
+      ],
+      "description": "Attached to a Kalash near the crashed plane (same area as the Compass)."
     },
     {
       "id": "volga-pin-98",
       "x": 62,
       "y": 661,
       "category": "weapon_upgrade",
-      "title": "Short Barrel and Suppressor Upgrade",
-      "description": "Compact suppressed barrel for close-quarters stealth. Compatible with Bulldog and Kalash.",
+      "title": "Kalash Short Barrel & Suppressor + Reflex Sight",
       "itemIds": [
-        "volga-mod-short-barrel-suppressor"
-      ]
+        "gear-15"
+      ],
+      "description": "Found on bandit rifles in the early northern camps and church perimeter huts."
     },
     {
-      "id": "volga-pin-99",
-      "x": 80.5,
-      "y": 660.5,
+      "id": "volga-pin-91",
+      "x": 774.28,
+      "y": 509.82,
       "category": "weapon_upgrade",
-      "title": "Reflex Sight Upgrade (West Depot)",
-      "description": "Pre-war reflex sight for close and medium range. Compatible with all primary weapons.",
+      "title": "Kalash 45-Round Extended Mag",
       "itemIds": [
-        "volga-mod-reflex-west"
-      ]
+        "gear-16"
+      ],
+      "description": "Attached to a Kalash inside a bandit camp in northern/central Volga."
+    },
+    {
+      "id": "volga-pin-93",
+      "x": 1667.21,
+      "y": 704.77,
+      "category": "weapon_upgrade",
+      "title": "Kalash Heavy Stock & Semi-Grip Stock",
+      "itemIds": [
+        "gear-17"
+      ],
+      "description": "Semi-grip is on a Kalash south of the Terminal (in the 3 flooded rectangular pits); Heavy Stock is in eastern Volga bandit safehouses."
     },
     {
       "id": "volga-pin-100",
       "x": 332,
       "y": 503,
       "category": "weapon_upgrade",
-      "title": "Double Barrels Upgrade",
-      "description": "Allows chambering two shells for salvo or sequential fire. Compatible with Ashot.",
+      "title": "Ashot Double Barrels & Suppressor",
       "itemIds": [
-        "volga-mod-ashot-double-barrels"
-      ]
+        "gear-18"
+      ],
+      "description": "Found on Ashots at Volga bandit camps (suppressor is shared with the Shambler)."
     },
     {
-      "id": "volga-pin-101",
-      "x": 349.5,
-      "y": 503,
+      "id": "volga-pin-96",
+      "x": 619.5,
+      "y": 1221.5,
       "category": "weapon_upgrade",
-      "title": "Reflex Sight Upgrade (Southwest)",
-      "description": "Pre-war reflex sight for close and medium range. Compatible with all primary weapons.",
+      "title": "Revolver 8-Shot Cylinder",
       "itemIds": [
-        "volga-mod-reflex-sw"
-      ]
+        "gear-21"
+      ],
+      "description": "Found on a Revolver inside a Volga bandit hideout/safehouse."
     }
   ],
   "pois": [

@@ -1,11 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import {
   ChevronDown,
   Copy,
   DatabaseBackup,
   Minus,
-  Search,
   Settings,
   Square,
   UserRound,
@@ -22,10 +21,7 @@ interface TitleBarProps {
 
 export function TitleBar({ onOpenProfiles, onOpenBackup, onOpenSettings }: TitleBarProps) {
   const [isMaximized, setIsMaximized] = useState(false);
-  const searchInputRef = useRef<HTMLInputElement>(null);
 
-  const globalSearchQuery = useProgressStore((s) => s.globalSearchQuery);
-  const setGlobalSearchQuery = useProgressStore((s) => s.setGlobalSearchQuery);
   const activeProfileId = useProgressStore((s) => s.activeProfileId);
   const profiles = useProgressStore((s) => s.profiles);
   const lastSavedAt = useProgressStore((s) => s.lastSavedAt);
@@ -35,17 +31,6 @@ export function TitleBar({ onOpenProfiles, onOpenBackup, onOpenSettings }: Title
     () => computeObtainablesStats(activeProfile?.obtainedItems ?? {}),
     [activeProfile?.obtainedItems],
   );
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault();
-        searchInputRef.current?.focus();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
 
   useEffect(() => {
     if (!isTauriRuntime()) {
@@ -110,11 +95,11 @@ export function TitleBar({ onOpenProfiles, onOpenBackup, onOpenSettings }: Title
 
   return (
     <header className="flex h-12 w-full shrink-0 select-none items-center gap-2 border-b border-[var(--border-hairline)] bg-[var(--bg-chrome)]">
-      {/* Left Brand / Draggable Title Region */}
+      {/* Left Brand + Flexible Draggable Title Region */}
       <div
         data-tauri-drag-region
         onDoubleClick={() => void handleToggleMaximize()}
-        className="flex h-full min-w-0 shrink-0 items-center gap-2.5 pl-4 pr-3"
+        className="flex h-full min-w-0 flex-1 items-center gap-2.5 pl-4 pr-3"
       >
         <span
           data-tauri-drag-region
@@ -129,48 +114,21 @@ export function TitleBar({ onOpenProfiles, onOpenBackup, onOpenSettings }: Title
         </span>
         <span
           data-tauri-drag-region
-          className="hidden text-xs font-semibold tracking-[0.08em] text-[var(--text-primary)] lg:inline"
+          className="truncate text-xs font-semibold tracking-[0.08em] text-[var(--text-primary)]"
         >
           AURORA FIELD DOSSIER
         </span>
-      </div>
-
-      {/* Flexible Drag Spacer + Centered Pill Search */}
-      <div
-        data-tauri-drag-region
-        onDoubleClick={() => void handleToggleMaximize()}
-        className="flex h-full min-w-0 flex-1 items-center justify-center px-2"
-      >
-        <div className="relative flex w-full max-w-sm items-center">
-          <Search
-            className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-[var(--text-muted)]"
-            strokeWidth={2}
-            aria-hidden="true"
-          />
-          <input
-            ref={searchInputRef}
-            type="text"
-            value={globalSearchQuery}
-            onChange={(e) => setGlobalSearchQuery(e.target.value)}
-            placeholder="Search items, weapons, chapters…"
-            aria-label="Global search"
-            className="h-8 w-full rounded-full border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] pl-9 pr-14 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-nixie)] focus:outline-none"
-          />
-          {globalSearchQuery ? (
-            <button
-              type="button"
-              onClick={() => setGlobalSearchQuery('')}
-              aria-label="Clear search"
-              className="launcher-control absolute right-2 flex h-5 w-5 items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
-            >
-              <X className="h-3 w-3" strokeWidth={2.25} />
-            </button>
-          ) : (
-            <span className="pointer-events-none absolute right-2.5 hidden rounded border border-[var(--border-hairline)] bg-[var(--bg-card)] px-1.5 py-0.5 font-mono text-[0.625rem] text-[var(--text-muted)] sm:inline-block">
-              Ctrl+K
-            </span>
-          )}
-        </div>
+        <span
+          data-tauri-drag-region
+          aria-hidden="true"
+          className="hidden h-3 w-px bg-[var(--border-hairline)] sm:inline-block"
+        />
+        <span
+          data-tauri-drag-region
+          className="hidden truncate font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-[var(--text-muted)] sm:inline-block"
+        >
+          Metro Exodus Companion
+        </span>
       </div>
 
       {/* Right Utility Controls (Outside Drag Region) */}
