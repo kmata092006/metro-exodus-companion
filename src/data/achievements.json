@@ -1,0 +1,558 @@
+[
+  {
+    "id": "brakeman",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "moscow",
+    "name": "Brakeman",
+    "description": "Detach all cars on the Moscow level.",
+    "isMissable": true
+  },
+  {
+    "id": "exodus",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "moscow",
+    "name": "Exodus",
+    "description": "Complete the Moscow level."
+  },
+  {
+    "id": "aurora",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "winter",
+    "name": "Aurora",
+    "description": "Name the locomotive."
+  },
+  {
+    "id": "regatta",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "the-volga",
+    "name": "Regatta",
+    "description": "Get into a boat."
+  },
+  {
+    "id": "railwayman",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "the-volga",
+    "name": "Railwayman",
+    "description": "Get into the trolley."
+  },
+  {
+    "id": "friend-of-the-crew",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "the-volga",
+    "name": "Friend of the Crew",
+    "description": "Find the guitar and teddy bear on the Volga level.",
+    "isMissable": true
+  },
+  {
+    "id": "long-distance-passenger",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "the-volga",
+    "name": "Long Distance Passenger",
+    "description": "Find the passenger train car.",
+    "isMissable": true
+  },
+  {
+    "id": "fisherman",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "the-volga",
+    "name": "Fisherman",
+    "description": "Kill the Tsar-Fish (Catfish).",
+    "isMissable": true
+  },
+  {
+    "id": "lower-the-bridge",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "the-volga",
+    "name": "Lower the Bridge",
+    "description": "Complete the Volga level."
+  },
+  {
+    "id": "duke",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "the-volga",
+    "name": "Duke",
+    "description": "Duke survives the Volga chapter.",
+    "isMissable": true
+  },
+  {
+    "id": "righteous-vengeance",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "yamantau",
+    "name": "Righteous Vengeance",
+    "description": "Kill 90 cannibals.",
+    "isMissable": true
+  },
+  {
+    "id": "spoiled-dinner",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "yamantau",
+    "name": "Spoiled Dinner",
+    "description": "Complete the Yamantau level."
+  },
+  {
+    "id": "driver",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "the-caspian",
+    "name": "Driver",
+    "description": "Drive the Bukhanka van."
+  },
+  {
+    "id": "carmaheddon",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "the-caspian",
+    "name": "Carmaheddon",
+    "description": "Make 50 kills with the Bukhanka."
+  },
+  {
+    "id": "roller-coaster",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "the-caspian",
+    "name": "Roller Coaster",
+    "description": "Use the bucket lift on the Caspian level to reach the oasis."
+  },
+  {
+    "id": "complete-road-map",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "the-caspian",
+    "name": "Complete Road Map",
+    "description": "Find the maps in the laboratory."
+  },
+  {
+    "id": "new-order",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "the-caspian",
+    "name": "New Order",
+    "description": "Complete the Caspian level."
+  },
+  {
+    "id": "damir",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "the-caspian",
+    "name": "Damir",
+    "description": "Damir stays with the crew.",
+    "isMissable": true
+  },
+  {
+    "id": "gorko",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "summer",
+    "name": "Gor'ko!",
+    "description": "Attend the wedding on the Summer level.",
+    "isMissable": true
+  },
+  {
+    "id": "decommunization",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "the-taiga",
+    "name": "Decommunization",
+    "description": "Destroy the biggest statue in front of the children's camp on the Taiga level.",
+    "isMissable": true
+  },
+  {
+    "id": "master-of-the-forest",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "the-taiga",
+    "name": "Master of the Forest",
+    "description": "Stand your ground against the Bear at the first encounter."
+  },
+  {
+    "id": "5-oclock",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "the-taiga",
+    "name": "5 O'Clock",
+    "description": "Take part in the Admiral's tea party on the Taiga level.",
+    "isMissable": true
+  },
+  {
+    "id": "forest-child",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "the-taiga",
+    "name": "Forest Child",
+    "description": "Finish the Taiga level without attacking anyone or getting noticed.",
+    "isMissable": true
+  },
+  {
+    "id": "sword-of-damocles",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "the-taiga",
+    "name": "Sword of Damocles",
+    "description": "Complete the Taiga level."
+  },
+  {
+    "id": "alyosha",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "the-taiga",
+    "name": "Alyosha",
+    "description": "Alyosha doesn't get wounded on the Taiga level.",
+    "isMissable": true
+  },
+  {
+    "id": "putrification",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "the-dead-city",
+    "name": "Putrification",
+    "description": "Pass the putrid tunnel."
+  },
+  {
+    "id": "guide",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "the-dead-city",
+    "name": "Guide",
+    "description": "Pass the Research Facility without killing a Blind One on the Dead City level.",
+    "isMissable": true
+  },
+  {
+    "id": "full-strength",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "endings",
+    "name": "Full Strength",
+    "description": "Duke and Damir stay with the crew, and Alyosha doesn't get wounded.",
+    "isMissable": true
+  },
+  {
+    "id": "eternal-voyage",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "endings",
+    "name": "Eternal Voyage",
+    "description": "Save Anna by paying the ultimate price (bad ending).",
+    "isMissable": true
+  },
+  {
+    "id": "your-destination",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "endings",
+    "name": "Your Destination",
+    "description": "Assume command of the Order (good ending).",
+    "isMissable": true
+  },
+  {
+    "id": "hardcore",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "endings",
+    "name": "Hardcore",
+    "description": "Complete the game in Ranger Hardcore mode."
+  },
+  {
+    "id": "librarian",
+    "storefrontIds": {},
+    "segment": "base",
+    "name": "Librarian",
+    "description": "Find all 70 hidden Diary pages.",
+    "isMissable": true
+  },
+  {
+    "id": "old-world-pictures",
+    "storefrontIds": {},
+    "segment": "base",
+    "name": "Old World Pictures",
+    "description": "Find all 21 postcards.",
+    "isMissable": true
+  },
+  {
+    "id": "dressed-for-success",
+    "storefrontIds": {},
+    "segment": "base",
+    "name": "Dressed for Success",
+    "description": "Find all upgrades for Artyom's suit.",
+    "isMissable": true
+  },
+  {
+    "id": "gunsmith",
+    "storefrontIds": {},
+    "segment": "base",
+    "name": "Gunsmith",
+    "description": "Install a modification of each category on a single weapon."
+  },
+  {
+    "id": "professional",
+    "storefrontIds": {},
+    "segment": "base",
+    "name": "Professional",
+    "description": "Make at least one kill with every ranged weapon."
+  },
+  {
+    "id": "tidyman",
+    "storefrontIds": {},
+    "segment": "base",
+    "name": "Tidyman",
+    "description": "Spend 500 chemical resources on cleaning weapons."
+  },
+  {
+    "id": "handyman",
+    "storefrontIds": {},
+    "segment": "base",
+    "name": "Handyman",
+    "description": "Spend 500 consumable resources on crafting."
+  },
+  {
+    "id": "martian",
+    "storefrontIds": {},
+    "segment": "base",
+    "name": "Martian",
+    "description": "Patch the gas mask."
+  },
+  {
+    "id": "last-breath",
+    "storefrontIds": {},
+    "segment": "base",
+    "name": "Last Breath",
+    "description": "After running out of filters in a hazard zone, craft a new one while suffocating."
+  },
+  {
+    "id": "antibiotic",
+    "storefrontIds": {},
+    "segment": "base",
+    "name": "Antibiotic",
+    "description": "Kill 300 mutants."
+  },
+  {
+    "id": "stay-back",
+    "storefrontIds": {},
+    "segment": "base",
+    "name": "Stay Back",
+    "description": "Kill 50 enemies at long distance."
+  },
+  {
+    "id": "silent-marksman",
+    "storefrontIds": {},
+    "segment": "base",
+    "name": "Silent Marksman",
+    "description": "Kill 30 enemies with the Tikhar."
+  },
+  {
+    "id": "robin-hood",
+    "storefrontIds": {},
+    "segment": "base",
+    "name": "Robin Hood",
+    "description": "Kill 30 enemies with the Crossbow."
+  },
+  {
+    "id": "headhunter",
+    "storefrontIds": {},
+    "segment": "base",
+    "name": "Headhunter",
+    "description": "Kill 300 human enemies."
+  },
+  {
+    "id": "saboteur",
+    "storefrontIds": {},
+    "segment": "base",
+    "name": "Saboteur",
+    "description": "Melee-kill or stun 50 enemies."
+  },
+  {
+    "id": "kaleidoscope",
+    "storefrontIds": {},
+    "segment": "base",
+    "name": "Kaleidoscope",
+    "description": "Kill 3 enemies using a sniper scope while wearing the gas mask and using Night Vision Goggles."
+  },
+  {
+    "id": "firebird",
+    "storefrontIds": {},
+    "segment": "base",
+    "name": "Firebird",
+    "description": "Kill a Demon with fire."
+  },
+  {
+    "id": "join-us-on-air",
+    "storefrontIds": {},
+    "segment": "base",
+    "name": "Join Us on Air",
+    "description": "Find a tune on the radio."
+  },
+  {
+    "id": "toy-seller",
+    "storefrontIds": {},
+    "segment": "base",
+    "name": "Toy Seller",
+    "description": "Find 3 toys in New Game+ mode: teddy bear, sun, and fish.",
+    "isMissable": true
+  },
+  {
+    "id": "mutation",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "endings",
+    "name": "Mutation",
+    "description": "Complete the game in New Game+ mode using any modification."
+  },
+  {
+    "id": "iron-mode",
+    "storefrontIds": {},
+    "segment": "base",
+    "chapterId": "endings",
+    "name": "Iron Mode",
+    "description": "Complete the game in Iron Mode."
+  },
+  {
+    "id": "ttc-new-year",
+    "storefrontIds": {},
+    "segment": "dlc",
+    "chapterId": "the-two-colonels",
+    "name": "New Year",
+    "description": "Celebrate the New Year in The Two Colonels chapter."
+  },
+  {
+    "id": "ttc-duty-and-conscience",
+    "storefrontIds": {},
+    "segment": "dlc",
+    "chapterId": "the-two-colonels",
+    "name": "Duty and Conscience",
+    "description": "Make a moral choice in The Two Colonels chapter."
+  },
+  {
+    "id": "ttc-father-and-son",
+    "storefrontIds": {},
+    "segment": "dlc",
+    "chapterId": "the-two-colonels",
+    "name": "Father and Son",
+    "description": "Provide guidance for Kirill in The Two Colonels chapter."
+  },
+  {
+    "id": "ttc-real-colonel",
+    "storefrontIds": {},
+    "segment": "dlc",
+    "chapterId": "the-two-colonels",
+    "name": "Real Colonel",
+    "description": "Complete The Two Colonels chapter."
+  },
+  {
+    "id": "ttc-the-whole-picture",
+    "storefrontIds": {},
+    "segment": "dlc",
+    "chapterId": "the-two-colonels",
+    "name": "The Whole Picture",
+    "description": "Find all 9 hidden Diary pages in The Two Colonels chapter.",
+    "isMissable": true
+  },
+  {
+    "id": "ttc-quite-heavy",
+    "storefrontIds": {},
+    "segment": "dlc",
+    "chapterId": "the-two-colonels",
+    "name": "Mind You, It's Quite Heavy!",
+    "description": "Kill 3 Nosalises with the flamethrower's melee attack.",
+    "isMissable": true
+  },
+  {
+    "id": "ttc-dodge-master",
+    "storefrontIds": {},
+    "segment": "dlc",
+    "chapterId": "the-two-colonels",
+    "name": "Dodge Master",
+    "description": "Dodge all of the Blind One's throwing attacks.",
+    "isMissable": true
+  },
+  {
+    "id": "ttc-just-a-scratch",
+    "storefrontIds": {},
+    "segment": "dlc",
+    "chapterId": "the-two-colonels",
+    "name": "It's Just a Scratch",
+    "description": "Complete The Two Colonels chapter without using any Medkits on Normal or higher difficulty.",
+    "isMissable": true
+  },
+  {
+    "id": "ss-last-hero",
+    "storefrontIds": {},
+    "segment": "dlc",
+    "chapterId": "sams-story",
+    "name": "The Last Hero",
+    "description": "Complete the Sam's Story chapter."
+  },
+  {
+    "id": "ss-man-of-principle",
+    "storefrontIds": {},
+    "segment": "dlc",
+    "chapterId": "sams-story",
+    "name": "A Man of Principle",
+    "description": "Complete the Sam's Story chapter earning the Captain's full trust.",
+    "isMissable": true
+  },
+  {
+    "id": "ss-cinephile",
+    "storefrontIds": {},
+    "segment": "dlc",
+    "chapterId": "sams-story",
+    "name": "Cinephile",
+    "description": "Organize a documentary screening in the Sam's Story chapter.",
+    "isMissable": true
+  },
+  {
+    "id": "ss-trapper",
+    "storefrontIds": {},
+    "segment": "dlc",
+    "chapterId": "sams-story",
+    "name": "Trapper",
+    "description": "Set all 5 traps in the Sam's Story chapter as the Captain requests.",
+    "isMissable": true
+  },
+  {
+    "id": "ss-great-owl",
+    "storefrontIds": {},
+    "segment": "dlc",
+    "chapterId": "sams-story",
+    "name": "Great Owl",
+    "description": "Find all the Night Hunters' secret stashes in the Sam's Story chapter.",
+    "isMissable": true
+  },
+  {
+    "id": "ss-music-lover",
+    "storefrontIds": {},
+    "segment": "dlc",
+    "chapterId": "sams-story",
+    "name": "Music Lover",
+    "description": "Collect all harmonica melodies in the Sam's Story chapter.",
+    "isMissable": true
+  },
+  {
+    "id": "ss-lord-of-war",
+    "storefrontIds": {},
+    "segment": "dlc",
+    "chapterId": "sams-story",
+    "name": "Lord of War",
+    "description": "Collect all upgrades for the Sammy rifle and Stallion pistol in the Sam's Story chapter.",
+    "isMissable": true
+  },
+  {
+    "id": "ss-untouchable",
+    "storefrontIds": {},
+    "segment": "dlc",
+    "chapterId": "sams-story",
+    "name": "Untouchable",
+    "description": "Complete Sam's Story on Normal or higher difficulty without dying in Batwing encounters.",
+    "isMissable": true
+  }
+]

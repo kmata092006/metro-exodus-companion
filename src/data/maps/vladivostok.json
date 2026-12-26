@@ -1,0 +1,486 @@
+{
+  "id": "vladivostok",
+  "chapterId": "sams-story",
+  "name": "Vladivostok (Sam's Story)",
+  "segment": "dlc",
+  "bounds": [
+    1024,
+    1024
+  ],
+  "imagePath": "/assets/maps/vladivostok.png",
+  "pins": [
+    {
+      "id": "vladivostok-pin-1",
+      "x": 292.04,
+      "y": 696.85,
+      "category": "diary",
+      "title": "Note to Korzh",
+      "description": "Second floor of the first building explored after getting the motorboat, next to a body near an open window just before the NVG room.",
+      "itemIds": [
+        "vladivostok-diary-01"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-6",
+      "x": 350.5,
+      "y": 686.5,
+      "category": "diary",
+      "title": "Absence Note",
+      "description": "Ground floor music/classroom area of the abandoned school across the flooded plaza, on a desk near the barricaded stairs.",
+      "itemIds": [
+        "vladivostok-diary-02"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-9",
+      "x": 394.92,
+      "y": 598.92,
+      "category": "diary",
+      "title": "Survivor's Note",
+      "description": "Multi-story residential building where you locate the Captain, on the window ledge beside the pipe you slide down.",
+      "itemIds": [
+        "vladivostok-diary-03"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-diary-04",
+      "x": 452,
+      "y": 585,
+      "category": "diary",
+      "title": "A Note from Korzh",
+      "description": "On a sofa upstairs in the first building entered on the way to confront the sniper. (Estimated map coordinate)",
+      "itemIds": [
+        "vladivostok-diary-04"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-diary-05",
+      "x": 505,
+      "y": 600,
+      "category": "diary",
+      "title": "Company Charter",
+      "description": "Locked inside the Car Dealership safe. (Estimated map coordinate)",
+      "itemIds": [
+        "vladivostok-diary-05"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-diary-06",
+      "x": 572,
+      "y": 560,
+      "category": "diary",
+      "title": "Engineer's Note",
+      "description": "Past the lurker minefield toward the Fire Depot, climb the ladder into the bandit hideout and check the small fridge/safe on the right. (Estimated map coordinate)",
+      "itemIds": [
+        "vladivostok-diary-06"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-diary-07",
+      "x": 635,
+      "y": 515,
+      "category": "diary",
+      "title": "A Note from the Boss",
+      "description": "After raising the gate into the toxic fog zone, on a crate inside the first worm-infested building. (Estimated map coordinate)",
+      "itemIds": [
+        "vladivostok-diary-07"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-diary-08",
+      "x": 672,
+      "y": 480,
+      "category": "diary",
+      "title": "Tail's Diary",
+      "description": "Upper level of the docked ship with a glowing pharmacy sign, on a table beside the walkway. (Estimated map coordinate)",
+      "itemIds": [
+        "vladivostok-diary-08"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-diary-09",
+      "x": 618,
+      "y": 415,
+      "category": "diary",
+      "title": "A Guard's Journal",
+      "description": "Inside the converted bus safehouse across from a workbench just after exiting the toxic fog before the Fire Depot. (Estimated map coordinate)",
+      "itemIds": [
+        "vladivostok-diary-09"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-diary-10",
+      "x": 612,
+      "y": 315,
+      "category": "diary",
+      "title": "Boss' Notice",
+      "description": "Inside the Fire Depot: after picking up the protective suits, head upstairs to the desk right before the zipline. (Estimated map coordinate)",
+      "itemIds": [
+        "vladivostok-diary-10"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-diary-11",
+      "x": 642,
+      "y": 235,
+      "category": "diary",
+      "title": "Seryi's Note",
+      "description": "Immediately after taking the Fire Depot zipline, enter the ruined house ahead and check the dresser left of the workbench. (Estimated map coordinate)",
+      "itemIds": [
+        "vladivostok-diary-11"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-7",
+      "x": 356.25,
+      "y": 694,
+      "category": "sheet_music",
+      "title": "Harmonica Melody #1",
+      "description": "Harmonica Melody #1 in Vladivostok.",
+      "itemIds": [
+        "vladivostok-melody-01"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-23",
+      "x": 331,
+      "y": 564,
+      "category": "sheet_music",
+      "title": "Harmonica Melody #2",
+      "description": "Found by the piano.",
+      "itemIds": [
+        "vladivostok-melody-02"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-10",
+      "x": 514.77,
+      "y": 615.71,
+      "category": "sheet_music",
+      "title": "Harmonica Melody #3",
+      "description": "Harmonica Melody #3 in Vladivostok.",
+      "itemIds": [
+        "vladivostok-melody-03"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-13",
+      "x": 636.75,
+      "y": 579.12,
+      "category": "sheet_music",
+      "title": "Harmonica Melody #4",
+      "description": "Harmonica Melody #4 in Vladivostok.",
+      "itemIds": [
+        "vladivostok-melody-04"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-18",
+      "x": 658.32,
+      "y": 445.65,
+      "category": "sheet_music",
+      "title": "Harmonica Melody #5",
+      "description": "Harmonica Melody #5 in Vladivostok.",
+      "itemIds": [
+        "vladivostok-melody-05"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-31",
+      "x": 631.5,
+      "y": 467.5,
+      "category": "sheet_music",
+      "title": "Harmonica Melody #6",
+      "description": "Harmonica Melody #6 in Vladivostok.",
+      "itemIds": [
+        "vladivostok-melody-06"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-32",
+      "x": 565.5,
+      "y": 393.5,
+      "category": "sheet_music",
+      "title": "Harmonica Melody #7",
+      "description": "Up the ladder on the outside of the building, cut the traps, and go through the yellow door.",
+      "itemIds": [
+        "vladivostok-melody-07"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-35",
+      "x": 604,
+      "y": 209.5,
+      "category": "sheet_music",
+      "title": "Harmonica Melody #8",
+      "description": "From the pier, head right up the stairs along the walkway; pinned to the wall ahead.",
+      "itemIds": [
+        "vladivostok-melody-08"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-36",
+      "x": 673.5,
+      "y": 182,
+      "category": "sheet_music",
+      "title": "Harmonica Melody #9",
+      "description": "Attached to the side of a green rail car.",
+      "itemIds": [
+        "vladivostok-melody-09"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-2",
+      "x": 264.81,
+      "y": 696.15,
+      "category": "suit_upgrade",
+      "title": "Night Vision Goggles Upgrade",
+      "description": "Suit upgrade found in Vladivostok (Sam's Story).",
+      "itemIds": [
+        "vladivostok-suit-night-vision-goggles"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-3",
+      "x": 277.75,
+      "y": 710,
+      "category": "suit_upgrade",
+      "title": "Throwing Weapons Harness Upgrade",
+      "description": "Increases throwing weapon carrying capacity (Sam's Story).",
+      "itemIds": [
+        "vladivostok-suit-throwing-weapons-harness"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-14",
+      "x": 628.26,
+      "y": 583.36,
+      "category": "suit_upgrade",
+      "title": "Reinforced Helmet Upgrade",
+      "description": "Reinforced helmet upgrade in Vladivostok (Sam's Story).",
+      "itemIds": [
+        "vladivostok-suit-reinforced-helmet"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-16",
+      "x": 669.98,
+      "y": 437.35,
+      "category": "suit_upgrade",
+      "title": "Ammo Pouches Upgrade",
+      "description": "Increases ammo carrying capacity in Vladivostok (Sam's Story).",
+      "itemIds": [
+        "vladivostok-suit-ammo-pouches"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-25",
+      "x": 370.52,
+      "y": 611.65,
+      "category": "suit_upgrade",
+      "title": "Extended Battery Upgrade",
+      "description": "Upstairs, head to the balcony, kick the boxes in the doorway, and shoot the glass jars inside the cubby behind.",
+      "itemIds": [
+        "vladivostok-suit-extended-battery"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-20",
+      "x": 268.7,
+      "y": 716.3,
+      "category": "weapon_upgrade",
+      "title": "Sammy Rifle",
+      "description": "In the same room on the banister as the armor upgrade.",
+      "itemIds": [
+        "vladivostok-mod-sammy-rifle"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-21",
+      "x": 331.63,
+      "y": 694.38,
+      "category": "weapon_upgrade",
+      "title": "Sammy Sight & Laser Bundle",
+      "description": "Sammy rifle attachments featuring reflex sight and laser sight.",
+      "itemIds": [
+        "vladivostok-mod-sammy-reflex",
+        "vladivostok-mod-sammy-laser"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-22",
+      "x": 316.78,
+      "y": 573.46,
+      "category": "weapon_upgrade",
+      "title": "Stallion Suppressor & Laser",
+      "description": "Stallion pistol suppressor and laser sight attachments.",
+      "itemIds": [
+        "vladivostok-mod-stallion-suppressor",
+        "vladivostok-mod-stallion-laser"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-24",
+      "x": 381.13,
+      "y": 610.23,
+      "category": "weapon_upgrade",
+      "title": "Stallion Mag & Thermal Sight",
+      "description": "Cut the rope through the hole in the wall next to the red door.",
+      "itemIds": [
+        "vladivostok-mod-stallion-ext-mag-1",
+        "vladivostok-mod-sammy-thermal-sight"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-26",
+      "x": 494.27,
+      "y": 564.98,
+      "category": "weapon_upgrade",
+      "title": "Stallion Mag & Laser (Canal)",
+      "description": "Crawl under the table through the hole in the wall; attachments lie on the table inside.",
+      "itemIds": [
+        "vladivostok-mod-stallion-ext-mag-2",
+        "vladivostok-mod-stallion-laser-2"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-27",
+      "x": 627.91,
+      "y": 597.51,
+      "category": "weapon_upgrade",
+      "title": "Stallion Suppressor & Reflex",
+      "description": "Same room as the Reinforced Helmet; pass through the red door and around the balcony to reach the valve.",
+      "itemIds": [
+        "vladivostok-mod-stallion-suppressor-2",
+        "vladivostok-mod-stallion-reflex"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-28",
+      "x": 665.5,
+      "y": 363.75,
+      "category": "weapon_upgrade",
+      "title": "Sammy Mag, Reflex & NVG Bundle",
+      "description": "From the workbench, cross the makeshift bridge through the corner of the building and crawl under the table.",
+      "itemIds": [
+        "vladivostok-mod-sammy-ext-mag-1",
+        "vladivostok-mod-sammy-closed-reflex",
+        "vladivostok-mod-sammy-nvg-scope"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-30",
+      "x": 707.5,
+      "y": 354.5,
+      "category": "weapon_upgrade",
+      "title": "Sammy Heavy Stock & High-Cap Mag",
+      "description": "Located beside the motorboat dock.",
+      "itemIds": [
+        "vladivostok-mod-sammy-heavy-stock",
+        "vladivostok-mod-sammy-high-cap-mag"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-33",
+      "x": 599,
+      "y": 367,
+      "category": "weapon_upgrade",
+      "title": "Stallion Stock & Full-Auto",
+      "description": "Go through the right side under bandit sign 312 to open the rusted door.",
+      "itemIds": [
+        "vladivostok-mod-stallion-stable-stock",
+        "vladivostok-mod-stallion-full-auto"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-34",
+      "x": 567.1,
+      "y": 267.29,
+      "category": "weapon_upgrade",
+      "title": "Sammy Reinforced Stock & Ext Mag",
+      "description": "From the marker, head to the first red flag and up the walkway by the body while searching for the Captain's friends.",
+      "itemIds": [
+        "vladivostok-mod-sammy-reinforced-stock",
+        "vladivostok-mod-sammy-ext-mag-2"
+      ]
+    },
+    {
+      "id": "vladivostok-pin-37",
+      "x": 675.5,
+      "y": 191,
+      "category": "weapon_upgrade",
+      "title": "Railcar Scope, Mag & Flashlight",
+      "description": "After finding Melody #9, grab petrol by the fire to fill the generator, lift the blue water container, and crawl through the pipe.",
+      "itemIds": [
+        "vladivostok-mod-sammy-collimator",
+        "vladivostok-mod-stallion-ext-mag-3",
+        "vladivostok-mod-stallion-flashlight"
+      ]
+    }
+  ],
+  "pois": [
+    {
+      "id": "vladivostok-poi-4",
+      "x": 149.5,
+      "y": 838,
+      "category": "craft_bench",
+      "title": "Craft Bench"
+    },
+    {
+      "id": "vladivostok-poi-5",
+      "x": 338,
+      "y": 703.5,
+      "category": "craft_bench",
+      "title": "Craft Bench"
+    },
+    {
+      "id": "vladivostok-poi-8",
+      "x": 375.47,
+      "y": 602.81,
+      "category": "craft_bench",
+      "title": "Craft Bench"
+    },
+    {
+      "id": "vladivostok-poi-11",
+      "x": 520.78,
+      "y": 616.95,
+      "category": "craft_bench",
+      "title": "Craft Bench"
+    },
+    {
+      "id": "vladivostok-poi-12",
+      "x": 627.91,
+      "y": 567.81,
+      "category": "craft_bench",
+      "title": "Craft Bench"
+    },
+    {
+      "id": "vladivostok-poi-15",
+      "x": 688.37,
+      "y": 528.56,
+      "category": "motorboat",
+      "title": "Motorboat"
+    },
+    {
+      "id": "vladivostok-poi-17",
+      "x": 655.66,
+      "y": 451.31,
+      "category": "craft_bench",
+      "title": "Craft Bench"
+    },
+    {
+      "id": "vladivostok-poi-19",
+      "x": 583,
+      "y": 548,
+      "category": "craft_bench",
+      "title": "Craft Bench"
+    },
+    {
+      "id": "vladivostok-poi-29",
+      "x": 716,
+      "y": 360.5,
+      "category": "motorboat",
+      "title": "Motorboat"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "id": "yamantau",
+  "chapterId": "yamantau",
+  "name": "Yamantau",
+  "segment": "base",
+  "bounds": [
+    2048,
+    2048
+  ],
+  "imagePath": "/assets/maps/yamantau.png",
+  "pins": [
+    {
+      "id": "yamantau-pin-diary-01",
+      "x": 1021.06,
+      "y": 1634.83,
+      "category": "diary",
+      "title": "Diary Page #1",
+      "description": "After meeting the \"government\" and riding the spiral elevator up, on a table with other papers beside the phone.",
+      "itemIds": [
+        "yamantau-diary-01"
+      ]
+    },
+    {
+      "id": "yamantau-pin-postcard-09",
+      "x": 955,
+      "y": 1695,
+      "category": "postcard",
+      "title": "Postcard #9",
+      "description": "Frozen morgue area: squeeze past the shelves, turn on the wall light switch, crawl into the target-practice room, and grab the postcard off the wall ahead. (Estimated map coordinate)",
+      "itemIds": [
+        "yamantau-postcard-09"
+      ]
+    },
+    {
+      "id": "yamantau-pin-diary-02",
+      "x": 1015,
+      "y": 1715,
+      "category": "diary",
+      "title": "Diary Page #2",
+      "description": "In the same frozen morgue target-practice room as Postcard #9, sitting on a crate to the left. (Estimated map coordinate)",
+      "itemIds": [
+        "yamantau-diary-02"
+      ]
+    },
+    {
+      "id": "yamantau-pin-armory-kalash",
+      "x": 1085,
+      "y": 1710,
+      "category": "weapon_upgrade",
+      "title": "Armory Kalash & Attachments",
+      "description": "Weapon storage room immediately past the freezer meat lockers: Kalash on a table equipped with suppressed barrel and NV scope. (Estimated map coordinate)",
+      "itemIds": [
+        "yamantau-mod-kalash-short-suppressor",
+        "yamantau-mod-kalash-nv-scope"
+      ]
+    },
+    {
+      "id": "yamantau-pin-diary-03",
+      "x": 955,
+      "y": 1775,
+      "category": "diary",
+      "title": "Diary Page #3",
+      "description": "After crawling through the air duct into the corridor with flashing red lights, climb the boxes on the right to find the note beside a candle. (Estimated map coordinate)",
+      "itemIds": [
+        "yamantau-diary-03"
+      ]
+    },
+    {
+      "id": "yamantau-pin-gatling",
+      "x": 1035,
+      "y": 1785,
+      "category": "weapon_upgrade",
+      "title": "Gatling Heavy Gun",
+      "description": "Heavy rotary gun dropped by the armored cannibal mini-gunner before the cell block. (Estimated map coordinate)",
+      "itemIds": [
+        "yamantau-mod-gatling-heavy"
+      ]
+    },
+    {
+      "id": "yamantau-pin-diary-04",
+      "x": 1100,
+      "y": 1780,
+      "category": "diary",
+      "title": "Officer's Diary 1",
+      "description": "Inside the middle holding cell on the right side of the cell block marked with an orange skull sign. (Estimated map coordinate)",
+      "itemIds": [
+        "yamantau-diary-04"
+      ]
+    },
+    {
+      "id": "yamantau-pin-postcard-08",
+      "x": 965,
+      "y": 1845,
+      "category": "postcard",
+      "title": "Postcard #8",
+      "description": "Pinned to the wall immediately left of the double doors right after rescuing Anna. (Estimated map coordinate)",
+      "itemIds": [
+        "yamantau-postcard-08"
+      ]
+    },
+    {
+      "id": "yamantau-pin-diary-05",
+      "x": 1035,
+      "y": 1855,
+      "category": "diary",
+      "title": "Officer's Diary 2",
+      "description": "Through the double doors after rescuing Anna, on a crate/table left of the next elevator. (Estimated map coordinate)",
+      "itemIds": [
+        "yamantau-diary-05"
+      ]
+    },
+    {
+      "id": "yamantau-pin-diary-06",
+      "x": 1105,
+      "y": 1845,
+      "category": "diary",
+      "title": "Officer's Diary 3",
+      "description": "Found during the escape sequence with the crew near the end of the bunker level. (Estimated map coordinate)",
+      "itemIds": [
+        "yamantau-diary-06"
+      ]
+    }
+  ],
+  "pois": []
+}

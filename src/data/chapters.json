@@ -1,0 +1,106 @@
+[
+  {
+    "id": "introduction",
+    "name": "Introduction",
+    "segment": "base",
+    "order": 1,
+    "hasMap": false
+  },
+  {
+    "id": "moscow",
+    "name": "Moscow",
+    "segment": "base",
+    "order": 2,
+    "hasMap": false
+  },
+  {
+    "id": "winter",
+    "name": "Winter",
+    "segment": "base",
+    "order": 3,
+    "hasMap": false
+  },
+  {
+    "id": "the-volga",
+    "name": "The Volga",
+    "segment": "base",
+    "order": 4,
+    "hasMap": true,
+    "mapId": "the-volga"
+  },
+  {
+    "id": "spring",
+    "name": "Spring",
+    "segment": "base",
+    "order": 5,
+    "hasMap": false
+  },
+  {
+    "id": "yamantau",
+    "name": "Yamantau",
+    "segment": "base",
+    "order": 6,
+    "hasMap": true,
+    "mapId": "yamantau"
+  },
+  {
+    "id": "the-caspian",
+    "name": "The Caspian",
+    "segment": "base",
+    "order": 7,
+    "hasMap": true,
+    "mapId": "the-caspian"
+  },
+  {
+    "id": "summer",
+    "name": "Summer",
+    "segment": "base",
+    "order": 8,
+    "hasMap": false
+  },
+  {
+    "id": "the-taiga",
+    "name": "The Taiga",
+    "segment": "base",
+    "order": 9,
+    "hasMap": true,
+    "mapId": "the-taiga"
+  },
+  {
+    "id": "autumn",
+    "name": "Autumn",
+    "segment": "base",
+    "order": 10,
+    "hasMap": false
+  },
+  {
+    "id": "the-dead-city",
+    "name": "The Dead City",
+    "segment": "base",
+    "order": 11,
+    "hasMap": true,
+    "mapId": "the-dead-city"
+  },
+  {
+    "id": "endings",
+    "name": "Endings",
+    "segment": "base",
+    "order": 12,
+    "hasMap": false
+  },
+  {
+    "id": "the-two-colonels",
+    "name": "The Two Colonels",
+    "segment": "dlc",
+    "order": 13,
+    "hasMap": false
+  },
+  {
+    "id": "sams-story",
+    "name": "Sam's Story (Vladivostok)",
+    "segment": "dlc",
+    "order": 14,
+    "hasMap": true,
+    "mapId": "vladivostok"
+  }
+]

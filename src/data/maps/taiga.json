@@ -1,0 +1,440 @@
+{
+  "id": "the-taiga",
+  "chapterId": "the-taiga",
+  "name": "The Taiga",
+  "segment": "base",
+  "bounds": [
+    2048,
+    2048
+  ],
+  "imagePath": "/assets/maps/taiga.png",
+  "pins": [
+    {
+      "id": "taiga-pin-9",
+      "x": 229.3,
+      "y": 135.4,
+      "category": "diary",
+      "title": "Diary #45",
+      "description": "Collectible diary entry located in The Taiga (Wiki pin #45).",
+      "itemIds": [
+        "taiga-diary-45"
+      ]
+    },
+    {
+      "id": "taiga-pin-10",
+      "x": 411.87,
+      "y": 101.7,
+      "category": "diary",
+      "title": "Diary #46",
+      "description": "Collectible diary entry located in The Taiga (Wiki pin #46).",
+      "itemIds": [
+        "taiga-diary-46"
+      ]
+    },
+    {
+      "id": "taiga-pin-13",
+      "x": 454.59,
+      "y": 127.28,
+      "category": "diary",
+      "title": "Diary #47",
+      "description": "Collectible diary entry located in The Taiga (Wiki pin #47).",
+      "itemIds": [
+        "taiga-diary-47"
+      ]
+    },
+    {
+      "id": "taiga-pin-14",
+      "x": 538.59,
+      "y": 208.18,
+      "category": "diary",
+      "title": "Diary #48",
+      "description": "Collectible diary entry located in The Taiga (Wiki pin #48).",
+      "itemIds": [
+        "taiga-diary-48"
+      ]
+    },
+    {
+      "id": "taiga-pin-15",
+      "x": 662.88,
+      "y": 343.1,
+      "category": "diary",
+      "title": "Diary #49",
+      "description": "Collectible diary entry located in The Taiga (Wiki pin #49).",
+      "itemIds": [
+        "taiga-diary-49"
+      ]
+    },
+    {
+      "id": "taiga-pin-16",
+      "x": 625.38,
+      "y": 468.06,
+      "category": "diary",
+      "title": "Diary #50",
+      "description": "Collectible diary entry located in The Taiga (Wiki pin #50).",
+      "itemIds": [
+        "taiga-diary-50"
+      ]
+    },
+    {
+      "id": "taiga-pin-17",
+      "x": 869.95,
+      "y": 342.49,
+      "category": "diary",
+      "title": "Diary #51",
+      "description": "Collectible diary entry located in The Taiga (Wiki pin #51).",
+      "itemIds": [
+        "taiga-diary-51"
+      ]
+    },
+    {
+      "id": "taiga-pin-18",
+      "x": 730.42,
+      "y": 452.99,
+      "category": "diary",
+      "title": "Diary #52",
+      "description": "Collectible diary entry located in The Taiga (Wiki pin #52).",
+      "itemIds": [
+        "taiga-diary-52"
+      ]
+    },
+    {
+      "id": "taiga-pin-19",
+      "x": 759.43,
+      "y": 554.49,
+      "category": "diary",
+      "title": "Diary #53",
+      "description": "Collectible diary entry located in The Taiga (Wiki pin #53).",
+      "itemIds": [
+        "taiga-diary-53"
+      ]
+    },
+    {
+      "id": "taiga-pin-20",
+      "x": 555.44,
+      "y": 690.88,
+      "category": "diary",
+      "title": "Diary #54",
+      "description": "Collectible diary entry located in The Taiga (Wiki pin #54).",
+      "itemIds": [
+        "taiga-diary-54"
+      ]
+    },
+    {
+      "id": "taiga-pin-21",
+      "x": 729.74,
+      "y": 960.08,
+      "category": "diary",
+      "title": "Diary #55",
+      "description": "Collectible diary entry located in The Taiga (Wiki pin #55).",
+      "itemIds": [
+        "taiga-diary-55"
+      ]
+    },
+    {
+      "id": "taiga-pin-22",
+      "x": 817.71,
+      "y": 840.8,
+      "category": "diary",
+      "title": "Diary #56",
+      "description": "Collectible diary entry located in The Taiga (Wiki pin #56).",
+      "itemIds": [
+        "taiga-diary-56"
+      ]
+    },
+    {
+      "id": "taiga-pin-23",
+      "x": 1015.03,
+      "y": 785.69,
+      "category": "diary",
+      "title": "Diary #57",
+      "description": "Collectible diary entry located in The Taiga (Wiki pin #57).",
+      "itemIds": [
+        "taiga-diary-57"
+      ]
+    },
+    {
+      "id": "taiga-pin-24",
+      "x": 801.48,
+      "y": 970.01,
+      "category": "diary",
+      "title": "Diary #58",
+      "description": "Collectible diary entry located in The Taiga (Wiki pin #58).",
+      "itemIds": [
+        "taiga-diary-58"
+      ]
+    },
+    {
+      "id": "taiga-pin-25",
+      "x": 959.91,
+      "y": 1047.66,
+      "category": "diary",
+      "title": "Diary #59",
+      "description": "Collectible diary entry located in The Taiga (Wiki pin #59).",
+      "itemIds": [
+        "taiga-diary-59"
+      ]
+    },
+    {
+      "id": "taiga-pin-26",
+      "x": 698.04,
+      "y": 1242.46,
+      "category": "diary",
+      "title": "Diary #60",
+      "description": "Collectible diary entry located in The Taiga (Wiki pin #60).",
+      "itemIds": [
+        "taiga-diary-60"
+      ]
+    },
+    {
+      "id": "taiga-pin-27",
+      "x": 721.25,
+      "y": 1664.23,
+      "category": "diary",
+      "title": "Diary #61",
+      "description": "Collectible diary entry located in The Taiga (Wiki pin #61).",
+      "itemIds": [
+        "taiga-diary-61"
+      ]
+    },
+    {
+      "id": "taiga-pin-28",
+      "x": 854.24,
+      "y": 1624.24,
+      "category": "diary",
+      "title": "Diary #62",
+      "description": "Collectible diary entry located in The Taiga (Wiki pin #62).",
+      "itemIds": [
+        "taiga-diary-62"
+      ]
+    },
+    {
+      "id": "taiga-pin-12",
+      "x": 243.76,
+      "y": 97.76,
+      "category": "postcard",
+      "title": "Postcard #15",
+      "description": "Collectible postcard #15 located in The Taiga.",
+      "itemIds": [
+        "taiga-postcard-15"
+      ]
+    },
+    {
+      "id": "taiga-pin-30",
+      "x": 382.88,
+      "y": 131.34,
+      "category": "postcard",
+      "title": "Postcard #16",
+      "description": "Collectible postcard #16 located in The Taiga.",
+      "itemIds": [
+        "taiga-postcard-16"
+      ]
+    },
+    {
+      "id": "taiga-pin-31",
+      "x": 862.14,
+      "y": 881,
+      "category": "postcard",
+      "title": "Postcard #17",
+      "description": "Collectible postcard #17 located in The Taiga.",
+      "itemIds": [
+        "taiga-postcard-17"
+      ]
+    },
+    {
+      "id": "taiga-pin-32",
+      "x": 678.96,
+      "y": 1454.58,
+      "category": "postcard",
+      "title": "Postcard #18",
+      "description": "Collectible postcard #18 located in The Taiga.",
+      "itemIds": [
+        "taiga-postcard-18"
+      ]
+    },
+    {
+      "id": "taiga-pin-33",
+      "x": 872.14,
+      "y": 1619.17,
+      "category": "postcard",
+      "title": "Postcard #19",
+      "description": "Collectible postcard #19 located in The Taiga.",
+      "itemIds": [
+        "taiga-postcard-19"
+      ]
+    },
+    {
+      "id": "taiga-pin-29",
+      "x": 409.01,
+      "y": 144.94,
+      "category": "suit_upgrade",
+      "title": "Night Vision Goggles",
+      "description": "In the basement where Artyom needs to wear a gas mask. It's on a shelf guarded by a snake.",
+      "itemIds": [
+        "taiga-suit-nvg"
+      ]
+    },
+    {
+      "id": "taiga-pin-helsing-base",
+      "x": 295,
+      "y": 135,
+      "category": "weapon_upgrade",
+      "title": "Helsing Crossbow",
+      "description": "Strapped to the back of the statue outdoors right at the start of The Taiga after the railcar crash. (Estimated map coordinate)",
+      "itemIds": [
+        "taiga-mod-helsing-crossbow"
+      ]
+    },
+    {
+      "id": "taiga-pin-helsing-heavy-stock",
+      "x": 485,
+      "y": 225,
+      "category": "weapon_upgrade",
+      "title": "Helsing Heavy Stock & Forend",
+      "description": "Scavenged in the Pioneer camp shed/workshop area near the school. (Estimated map coordinate)",
+      "itemIds": [
+        "taiga-mod-helsing-heavy-stock"
+      ]
+    },
+    {
+      "id": "taiga-pin-helsing-8bolt-mag",
+      "x": 640,
+      "y": 745,
+      "category": "weapon_upgrade",
+      "title": "Helsing 8-Bolt Magazine",
+      "description": "High-capacity 8-bolt magazine found on a stashed Helsing along the Pioneer outpost / cemetery approach. (Estimated map coordinate)",
+      "itemIds": [
+        "taiga-mod-helsing-8bolt-mag"
+      ]
+    },
+    {
+      "id": "taiga-pin-helsing-twin-bow",
+      "x": 755,
+      "y": 1160,
+      "category": "weapon_upgrade",
+      "title": "Helsing Twin Bow System",
+      "description": "Pulley twin-bow mechanism found north of the pirate swamp camp in an elevated shack reached via zipline (or near the swamp gazebo). (Estimated map coordinate)",
+      "itemIds": [
+        "taiga-mod-helsing-twin-bow"
+      ]
+    },
+    {
+      "id": "taiga-pin-pirate-watchtower",
+      "x": 785,
+      "y": 1525,
+      "category": "weapon_upgrade",
+      "title": "Pirate Watchtower Rifle Cache",
+      "description": "Pirate watchtower overlooking the forest approach holding upgraded Valve and Kalash attachments. (Estimated map coordinate)",
+      "itemIds": [
+        "taiga-mod-valve-watchtower",
+        "taiga-mod-kalash-watchtower"
+      ]
+    }
+  ],
+  "pois": [
+    {
+      "id": "taiga-poi-1",
+      "x": 514.11,
+      "y": 173.5,
+      "category": "bandit_camp",
+      "title": "Children of the Forest Camp"
+    },
+    {
+      "id": "taiga-poi-2",
+      "x": 579.63,
+      "y": 646.82,
+      "category": "bandit_camp",
+      "title": "Camp"
+    },
+    {
+      "id": "taiga-poi-3",
+      "x": 886.48,
+      "y": 840.2,
+      "category": "wolf_den",
+      "title": "Wolf den"
+    },
+    {
+      "id": "taiga-poi-4",
+      "x": 717.68,
+      "y": 1179.28,
+      "category": "bandit_camp",
+      "title": "Camp"
+    },
+    {
+      "id": "taiga-poi-6",
+      "x": 730.59,
+      "y": 1001.26,
+      "category": "bonfire",
+      "title": "Bonfire"
+    },
+    {
+      "id": "taiga-poi-8",
+      "x": 688.65,
+      "y": 364.91,
+      "category": "bonfire",
+      "title": "Bonfire"
+    },
+    {
+      "id": "taiga-poi-11",
+      "x": 589.86,
+      "y": 568.42,
+      "category": "bonfire",
+      "title": "Bonfire"
+    },
+    {
+      "id": "taiga-poi-34",
+      "x": 747.97,
+      "y": 446.99,
+      "category": "wolf_den",
+      "title": "Wolf den"
+    },
+    {
+      "id": "taiga-poi-35",
+      "x": 569.18,
+      "y": 654.07,
+      "category": "craft_bench",
+      "title": "Craft Bench"
+    },
+    {
+      "id": "taiga-poi-36",
+      "x": 993.91,
+      "y": 979.23,
+      "category": "craft_bench",
+      "title": "Craft Bench"
+    },
+    {
+      "id": "taiga-poi-37",
+      "x": 959.52,
+      "y": 1040.85,
+      "category": "bonfire",
+      "title": "Bonfire"
+    },
+    {
+      "id": "taiga-poi-38",
+      "x": 709.21,
+      "y": 1664.17,
+      "category": "craft_bench",
+      "title": "Craft Bench"
+    },
+    {
+      "id": "taiga-poi-39",
+      "x": 749.18,
+      "y": 668.92,
+      "category": "rowboat",
+      "title": "Rowboat"
+    },
+    {
+      "id": "taiga-poi-40",
+      "x": 659.73,
+      "y": 1131.02,
+      "category": "rowboat",
+      "title": "Rowboat"
+    },
+    {
+      "id": "taiga-poi-41",
+      "x": 708.87,
+      "y": 1215.87,
+      "category": "rowboat",
+      "title": "Rowboat"
+    }
+  ]
+}

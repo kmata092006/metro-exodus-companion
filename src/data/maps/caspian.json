@@ -1,0 +1,461 @@
+{
+  "id": "the-caspian",
+  "chapterId": "the-caspian",
+  "name": "The Caspian",
+  "segment": "base",
+  "bounds": [
+    2048,
+    2048
+  ],
+  "imagePath": "/assets/maps/caspian.png",
+  "pins": [
+    {
+      "id": "caspian-pin-50",
+      "x": 412.63,
+      "y": 1006.93,
+      "category": "diary",
+      "title": "Diary #32",
+      "description": "Collectible diary entry located in The Caspian (Wiki pin #32).",
+      "itemIds": [
+        "caspian-diary-32"
+      ]
+    },
+    {
+      "id": "caspian-pin-51",
+      "x": 371.8,
+      "y": 1031.38,
+      "category": "diary",
+      "title": "Diary #33",
+      "description": "Collectible diary entry located in The Caspian (Wiki pin #33).",
+      "itemIds": [
+        "caspian-diary-33"
+      ]
+    },
+    {
+      "id": "caspian-pin-78",
+      "x": 631.55,
+      "y": 1342.06,
+      "category": "diary",
+      "title": "Diary #34",
+      "description": "Collectible diary entry located in The Caspian (Wiki pin #34).",
+      "itemIds": [
+        "caspian-diary-34"
+      ]
+    },
+    {
+      "id": "caspian-pin-75",
+      "x": 787.07,
+      "y": 1366.17,
+      "category": "diary",
+      "title": "Diary #35",
+      "description": "Located underground inside the lighthouse cave complex.",
+      "itemIds": [
+        "caspian-diary-35"
+      ]
+    },
+    {
+      "id": "caspian-pin-76",
+      "x": 782.48,
+      "y": 1341.48,
+      "category": "diary",
+      "title": "Diary #36",
+      "description": "Located underground inside the lighthouse cave complex.",
+      "itemIds": [
+        "caspian-diary-36"
+      ]
+    },
+    {
+      "id": "caspian-pin-77",
+      "x": 826.67,
+      "y": 1366.22,
+      "category": "diary",
+      "title": "Diary #37",
+      "description": "Located underground inside the lighthouse cave complex.",
+      "itemIds": [
+        "caspian-diary-37"
+      ]
+    },
+    {
+      "id": "caspian-pin-59",
+      "x": 723.81,
+      "y": 619,
+      "category": "diary",
+      "title": "Diary #38",
+      "description": "Collectible diary entry located in The Caspian (Wiki pin #38).",
+      "itemIds": [
+        "caspian-diary-38"
+      ]
+    },
+    {
+      "id": "caspian-pin-80",
+      "x": 314.34,
+      "y": 1343.54,
+      "category": "diary",
+      "title": "Diary #39",
+      "description": "Collectible diary entry located in The Caspian (Wiki pin #39).",
+      "itemIds": [
+        "caspian-diary-39"
+      ]
+    },
+    {
+      "id": "caspian-pin-54",
+      "x": 233.45,
+      "y": 1329.16,
+      "category": "diary",
+      "title": "Diary #40",
+      "description": "Collectible diary entry located in The Caspian (Wiki pin #40).",
+      "itemIds": [
+        "caspian-diary-40"
+      ]
+    },
+    {
+      "id": "caspian-pin-81",
+      "x": 432.43,
+      "y": 1632.16,
+      "category": "diary",
+      "title": "Diary #41",
+      "description": "Collectible diary entry located in The Caspian (Wiki pin #41).",
+      "itemIds": [
+        "caspian-diary-41"
+      ]
+    },
+    {
+      "id": "caspian-pin-63",
+      "x": 1352.27,
+      "y": 631.78,
+      "category": "diary",
+      "title": "Diary #42",
+      "description": "Collectible diary entry located in The Caspian (Wiki pin #42).",
+      "itemIds": [
+        "caspian-diary-42"
+      ]
+    },
+    {
+      "id": "caspian-pin-61",
+      "x": 1323.77,
+      "y": 729.06,
+      "category": "diary",
+      "title": "Diary #43",
+      "description": "Collectible diary entry located in The Caspian (Wiki pin #43).",
+      "itemIds": [
+        "caspian-diary-43"
+      ]
+    },
+    {
+      "id": "caspian-pin-48",
+      "x": 744.6,
+      "y": 299.52,
+      "category": "postcard",
+      "title": "Postcard #10",
+      "description": "Collectible postcard #10 located in The Caspian.",
+      "itemIds": [
+        "caspian-postcard-10"
+      ]
+    },
+    {
+      "id": "caspian-pin-58",
+      "x": 737.07,
+      "y": 1357.07,
+      "category": "postcard",
+      "title": "Postcard #11",
+      "description": "In the Lighthouse: As soon as you walk in, check to your right on the wooden window frame.",
+      "itemIds": [
+        "caspian-postcard-11"
+      ]
+    },
+    {
+      "id": "caspian-pin-62",
+      "x": 1289.39,
+      "y": 737.39,
+      "category": "postcard",
+      "title": "Postcard #12",
+      "description": "Collectible postcard #12 located in The Caspian.",
+      "itemIds": [
+        "caspian-postcard-12"
+      ]
+    },
+    {
+      "id": "caspian-pin-82",
+      "x": 456.65,
+      "y": 1632.75,
+      "category": "postcard",
+      "title": "Postcard #13",
+      "description": "Collectible postcard #13 located in The Caspian.",
+      "itemIds": [
+        "caspian-postcard-13"
+      ]
+    },
+    {
+      "id": "caspian-pin-41",
+      "x": 1555.08,
+      "y": 510.7,
+      "category": "postcard",
+      "title": "Postcard #14",
+      "description": "Collectible postcard #14 located in The Caspian.",
+      "itemIds": [
+        "caspian-postcard-14"
+      ]
+    },
+    {
+      "id": "caspian-pin-24",
+      "x": 1547.24,
+      "y": 543.32,
+      "category": "suit_upgrade",
+      "title": "NVD Amplifier Upgrade",
+      "description": "Enhances Night Vision Goggles clarity and range.",
+      "itemIds": [
+        "caspian-suit-nvd-amplifier"
+      ]
+    },
+    {
+      "id": "caspian-pin-27",
+      "x": 1535.9,
+      "y": 707.03,
+      "category": "suit_upgrade",
+      "title": "Consumables Carrier Upgrade",
+      "description": "Increases carrying capacity for crafting consumables and medkits.",
+      "itemIds": [
+        "caspian-suit-consumables-carrier"
+      ]
+    },
+    {
+      "id": "caspian-pin-52",
+      "x": 357.53,
+      "y": 1039.8,
+      "category": "suit_upgrade",
+      "title": "Motion Sensor Upgrade",
+      "description": "Bracer upgrade highlighting nearby moving enemies on the detector.",
+      "itemIds": [
+        "caspian-suit-motion-sensor"
+      ]
+    },
+    {
+      "id": "caspian-pin-55",
+      "x": 212.06,
+      "y": 1341.97,
+      "category": "suit_upgrade",
+      "title": "Armored Glass Upgrade",
+      "description": "Reinforces gas mask visor against cracking in combat.",
+      "itemIds": [
+        "caspian-suit-armored-glass"
+      ]
+    },
+    {
+      "id": "caspian-pin-79",
+      "x": 532.91,
+      "y": 1276.69,
+      "category": "suit_upgrade",
+      "title": "Extra Bright Flashlight Upgrade",
+      "description": "Upgrades headlamp brightness for dark tunnels and spider nests.",
+      "itemIds": [
+        "caspian-suit-extra-bright-flashlight"
+      ]
+    },
+    {
+      "id": "caspian-pin-84",
+      "x": 424,
+      "y": 978,
+      "category": "weapon_upgrade",
+      "title": "Shipwreck Weapons & Attachments",
+      "description": "Enter the shipwreck on the right, head up and toward the back to find the Gatling gun, a note, and Bastard SMG attachments.",
+      "itemIds": [
+        "caspian-mod-gatling-shipwreck",
+        "caspian-mod-bastard-shipwreck"
+      ]
+    },
+    {
+      "id": "caspian-pin-85",
+      "x": 1598,
+      "y": 540,
+      "category": "weapon_upgrade",
+      "title": "Outpost Arsenal Cache",
+      "description": "Green laser on a Revolver inside the small shack to the right of the main building, plus an upgraded Kalash, Gatling gun, Shambler upgrade, and thermal NVG scope.",
+      "itemIds": [
+        "caspian-mod-revolver-green-laser",
+        "caspian-mod-kalash-outpost",
+        "caspian-mod-gatling-outpost",
+        "caspian-mod-shambler-outpost",
+        "caspian-mod-thermal-nvg-scope"
+      ]
+    },
+    {
+      "id": "caspian-pin-86",
+      "x": 904,
+      "y": 884,
+      "category": "weapon_upgrade",
+      "title": "Shambler 10-Round Magazine",
+      "description": "Inside a van parked off the side of the road beneath the oil pipe platform.",
+      "itemIds": [
+        "caspian-mod-shambler-10-round"
+      ]
+    },
+    {
+      "id": "caspian-pin-87",
+      "x": 483.6,
+      "y": 586.36,
+      "category": "weapon_upgrade",
+      "title": "Valve Marksman Rifle",
+      "description": "On the top right of the platform — walk to the end of the platform and turn right to find the Valve on a crate beside the campfire.",
+      "itemIds": [
+        "caspian-mod-valve-platform"
+      ]
+    }
+  ],
+  "pois": [
+    {
+      "id": "caspian-poi-5",
+      "x": 246.43,
+      "y": 958.48,
+      "category": "safehouse",
+      "title": "Safehouse"
+    },
+    {
+      "id": "caspian-poi-6",
+      "x": 513.28,
+      "y": 1264.74,
+      "category": "safehouse",
+      "title": "Safehouse"
+    },
+    {
+      "id": "caspian-poi-7",
+      "x": 892.5,
+      "y": 1014,
+      "category": "safehouse",
+      "title": "Safehouse"
+    },
+    {
+      "id": "caspian-poi-12",
+      "x": 1070.65,
+      "y": 298.88,
+      "category": "mutant_nest",
+      "title": "Mutant Nest"
+    },
+    {
+      "id": "caspian-poi-13",
+      "x": 1199.25,
+      "y": 421.44,
+      "category": "mutant_nest",
+      "title": "Mutant Nest"
+    },
+    {
+      "id": "caspian-poi-14",
+      "x": 1405.73,
+      "y": 409.41,
+      "category": "mutant_nest",
+      "title": "Mutant Nest"
+    },
+    {
+      "id": "caspian-poi-21",
+      "x": 1593.53,
+      "y": 516.16,
+      "category": "safehouse",
+      "title": "Safehouse"
+    },
+    {
+      "id": "caspian-poi-49",
+      "x": 443.13,
+      "y": 762.1,
+      "category": "mutant_nest",
+      "title": "Mutant Nest"
+    },
+    {
+      "id": "caspian-poi-53",
+      "x": 203.05,
+      "y": 1339.36,
+      "category": "safehouse",
+      "title": "Optional Safehouse"
+    },
+    {
+      "id": "caspian-poi-56",
+      "x": 462.62,
+      "y": 1455.95,
+      "category": "mutant_nest",
+      "title": "Mutant Nest"
+    },
+    {
+      "id": "caspian-poi-57",
+      "x": 387.14,
+      "y": 1000.26,
+      "category": "bandit_camp",
+      "title": "Bandit Camp"
+    },
+    {
+      "id": "caspian-poi-60",
+      "x": 1286.53,
+      "y": 712.79,
+      "category": "bandit_camp",
+      "title": "Bandit Camp"
+    },
+    {
+      "id": "caspian-poi-64",
+      "x": 462.2,
+      "y": 308.33,
+      "category": "mutant_nest",
+      "title": "Mutant Nest"
+    },
+    {
+      "id": "caspian-poi-65",
+      "x": 422.22,
+      "y": 411.22,
+      "category": "mutant_nest",
+      "title": "Mutant Nest"
+    },
+    {
+      "id": "caspian-poi-67",
+      "x": 482.21,
+      "y": 557.21,
+      "category": "mutant_nest",
+      "title": "Mutant Nest"
+    },
+    {
+      "id": "caspian-poi-68",
+      "x": 727.76,
+      "y": 611.27,
+      "category": "craft_bench",
+      "title": "The Hermit's Workbench",
+      "description": "Found after clearing a room with spiders. Includes a crafting workbench."
+    },
+    {
+      "id": "caspian-poi-69",
+      "x": 830.71,
+      "y": 772.71,
+      "category": "mutant_nest",
+      "title": "Mutant Nest"
+    },
+    {
+      "id": "caspian-poi-70",
+      "x": 897.88,
+      "y": 698.16,
+      "category": "mutant_nest",
+      "title": "Mutant Nest"
+    },
+    {
+      "id": "caspian-poi-72",
+      "x": 695.87,
+      "y": 965.61,
+      "category": "mutant_nest",
+      "title": "Mutant Nest"
+    },
+    {
+      "id": "caspian-poi-73",
+      "x": 853.9,
+      "y": 1108.09,
+      "category": "mutant_nest",
+      "title": "Mutant Nest"
+    },
+    {
+      "id": "caspian-poi-74",
+      "x": 888.54,
+      "y": 1239.96,
+      "category": "mutant_nest",
+      "title": "Mutant Nest"
+    },
+    {
+      "id": "caspian-poi-83",
+      "x": 1092.29,
+      "y": 715.29,
+      "category": "mutant_nest",
+      "title": "Mutant Nest"
+    }
+  ]
+}

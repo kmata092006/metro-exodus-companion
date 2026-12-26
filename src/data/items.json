@@ -1,0 +1,1612 @@
+[
+  {
+    "id": "moscow-diary-01",
+    "chapterId": "moscow",
+    "category": "diary",
+    "name": "Half-Torn Notebook",
+    "description": "Found in the underground Metro tunnels during the opening sequence with Anna."
+  },
+  {
+    "id": "moscow-diary-02",
+    "chapterId": "moscow",
+    "category": "diary",
+    "name": "Patient File",
+    "description": "Inside the Order hospital room where Artyom wakes up after returning from the surface."
+  },
+  {
+    "id": "moscow-diary-03",
+    "chapterId": "moscow",
+    "category": "diary",
+    "name": "Dusty Diary",
+    "description": "Located in the abandoned surface building while making your way across Moscow with Anna."
+  },
+  {
+    "id": "moscow-diary-04",
+    "chapterId": "moscow",
+    "category": "diary",
+    "name": "Shopping List",
+    "description": "Inside an upper-floor apartment room along the early Moscow route."
+  },
+  {
+    "id": "moscow-diary-05",
+    "chapterId": "moscow",
+    "category": "diary",
+    "name": "Shura's Note",
+    "description": "Found on a desk in the ruined building overlooking the rail yard before the Hanza ambush."
+  },
+  {
+    "id": "moscow-diary-06",
+    "chapterId": "moscow",
+    "category": "diary",
+    "name": "Crumpled Letter",
+    "description": "Inside the Hanza outpost control area shortly after escaping custody with Anna."
+  },
+  {
+    "id": "moscow-diary-07",
+    "chapterId": "moscow",
+    "category": "diary",
+    "name": "Official Note",
+    "description": "On a table inside the Hanza command building near the jamming station."
+  },
+  {
+    "id": "moscow-diary-08",
+    "chapterId": "moscow",
+    "category": "diary",
+    "name": "Memo",
+    "description": "Inside the Hanza depot office along the path to rescue Anna and steal the locomotive."
+  },
+  {
+    "id": "moscow-diary-09",
+    "chapterId": "moscow",
+    "category": "diary",
+    "name": "Official Letter",
+    "description": "Found in the radio/comms area inside the Hanza facility."
+  },
+  {
+    "id": "moscow-diary-10",
+    "chapterId": "moscow",
+    "category": "diary",
+    "name": "Crumpled Note",
+    "description": "Near the depot exit as you fight toward the Aurora locomotive."
+  },
+  {
+    "id": "moscow-postcard-01",
+    "chapterId": "moscow",
+    "category": "postcard",
+    "name": "Postcard #1",
+    "description": "Pinned on a locker/wall inside the Order hospital near Artyom's quarters before departing."
+  },
+  {
+    "id": "moscow-postcard-02",
+    "chapterId": "moscow",
+    "category": "postcard",
+    "name": "Postcard #2",
+    "description": "Pinned on the wall inside the ruined surface shack while navigating toward the rail yard."
+  },
+  {
+    "id": "winter-diary-01",
+    "chapterId": "winter",
+    "category": "diary",
+    "name": "Survey Report",
+    "description": "Found on a table inside the Aurora locomotive cabin during the Winter interlude."
+  },
+  {
+    "id": "spring-diary-01",
+    "chapterId": "spring",
+    "category": "diary",
+    "name": "Nastya's Letter",
+    "description": "Resting on the table inside the Aurora passenger car during the Spring interlude."
+  },
+  {
+    "id": "summer-diary-01",
+    "chapterId": "summer",
+    "category": "diary",
+    "name": "Tokarev's Note",
+    "description": "Placed on the workbench inside the Aurora workshop during the Summer interlude."
+  },
+  {
+    "id": "autumn-diary-01",
+    "chapterId": "autumn",
+    "category": "diary",
+    "name": "Katya's Note",
+    "description": "Found on the bunk/table inside the Aurora passenger car during the Autumn interlude."
+  },
+  {
+    "id": "ttc-diary-01",
+    "chapterId": "the-two-colonels",
+    "category": "diary",
+    "name": "Foreman's Diary 1",
+    "description": "Metro Tunnels: After clearing the first slime-filled hallway with the flamethrower, check the desk through the door."
+  },
+  {
+    "id": "ttc-diary-02",
+    "chapterId": "the-two-colonels",
+    "category": "diary",
+    "name": "Foreman's Diary 2",
+    "description": "Metro Tunnels: After shutting the water valve and climbing to the first workbench, head left into the battery room and check the green locker."
+  },
+  {
+    "id": "ttc-diary-03",
+    "chapterId": "the-two-colonels",
+    "category": "diary",
+    "name": "Worker's Note",
+    "description": "Metro Tunnels: Past the second workbench and washroom door, inspect the old console through the metal grate on the left."
+  },
+  {
+    "id": "ttc-diary-04",
+    "chapterId": "the-two-colonels",
+    "category": "diary",
+    "name": "Trader's Note",
+    "description": "Metro Station: In the elevated train-car pub after speaking with General Vinogradov, on the shelf behind/beside the bartender."
+  },
+  {
+    "id": "ttc-diary-05",
+    "chapterId": "the-two-colonels",
+    "category": "diary",
+    "name": "Letter",
+    "description": "Metro Station: Following the medication distribution sequence near Petrovich's home, on the market stand directly ahead."
+  },
+  {
+    "id": "ttc-diary-06",
+    "chapterId": "the-two-colonels",
+    "category": "diary",
+    "name": "Investigation Report",
+    "description": "Metro Station: Inside the improvised civilian hospital/quarantine area, on a desk to the left near the exit."
+  },
+  {
+    "id": "ttc-diary-07",
+    "chapterId": "the-two-colonels",
+    "category": "diary",
+    "name": "Stalker's Diary 1",
+    "description": "Novosibirsk Sat-Com Bunker: After descending the stairs following the cutscene, on the floor next to a corpse in the locker room."
+  },
+  {
+    "id": "ttc-diary-08",
+    "chapterId": "the-two-colonels",
+    "category": "diary",
+    "name": "Stalker's Diary 2",
+    "description": "Novosibirsk Sat-Com Bunker: After restoring power, go down the hallway into the right-hand room and check the far console near three green lockers."
+  },
+  {
+    "id": "ttc-diary-09",
+    "chapterId": "the-two-colonels",
+    "category": "diary",
+    "name": "Stalker's Diary 3",
+    "description": "Novosibirsk Sat-Com Bunker: After falling down the elevator shaft post-Blind One fight, turn around and climb the scaffolding to the vent entrance."
+  },
+  {
+    "id": "volga-diary-12",
+    "chapterId": "the-volga",
+    "category": "diary",
+    "name": "Diary #12",
+    "description": "Collectible diary entry located in The Volga (Wiki pin #12).",
+    "pinId": "volga-pin-85"
+  },
+  {
+    "id": "volga-diary-13",
+    "chapterId": "the-volga",
+    "category": "diary",
+    "name": "Diary #13",
+    "description": "Collectible diary entry located in The Volga (Wiki pin #13).",
+    "pinId": "volga-pin-84"
+  },
+  {
+    "id": "volga-diary-14",
+    "chapterId": "the-volga",
+    "category": "diary",
+    "name": "Diary #14",
+    "description": "Collectible diary entry located in The Volga (Wiki pin #14).",
+    "pinId": "volga-pin-83"
+  },
+  {
+    "id": "volga-diary-15",
+    "chapterId": "the-volga",
+    "category": "diary",
+    "name": "Diary #15",
+    "description": "Collectible diary entry located in The Volga (Wiki pin #15).",
+    "pinId": "volga-pin-86"
+  },
+  {
+    "id": "volga-diary-16",
+    "chapterId": "the-volga",
+    "category": "diary",
+    "name": "Diary #16",
+    "description": "Collectible diary entry located in The Volga (Wiki pin #16).",
+    "pinId": "volga-pin-50"
+  },
+  {
+    "id": "volga-diary-17",
+    "chapterId": "the-volga",
+    "category": "diary",
+    "name": "Diary #17",
+    "description": "Collectible diary entry located in The Volga (Wiki pin #17).",
+    "pinId": "volga-pin-79"
+  },
+  {
+    "id": "volga-diary-18",
+    "chapterId": "the-volga",
+    "category": "diary",
+    "name": "Diary #18",
+    "description": "Collectible diary entry located in The Volga (Wiki pin #18).",
+    "pinId": "volga-pin-82"
+  },
+  {
+    "id": "volga-diary-19",
+    "chapterId": "the-volga",
+    "category": "diary",
+    "name": "Diary #19",
+    "description": "Collectible diary entry located in The Volga (Wiki pin #19).",
+    "pinId": "volga-pin-78"
+  },
+  {
+    "id": "volga-diary-20",
+    "chapterId": "the-volga",
+    "category": "diary",
+    "name": "Diary #20",
+    "description": "Collectible diary entry located in The Volga (Wiki pin #20).",
+    "pinId": "volga-pin-54"
+  },
+  {
+    "id": "volga-diary-21",
+    "chapterId": "the-volga",
+    "category": "diary",
+    "name": "Diary #21",
+    "description": "Collectible diary entry located in The Volga (Wiki pin #21).",
+    "pinId": "volga-pin-75"
+  },
+  {
+    "id": "volga-diary-22",
+    "chapterId": "the-volga",
+    "category": "diary",
+    "name": "Diary #22",
+    "description": "Collectible diary entry located in The Volga (Wiki pin #22).",
+    "pinId": "volga-pin-89"
+  },
+  {
+    "id": "volga-diary-23",
+    "chapterId": "the-volga",
+    "category": "diary",
+    "name": "Diary #23",
+    "description": "Collectible diary entry located in The Volga (Wiki pin #23).",
+    "pinId": "volga-pin-88"
+  },
+  {
+    "id": "volga-diary-24",
+    "chapterId": "the-volga",
+    "category": "diary",
+    "name": "Diary #24",
+    "description": "Collectible diary entry located in The Volga (Wiki pin #24).",
+    "pinId": "volga-pin-87"
+  },
+  {
+    "id": "volga-postcard-03",
+    "chapterId": "the-volga",
+    "category": "postcard",
+    "name": "Postcard #3",
+    "description": "If you enter the half-flooded church from the docks, you’ll be on the left side of the rafters (second floor). Head toward Silantius’ podium, enter the first room on the left, and climb the ladder. The postcard is at the far end, pinned on the wall to your right.",
+    "pinId": "volga-pin-69"
+  },
+  {
+    "id": "volga-postcard-04",
+    "chapterId": "the-volga",
+    "category": "postcard",
+    "name": "Postcard #4",
+    "description": "Inside Krest's crane, there is a postcard on the wall right next to the exit, right before you use the zipline.",
+    "pinId": "volga-pin-81"
+  },
+  {
+    "id": "volga-postcard-05",
+    "chapterId": "the-volga",
+    "category": "postcard",
+    "name": "Postcard #5",
+    "description": "In the trailer, a postcard is pinned on the radio right next to the shelves.",
+    "pinId": "volga-pin-62"
+  },
+  {
+    "id": "volga-postcard-06",
+    "chapterId": "the-volga",
+    "category": "postcard",
+    "name": "Postcard #6",
+    "description": "There is a shack that is also a safe-house. You will see the postcard on the wall as soon as you enter.",
+    "pinId": "volga-pin-58"
+  },
+  {
+    "id": "volga-postcard-07",
+    "chapterId": "the-volga",
+    "category": "postcard",
+    "name": "Postcard #7",
+    "description": "On the Fanatics' bridge, you’ll find a group listening to Silantius’ sermon. Sneak past them on the right to a locked door. Break it, go through the hallway into the next room, and skip the stairs. At the far end, the postcard is on the wall by a small door. Only available in the last mission.",
+    "pinId": "volga-pin-63",
+    "missableNote": "Only accessible during the final bridge mission before leaving The Volga."
+  },
+  {
+    "id": "volga-side-nastyas-teddy",
+    "chapterId": "the-volga",
+    "category": "side_item",
+    "name": "Nastya's Teddy",
+    "description": "If you want to find the teddy bear for one of the side missions, it’s on top of a big cylindrical gas tower here. Be careful because there’s a lot of radiation.",
+    "pinId": "volga-pin-11",
+    "missableNote": "Required alongside the Guitar for the Friend of the Crew achievement."
+  },
+  {
+    "id": "volga-side-guitar",
+    "chapterId": "the-volga",
+    "category": "side_item",
+    "name": "Guitar",
+    "description": "If you want to recover the guitar for one of the side missions you’ll find it here atop a tower filled with bandits. There’s also a prisoner you can release.",
+    "pinId": "volga-pin-17",
+    "missableNote": "Required alongside Nastya's Teddy for the Friend of the Crew achievement."
+  },
+  {
+    "id": "volga-side-tsar-fish-key",
+    "chapterId": "the-volga",
+    "category": "side_item",
+    "name": "Tsar-Fish Room Key",
+    "description": "Rescue the prisoners here to receive the key unlocking the room containing the Night Vision Goggles.",
+    "pinId": "volga-pin-92"
+  },
+  {
+    "id": "volga-side-fish-trinket",
+    "chapterId": "the-volga",
+    "category": "side_item",
+    "name": "Fish Trinket (NG+ Toy)",
+    "description": "Hidden New Game+ toy trinket. Can spawn either in the bar near the poker table or under the train rail in a radioactive zone.",
+    "missableNote": "New Game+ only — required for the Toy Seller achievement. Check both marked spawn locations on the map.",
+    "pinId": "volga-pin-102"
+  },
+  {
+    "id": "volga-suit-reinforced-helmet",
+    "chapterId": "the-volga",
+    "category": "suit_upgrade",
+    "name": "Reinforced Helmet",
+    "description": "Reduces incoming headshot and melee damage in combat.",
+    "pinId": "volga-pin-39"
+  },
+  {
+    "id": "volga-suit-metal-detector",
+    "chapterId": "the-volga",
+    "category": "suit_upgrade",
+    "name": "Metal Detector",
+    "description": "There’s a metal detector here that will help you locate resources if you equip it to your bracer. Look for a broken down crane and it’ll be in a small rusted house in front of that. You’ll have to break the lock off to get inside",
+    "pinId": "volga-pin-40"
+  },
+  {
+    "id": "volga-suit-ammo-pouches",
+    "chapterId": "the-volga",
+    "category": "suit_upgrade",
+    "name": "Ammo Pouches",
+    "description": "Ammo Pouches upstairs that let you carry more bullets",
+    "pinId": "volga-pin-41"
+  },
+  {
+    "id": "volga-suit-throwing-harness",
+    "chapterId": "the-volga",
+    "category": "suit_upgrade",
+    "name": "Throwing Weapons Harness",
+    "description": "This gas station has a few bandits inside so kill them and explore inside to find the throwing weapon harness, which lets you carry more knives, grenades and molotov cocktails.",
+    "pinId": "volga-pin-42"
+  },
+  {
+    "id": "volga-suit-extended-filter",
+    "chapterId": "the-volga",
+    "category": "suit_upgrade",
+    "name": "Extended Filter",
+    "description": "There’s a small shack here full of fungus and spiders where you can find the Extended Filter, an upgrade that makes your gas mask filters last longer",
+    "pinId": "volga-pin-43"
+  },
+  {
+    "id": "volga-suit-night-vision-goggles",
+    "chapterId": "the-volga",
+    "category": "suit_upgrade",
+    "name": "Night Vision Goggles",
+    "description": "Can be accessed early using the Tsar-Fish Room Key from the rescued prisoners, or during the railcar mission after the Tsar-Fish encounter.",
+    "pinId": "volga-pin-45"
+  },
+  {
+    "id": "volga-suit-compass",
+    "chapterId": "the-volga",
+    "category": "suit_upgrade",
+    "name": "Compass",
+    "description": "Located in the cockpit of the crashed plane.",
+    "pinId": "volga-pin-65"
+  },
+  {
+    "id": "volga-suit-battery-charge-controller",
+    "chapterId": "the-volga",
+    "category": "suit_upgrade",
+    "name": "Battery Charge Controller",
+    "description": "There’s a Charge Controller here that will extend your battery life. You’ll find a large building with electrically sealed doors and a smaller shed with a generator. There’s a gas can around the back of the shed you can use to power up the doors and open them to retrieve the battery upgrade",
+    "pinId": "volga-pin-72"
+  },
+  {
+    "id": "volga-mod-kalash-island",
+    "chapterId": "the-volga",
+    "category": "weapon_upgrade",
+    "name": "Kalash Attachment Pickup",
+    "weapon": "Kalash",
+    "description": "Kalash attachment pickup located on the central-west island.",
+    "pinId": "volga-pin-91"
+  },
+  {
+    "id": "volga-mod-kalash-heavy-stock",
+    "chapterId": "the-volga",
+    "category": "weapon_upgrade",
+    "name": "Kalash Heavy Stock",
+    "weapon": "Kalash",
+    "description": "Heavy stock found at the ruined building outpost up the beams and ladder.",
+    "pinId": "volga-pin-93"
+  },
+  {
+    "id": "volga-mod-kalash-long-barrel",
+    "chapterId": "the-volga",
+    "category": "weapon_upgrade",
+    "name": "Kalash Long Barrel & Compensator",
+    "weapon": "Kalash",
+    "description": "Long barrel with compensator boosting damage and accuracy at the ruined building outpost.",
+    "pinId": "volga-pin-93"
+  },
+  {
+    "id": "volga-mod-kalash-suppressor",
+    "chapterId": "the-volga",
+    "category": "weapon_upgrade",
+    "name": "Kalash Suppressor Barrel",
+    "weapon": "Kalash",
+    "description": "Suppressor barrel found inside the eastern safehouse.",
+    "pinId": "volga-pin-94"
+  },
+  {
+    "id": "volga-mod-kalash-sniper-scope",
+    "chapterId": "the-volga",
+    "category": "weapon_upgrade",
+    "name": "Sniper Scope (Safehouse)",
+    "weapon": "Kalash",
+    "description": "High-zoom sniper scope found alongside the Kalash suppressor inside the safehouse.",
+    "pinId": "volga-pin-94"
+  },
+  {
+    "id": "volga-mod-scope-4x",
+    "chapterId": "the-volga",
+    "category": "weapon_upgrade",
+    "name": "Scope 4x",
+    "weapon": "Kalash",
+    "description": "4x variable zoom scope. Compatible with Helsing, Kalash, and Revolver.",
+    "pinId": "volga-pin-95"
+  },
+  {
+    "id": "volga-mod-standard-stock",
+    "chapterId": "the-volga",
+    "category": "weapon_upgrade",
+    "name": "Standard Stock",
+    "weapon": "Revolver",
+    "description": "Basic grip and wooden stock. Compatible with Bastard and Revolver.",
+    "pinId": "volga-pin-96"
+  },
+  {
+    "id": "volga-mod-stock-and-grip",
+    "chapterId": "the-volga",
+    "category": "weapon_upgrade",
+    "name": "Standard Stock and Grip",
+    "weapon": "Kalash",
+    "description": "Wooden stock and grip. Compatible with Bulldog, Kalash, and Shambler.",
+    "pinId": "volga-pin-97"
+  },
+  {
+    "id": "volga-mod-short-barrel-suppressor",
+    "chapterId": "the-volga",
+    "category": "weapon_upgrade",
+    "name": "Short Barrel and Suppressor",
+    "weapon": "Kalash",
+    "description": "Compact barrel with suppressor. Compatible with Bulldog and Kalash.",
+    "pinId": "volga-pin-98"
+  },
+  {
+    "id": "volga-mod-reflex-west",
+    "chapterId": "the-volga",
+    "category": "weapon_upgrade",
+    "name": "Reflex Sight (West Depot)",
+    "weapon": "Kalash",
+    "description": "Pre-war reflex sight compatible with Ashot, Bastard, Bulldog, Helsing, Kalash, Revolver, Sammy, Stallion, Tikhar, Shambler, and Valve.",
+    "pinId": "volga-pin-99"
+  },
+  {
+    "id": "volga-mod-ashot-double-barrels",
+    "chapterId": "the-volga",
+    "category": "weapon_upgrade",
+    "name": "Double Barrels",
+    "weapon": "Ashot",
+    "description": "Allows chambering two shells on the Ashot shotgun.",
+    "pinId": "volga-pin-100"
+  },
+  {
+    "id": "volga-mod-reflex-sw",
+    "chapterId": "the-volga",
+    "category": "weapon_upgrade",
+    "name": "Reflex Sight (Southwest)",
+    "weapon": "Ashot",
+    "description": "Pre-war reflex sight compatible with Ashot, Bastard, Bulldog, Helsing, Kalash, Revolver, Sammy, Stallion, Tikhar, Shambler, and Valve.",
+    "pinId": "volga-pin-101"
+  },
+  {
+    "id": "yamantau-diary-01",
+    "chapterId": "yamantau",
+    "category": "diary",
+    "name": "Diary Page #1",
+    "description": "After meeting the \"government\" and riding the spiral elevator up, walk through the metal detector and check the table on the left beside a phone.",
+    "pinId": "yamantau-pin-diary-01"
+  },
+  {
+    "id": "yamantau-postcard-09",
+    "chapterId": "yamantau",
+    "category": "postcard",
+    "name": "Postcard #9",
+    "description": "In the frozen morgue target-practice room past the shelves and crawlspace, pinned to the wall ahead.",
+    "pinId": "yamantau-pin-postcard-09"
+  },
+  {
+    "id": "yamantau-diary-02",
+    "chapterId": "yamantau",
+    "category": "diary",
+    "name": "Diary Page #2",
+    "description": "On a crate to the left inside the small frozen morgue target-practice room.",
+    "pinId": "yamantau-pin-diary-02",
+    "missableNote": "Flip the control panel light switch on the wall outside the crawlspace first; Diary Page #2 may not spawn unless the lights are turned on."
+  },
+  {
+    "id": "yamantau-mod-kalash-short-suppressor",
+    "chapterId": "yamantau",
+    "category": "weapon_upgrade",
+    "name": "Kalash Short Barrel & Suppressor (Armory)",
+    "description": "Fitted on the Kalash found on the table inside the bunker weapon storage room past the meat lockers.",
+    "pinId": "yamantau-pin-armory-kalash",
+    "weapon": "Kalash"
+  },
+  {
+    "id": "yamantau-mod-kalash-nv-scope",
+    "chapterId": "yamantau",
+    "category": "weapon_upgrade",
+    "name": "Kalash Night Vision Scope (Armory)",
+    "description": "Fitted on the Kalash found on the table inside the bunker weapon storage room past the meat lockers.",
+    "pinId": "yamantau-pin-armory-kalash",
+    "weapon": "Kalash"
+  },
+  {
+    "id": "yamantau-diary-03",
+    "chapterId": "yamantau",
+    "category": "diary",
+    "name": "Diary Page #3",
+    "description": "Follow the flashing red-light corridor past the air duct, climb the boxes on the right, and collect the note next to a candle.",
+    "pinId": "yamantau-pin-diary-03"
+  },
+  {
+    "id": "yamantau-mod-gatling-heavy",
+    "chapterId": "yamantau",
+    "category": "weapon_upgrade",
+    "name": "Gatling Heavy Gun",
+    "description": "Notable heavy weapon pickup dropped during the firefight with the armored cannibal gunner before the cell block.",
+    "pinId": "yamantau-pin-gatling",
+    "weapon": "Gatling"
+  },
+  {
+    "id": "yamantau-diary-04",
+    "chapterId": "yamantau",
+    "category": "diary",
+    "name": "Officer's Diary 1",
+    "description": "After defeating the Gatling gunner and entering the cell block, check the middle holding cell on the right marked with an orange skull.",
+    "pinId": "yamantau-pin-diary-04"
+  },
+  {
+    "id": "yamantau-postcard-08",
+    "chapterId": "yamantau",
+    "category": "postcard",
+    "name": "Postcard #8",
+    "description": "Immediately after rescuing Anna, check the wall on the left side of the double doors leading onward.",
+    "pinId": "yamantau-pin-postcard-08"
+  },
+  {
+    "id": "yamantau-diary-05",
+    "chapterId": "yamantau",
+    "category": "diary",
+    "name": "Officer's Diary 2",
+    "description": "Past the double doors after rescuing Anna, lying on a box/table just to the left of the next elevator.",
+    "pinId": "yamantau-pin-diary-05"
+  },
+  {
+    "id": "yamantau-diary-06",
+    "chapterId": "yamantau",
+    "category": "diary",
+    "name": "Officer's Diary 3",
+    "description": "Collected near the end of Yamantau during the escape sequence with the Aurora crew.",
+    "pinId": "yamantau-pin-diary-06"
+  },
+  {
+    "id": "caspian-diary-32",
+    "chapterId": "the-caspian",
+    "category": "diary",
+    "name": "Diary #32",
+    "description": "Collectible diary entry located in The Caspian (Wiki pin #32).",
+    "pinId": "caspian-pin-50"
+  },
+  {
+    "id": "caspian-diary-33",
+    "chapterId": "the-caspian",
+    "category": "diary",
+    "name": "Diary #33",
+    "description": "Collectible diary entry located in The Caspian (Wiki pin #33).",
+    "pinId": "caspian-pin-51"
+  },
+  {
+    "id": "caspian-diary-34",
+    "chapterId": "the-caspian",
+    "category": "diary",
+    "name": "Diary #34",
+    "description": "Collectible diary entry located in The Caspian (Wiki pin #34).",
+    "pinId": "caspian-pin-78"
+  },
+  {
+    "id": "caspian-diary-35",
+    "chapterId": "the-caspian",
+    "category": "diary",
+    "name": "Diary #35",
+    "description": "Located underground inside the lighthouse cave complex.",
+    "pinId": "caspian-pin-75"
+  },
+  {
+    "id": "caspian-diary-36",
+    "chapterId": "the-caspian",
+    "category": "diary",
+    "name": "Diary #36",
+    "description": "Located underground inside the lighthouse cave complex.",
+    "pinId": "caspian-pin-76"
+  },
+  {
+    "id": "caspian-diary-37",
+    "chapterId": "the-caspian",
+    "category": "diary",
+    "name": "Diary #37",
+    "description": "Located underground inside the lighthouse cave complex.",
+    "pinId": "caspian-pin-77"
+  },
+  {
+    "id": "caspian-diary-38",
+    "chapterId": "the-caspian",
+    "category": "diary",
+    "name": "Diary #38",
+    "description": "Collectible diary entry located in The Caspian (Wiki pin #38).",
+    "pinId": "caspian-pin-59"
+  },
+  {
+    "id": "caspian-diary-39",
+    "chapterId": "the-caspian",
+    "category": "diary",
+    "name": "Diary #39",
+    "description": "Collectible diary entry located in The Caspian (Wiki pin #39).",
+    "pinId": "caspian-pin-80"
+  },
+  {
+    "id": "caspian-diary-40",
+    "chapterId": "the-caspian",
+    "category": "diary",
+    "name": "Diary #40",
+    "description": "Collectible diary entry located in The Caspian (Wiki pin #40).",
+    "pinId": "caspian-pin-54"
+  },
+  {
+    "id": "caspian-diary-41",
+    "chapterId": "the-caspian",
+    "category": "diary",
+    "name": "Diary #41",
+    "description": "Collectible diary entry located in The Caspian (Wiki pin #41).",
+    "pinId": "caspian-pin-81"
+  },
+  {
+    "id": "caspian-diary-42",
+    "chapterId": "the-caspian",
+    "category": "diary",
+    "name": "Diary #42",
+    "description": "Collectible diary entry located in The Caspian (Wiki pin #42).",
+    "pinId": "caspian-pin-63"
+  },
+  {
+    "id": "caspian-diary-43",
+    "chapterId": "the-caspian",
+    "category": "diary",
+    "name": "Diary #43",
+    "description": "Collectible diary entry located in The Caspian (Wiki pin #43).",
+    "pinId": "caspian-pin-61"
+  },
+  {
+    "id": "caspian-postcard-10",
+    "chapterId": "the-caspian",
+    "category": "postcard",
+    "name": "Postcard #10",
+    "description": "Collectible postcard #10 located in The Caspian.",
+    "pinId": "caspian-pin-48"
+  },
+  {
+    "id": "caspian-postcard-11",
+    "chapterId": "the-caspian",
+    "category": "postcard",
+    "name": "Postcard #11",
+    "description": "In the Lighthouse: As soon as you walk in, check to your right on the wooden window frame.",
+    "pinId": "caspian-pin-58"
+  },
+  {
+    "id": "caspian-postcard-12",
+    "chapterId": "the-caspian",
+    "category": "postcard",
+    "name": "Postcard #12",
+    "description": "Collectible postcard #12 located in The Caspian.",
+    "pinId": "caspian-pin-62"
+  },
+  {
+    "id": "caspian-postcard-13",
+    "chapterId": "the-caspian",
+    "category": "postcard",
+    "name": "Postcard #13",
+    "description": "Collectible postcard #13 located in The Caspian.",
+    "pinId": "caspian-pin-82"
+  },
+  {
+    "id": "caspian-postcard-14",
+    "chapterId": "the-caspian",
+    "category": "postcard",
+    "name": "Postcard #14",
+    "description": "Collectible postcard #14 located in The Caspian.",
+    "pinId": "caspian-pin-41"
+  },
+  {
+    "id": "caspian-suit-nvd-amplifier",
+    "chapterId": "the-caspian",
+    "category": "suit_upgrade",
+    "name": "NVD Amplifier",
+    "description": "Enhances Night Vision Goggles clarity and range.",
+    "pinId": "caspian-pin-24"
+  },
+  {
+    "id": "caspian-suit-consumables-carrier",
+    "chapterId": "the-caspian",
+    "category": "suit_upgrade",
+    "name": "Consumables Carrier",
+    "description": "Increases carrying capacity for crafting consumables and medkits.",
+    "pinId": "caspian-pin-27"
+  },
+  {
+    "id": "caspian-suit-motion-sensor",
+    "chapterId": "the-caspian",
+    "category": "suit_upgrade",
+    "name": "Motion Sensor",
+    "description": "Bracer upgrade highlighting nearby moving enemies on the detector.",
+    "pinId": "caspian-pin-52"
+  },
+  {
+    "id": "caspian-suit-armored-glass",
+    "chapterId": "the-caspian",
+    "category": "suit_upgrade",
+    "name": "Armored Glass",
+    "description": "Reinforces gas mask visor against cracking in combat.",
+    "pinId": "caspian-pin-55"
+  },
+  {
+    "id": "caspian-suit-extra-bright-flashlight",
+    "chapterId": "the-caspian",
+    "category": "suit_upgrade",
+    "name": "Extra Bright Flashlight",
+    "description": "Upgrades headlamp brightness for dark tunnels and spider nests.",
+    "pinId": "caspian-pin-79"
+  },
+  {
+    "id": "caspian-mod-gatling-shipwreck",
+    "chapterId": "the-caspian",
+    "category": "weapon_upgrade",
+    "name": "Gatling Gun (Shipwreck)",
+    "weapon": "Gatling",
+    "description": "Heavy Gatling pickup inside the upper rear section of the shipwreck.",
+    "pinId": "caspian-pin-84"
+  },
+  {
+    "id": "caspian-mod-bastard-shipwreck",
+    "chapterId": "the-caspian",
+    "category": "weapon_upgrade",
+    "name": "Bastard SMG Attachments (Shipwreck)",
+    "weapon": "Bastard",
+    "description": "Attachments fitted to the Bastard SMG found near the note inside the shipwreck.",
+    "pinId": "caspian-pin-84"
+  },
+  {
+    "id": "caspian-mod-revolver-green-laser",
+    "chapterId": "the-caspian",
+    "category": "weapon_upgrade",
+    "name": "Green Laser Sight",
+    "weapon": "Revolver",
+    "description": "Found on a Revolver inside the small shack to the right of the main outpost building.",
+    "pinId": "caspian-pin-85"
+  },
+  {
+    "id": "caspian-mod-kalash-outpost",
+    "chapterId": "the-caspian",
+    "category": "weapon_upgrade",
+    "name": "Upgraded Kalash Attachments",
+    "weapon": "Kalash",
+    "description": "Upgraded Kalash attachment pickup at the eastern outpost.",
+    "pinId": "caspian-pin-85"
+  },
+  {
+    "id": "caspian-mod-gatling-outpost",
+    "chapterId": "the-caspian",
+    "category": "weapon_upgrade",
+    "name": "Gatling Gun (Outpost)",
+    "weapon": "Gatling",
+    "description": "Gatling pickup located at the eastern outpost.",
+    "pinId": "caspian-pin-85"
+  },
+  {
+    "id": "caspian-mod-shambler-outpost",
+    "chapterId": "the-caspian",
+    "category": "weapon_upgrade",
+    "name": "Shambler Upgrade",
+    "weapon": "Shambler",
+    "description": "Attachment upgrade for the Shambler shotgun found at the eastern outpost.",
+    "pinId": "caspian-pin-85"
+  },
+  {
+    "id": "caspian-mod-thermal-nvg-scope",
+    "chapterId": "the-caspian",
+    "category": "weapon_upgrade",
+    "name": "Thermal / NVG Scope",
+    "weapon": "Kalash",
+    "description": "Thermal night-vision scope found at the eastern outpost.",
+    "pinId": "caspian-pin-85"
+  },
+  {
+    "id": "caspian-mod-shambler-10-round",
+    "chapterId": "the-caspian",
+    "category": "weapon_upgrade",
+    "name": "Shambler 10-Round Magazine",
+    "weapon": "Shambler",
+    "description": "Extended 10-round drum/box magazine inside the van beneath the oil pipe platform.",
+    "pinId": "caspian-pin-86"
+  },
+  {
+    "id": "caspian-mod-valve-platform",
+    "chapterId": "the-caspian",
+    "category": "weapon_upgrade",
+    "name": "Valve Marksman Rifle",
+    "weapon": "Valve",
+    "description": "Marksman rifle pickup on a crate next to the campfire at the top right of the platform.",
+    "pinId": "caspian-pin-87"
+  },
+  {
+    "id": "taiga-diary-45",
+    "chapterId": "the-taiga",
+    "category": "diary",
+    "name": "Diary #45",
+    "description": "Collectible diary entry located in The Taiga (Wiki pin #45).",
+    "pinId": "taiga-pin-9"
+  },
+  {
+    "id": "taiga-diary-46",
+    "chapterId": "the-taiga",
+    "category": "diary",
+    "name": "Diary #46",
+    "description": "Collectible diary entry located in The Taiga (Wiki pin #46).",
+    "pinId": "taiga-pin-10"
+  },
+  {
+    "id": "taiga-diary-47",
+    "chapterId": "the-taiga",
+    "category": "diary",
+    "name": "Diary #47",
+    "description": "Collectible diary entry located in The Taiga (Wiki pin #47).",
+    "pinId": "taiga-pin-13"
+  },
+  {
+    "id": "taiga-diary-48",
+    "chapterId": "the-taiga",
+    "category": "diary",
+    "name": "Diary #48",
+    "description": "Collectible diary entry located in The Taiga (Wiki pin #48).",
+    "pinId": "taiga-pin-14"
+  },
+  {
+    "id": "taiga-diary-49",
+    "chapterId": "the-taiga",
+    "category": "diary",
+    "name": "Diary #49",
+    "description": "Collectible diary entry located in The Taiga (Wiki pin #49).",
+    "pinId": "taiga-pin-15"
+  },
+  {
+    "id": "taiga-diary-50",
+    "chapterId": "the-taiga",
+    "category": "diary",
+    "name": "Diary #50",
+    "description": "Collectible diary entry located in The Taiga (Wiki pin #50).",
+    "pinId": "taiga-pin-16"
+  },
+  {
+    "id": "taiga-diary-51",
+    "chapterId": "the-taiga",
+    "category": "diary",
+    "name": "Diary #51",
+    "description": "Collectible diary entry located in The Taiga (Wiki pin #51).",
+    "pinId": "taiga-pin-17"
+  },
+  {
+    "id": "taiga-diary-52",
+    "chapterId": "the-taiga",
+    "category": "diary",
+    "name": "Diary #52",
+    "description": "Collectible diary entry located in The Taiga (Wiki pin #52).",
+    "pinId": "taiga-pin-18"
+  },
+  {
+    "id": "taiga-diary-53",
+    "chapterId": "the-taiga",
+    "category": "diary",
+    "name": "Diary #53",
+    "description": "Collectible diary entry located in The Taiga (Wiki pin #53).",
+    "pinId": "taiga-pin-19"
+  },
+  {
+    "id": "taiga-diary-54",
+    "chapterId": "the-taiga",
+    "category": "diary",
+    "name": "Diary #54",
+    "description": "Collectible diary entry located in The Taiga (Wiki pin #54).",
+    "pinId": "taiga-pin-20"
+  },
+  {
+    "id": "taiga-diary-55",
+    "chapterId": "the-taiga",
+    "category": "diary",
+    "name": "Diary #55",
+    "description": "Collectible diary entry located in The Taiga (Wiki pin #55).",
+    "pinId": "taiga-pin-21"
+  },
+  {
+    "id": "taiga-diary-56",
+    "chapterId": "the-taiga",
+    "category": "diary",
+    "name": "Diary #56",
+    "description": "Collectible diary entry located in The Taiga (Wiki pin #56).",
+    "pinId": "taiga-pin-22"
+  },
+  {
+    "id": "taiga-diary-57",
+    "chapterId": "the-taiga",
+    "category": "diary",
+    "name": "Diary #57",
+    "description": "Collectible diary entry located in The Taiga (Wiki pin #57).",
+    "pinId": "taiga-pin-23"
+  },
+  {
+    "id": "taiga-diary-58",
+    "chapterId": "the-taiga",
+    "category": "diary",
+    "name": "Diary #58",
+    "description": "Collectible diary entry located in The Taiga (Wiki pin #58).",
+    "pinId": "taiga-pin-24"
+  },
+  {
+    "id": "taiga-diary-59",
+    "chapterId": "the-taiga",
+    "category": "diary",
+    "name": "Diary #59",
+    "description": "Collectible diary entry located in The Taiga (Wiki pin #59).",
+    "pinId": "taiga-pin-25"
+  },
+  {
+    "id": "taiga-diary-60",
+    "chapterId": "the-taiga",
+    "category": "diary",
+    "name": "Diary #60",
+    "description": "Collectible diary entry located in The Taiga (Wiki pin #60).",
+    "pinId": "taiga-pin-26"
+  },
+  {
+    "id": "taiga-diary-61",
+    "chapterId": "the-taiga",
+    "category": "diary",
+    "name": "Diary #61",
+    "description": "Collectible diary entry located in The Taiga (Wiki pin #61).",
+    "pinId": "taiga-pin-27"
+  },
+  {
+    "id": "taiga-diary-62",
+    "chapterId": "the-taiga",
+    "category": "diary",
+    "name": "Diary #62",
+    "description": "Collectible diary entry located in The Taiga (Wiki pin #62).",
+    "pinId": "taiga-pin-28"
+  },
+  {
+    "id": "taiga-postcard-15",
+    "chapterId": "the-taiga",
+    "category": "postcard",
+    "name": "Postcard #15",
+    "description": "Collectible postcard #15 located in The Taiga.",
+    "pinId": "taiga-pin-12"
+  },
+  {
+    "id": "taiga-postcard-16",
+    "chapterId": "the-taiga",
+    "category": "postcard",
+    "name": "Postcard #16",
+    "description": "Collectible postcard #16 located in The Taiga.",
+    "pinId": "taiga-pin-30"
+  },
+  {
+    "id": "taiga-postcard-17",
+    "chapterId": "the-taiga",
+    "category": "postcard",
+    "name": "Postcard #17",
+    "description": "Collectible postcard #17 located in The Taiga.",
+    "pinId": "taiga-pin-31"
+  },
+  {
+    "id": "taiga-postcard-18",
+    "chapterId": "the-taiga",
+    "category": "postcard",
+    "name": "Postcard #18",
+    "description": "Collectible postcard #18 located in The Taiga.",
+    "pinId": "taiga-pin-32"
+  },
+  {
+    "id": "taiga-postcard-19",
+    "chapterId": "the-taiga",
+    "category": "postcard",
+    "name": "Postcard #19",
+    "description": "Collectible postcard #19 located in The Taiga.",
+    "pinId": "taiga-pin-33"
+  },
+  {
+    "id": "taiga-suit-nvg",
+    "chapterId": "the-taiga",
+    "category": "suit_upgrade",
+    "name": "Night Vision Goggles",
+    "description": "In the basement where Artyom needs to wear a gas mask. It's on a shelf guarded by a snake.",
+    "pinId": "taiga-pin-29"
+  },
+  {
+    "id": "taiga-mod-helsing-crossbow",
+    "chapterId": "the-taiga",
+    "category": "weapon_upgrade",
+    "name": "Helsing Crossbow",
+    "weapon": "Helsing",
+    "description": "Strapped to the back of the statue outdoors right at the start of The Taiga after the railcar crash.",
+    "pinId": "taiga-pin-helsing-base"
+  },
+  {
+    "id": "taiga-mod-helsing-heavy-stock",
+    "chapterId": "the-taiga",
+    "category": "weapon_upgrade",
+    "name": "Helsing Heavy Stock & Forend",
+    "weapon": "Helsing",
+    "description": "Scavenged in the Pioneer camp shed/workshop area near the school.",
+    "pinId": "taiga-pin-helsing-heavy-stock"
+  },
+  {
+    "id": "taiga-mod-helsing-8bolt-mag",
+    "chapterId": "the-taiga",
+    "category": "weapon_upgrade",
+    "name": "Helsing 8-Bolt Magazine",
+    "weapon": "Helsing",
+    "description": "High-capacity 8-bolt magazine found on a stashed Helsing along the Pioneer outpost / cemetery approach.",
+    "pinId": "taiga-pin-helsing-8bolt-mag"
+  },
+  {
+    "id": "taiga-mod-helsing-twin-bow",
+    "chapterId": "the-taiga",
+    "category": "weapon_upgrade",
+    "name": "Helsing Twin Bow System",
+    "weapon": "Helsing",
+    "description": "Pulley twin-bow mechanism found north of the pirate swamp camp in an elevated shack reached via zipline (or near the swamp gazebo).",
+    "pinId": "taiga-pin-helsing-twin-bow"
+  },
+  {
+    "id": "taiga-mod-valve-watchtower",
+    "chapterId": "the-taiga",
+    "category": "weapon_upgrade",
+    "name": "Valve High-Zoom Scope & Heavy Stock",
+    "weapon": "Valve",
+    "description": "High-zoom optic and heavy stock stripped from the Valve rifle in the pirate watchtower.",
+    "pinId": "taiga-pin-pirate-watchtower"
+  },
+  {
+    "id": "taiga-mod-kalash-watchtower",
+    "chapterId": "the-taiga",
+    "category": "weapon_upgrade",
+    "name": "Kalash Extended Magazine & Compensator",
+    "weapon": "Kalash",
+    "description": "Extended magazine and barrel compensator stripped from the Kalash in the pirate watchtower.",
+    "pinId": "taiga-pin-pirate-watchtower"
+  },
+  {
+    "id": "dead-city-postcard-20",
+    "chapterId": "the-dead-city",
+    "category": "postcard",
+    "name": "Postcard #20",
+    "description": "Early in the metro tunnels after the first Nosalis fight, pinned inside the side room next to a blue locker. (Fixed from wiki duplicate \"Postcard 21\".)",
+    "pinId": "dead-city-pin-2"
+  },
+  {
+    "id": "dead-city-postcard-21",
+    "chapterId": "the-dead-city",
+    "category": "postcard",
+    "name": "Postcard #21",
+    "description": "Inside Kirill's safe-room hideout, pinned on the support pillar near the sniper rifle table.",
+    "pinId": "dead-city-pin-6"
+  },
+  {
+    "id": "dead-city-diary-radio-transcript",
+    "chapterId": "the-dead-city",
+    "category": "diary",
+    "name": "Radio Transcript",
+    "description": "Collectible diary entry \"Radio Transcript\" found in The Dead City.",
+    "pinId": "dead-city-pin-3"
+  },
+  {
+    "id": "dead-city-diary-weathered-report",
+    "chapterId": "the-dead-city",
+    "category": "diary",
+    "name": "Weathered Report",
+    "description": "Collectible diary entry \"Weathered Report\" found in The Dead City.",
+    "pinId": "dead-city-pin-4"
+  },
+  {
+    "id": "dead-city-diary-orders",
+    "chapterId": "the-dead-city",
+    "category": "diary",
+    "name": "Orders",
+    "description": "Collectible diary entry \"Orders\" found in The Dead City.",
+    "pinId": "dead-city-pin-5"
+  },
+  {
+    "id": "dead-city-diary-notebook",
+    "chapterId": "the-dead-city",
+    "category": "diary",
+    "name": "Notebook",
+    "description": "Collectible diary entry \"Notebook\" found in The Dead City.",
+    "pinId": "dead-city-pin-7"
+  },
+  {
+    "id": "dead-city-diary-worn-out-diary",
+    "chapterId": "the-dead-city",
+    "category": "diary",
+    "name": "Worn-Out Diary",
+    "description": "Collectible diary entry \"Worn-Out Diary\" found in The Dead City.",
+    "pinId": "dead-city-pin-8"
+  },
+  {
+    "id": "dead-city-diary-browned-note",
+    "chapterId": "the-dead-city",
+    "category": "diary",
+    "name": "Browned Note",
+    "description": "Collectible diary entry \"Browned Note\" found in The Dead City.",
+    "pinId": "dead-city-pin-10"
+  },
+  {
+    "id": "dead-city-diary-dusty-notebook",
+    "chapterId": "the-dead-city",
+    "category": "diary",
+    "name": "Dusty Notebook",
+    "description": "After the war hallucination, drop into the icy courtyard near the crashed tank, turn left into the dead-end passage, and check the body buried in the snow.",
+    "pinId": "dead-city-pin-dusty-notebook"
+  },
+  {
+    "id": "dead-city-diary-shopping-list",
+    "chapterId": "the-dead-city",
+    "category": "diary",
+    "name": "Shopping List",
+    "description": "Right after putting Anna's gas mask on during the hallucination, drop into the Institute building, head downstairs, and pass through the turquoise door to find it on a surgical table.",
+    "pinId": "dead-city-pin-shopping-list"
+  },
+  {
+    "id": "vladivostok-diary-01",
+    "chapterId": "sams-story",
+    "category": "diary",
+    "name": "Note to Korzh",
+    "description": "Second floor of the first building explored after getting the motorboat, next to a body near an open window just before the NVG room.",
+    "pinId": "vladivostok-pin-1"
+  },
+  {
+    "id": "vladivostok-diary-02",
+    "chapterId": "sams-story",
+    "category": "diary",
+    "name": "Absence Note",
+    "description": "Ground floor music/classroom area of the abandoned school across the flooded plaza, on a desk near the barricaded stairs.",
+    "pinId": "vladivostok-pin-6"
+  },
+  {
+    "id": "vladivostok-diary-03",
+    "chapterId": "sams-story",
+    "category": "diary",
+    "name": "Survivor's Note",
+    "description": "Multi-story residential building where you locate the Captain, on the window ledge beside the pipe you slide down.",
+    "pinId": "vladivostok-pin-9"
+  },
+  {
+    "id": "vladivostok-diary-04",
+    "chapterId": "sams-story",
+    "category": "diary",
+    "name": "A Note from Korzh",
+    "description": "On a sofa upstairs in the first building entered on the way to confront the sniper.",
+    "pinId": "vladivostok-pin-diary-04"
+  },
+  {
+    "id": "vladivostok-diary-05",
+    "chapterId": "sams-story",
+    "category": "diary",
+    "name": "Company Charter",
+    "description": "Locked inside the Car Dealership safe.",
+    "pinId": "vladivostok-pin-diary-05",
+    "missableNote": "Speak with the two feuding brothers nearby to learn the Car Dealership safe combination."
+  },
+  {
+    "id": "vladivostok-diary-06",
+    "chapterId": "sams-story",
+    "category": "diary",
+    "name": "Engineer's Note",
+    "description": "Past the lurker minefield toward the Fire Depot, climb the ladder into the bandit hideout and check the small fridge/safe on the right.",
+    "pinId": "vladivostok-pin-diary-06"
+  },
+  {
+    "id": "vladivostok-diary-07",
+    "chapterId": "sams-story",
+    "category": "diary",
+    "name": "A Note from the Boss",
+    "description": "After raising the gate into the toxic fog zone, on a crate inside the first worm-infested building.",
+    "pinId": "vladivostok-pin-diary-07"
+  },
+  {
+    "id": "vladivostok-diary-08",
+    "chapterId": "sams-story",
+    "category": "diary",
+    "name": "Tail's Diary",
+    "description": "Upper level of the docked ship with a glowing pharmacy sign, on a table beside the walkway.",
+    "pinId": "vladivostok-pin-diary-08"
+  },
+  {
+    "id": "vladivostok-diary-09",
+    "chapterId": "sams-story",
+    "category": "diary",
+    "name": "A Guard's Journal",
+    "description": "Inside the converted bus safehouse across from a workbench just after exiting the toxic fog before the Fire Depot.",
+    "pinId": "vladivostok-pin-diary-09"
+  },
+  {
+    "id": "vladivostok-diary-10",
+    "chapterId": "sams-story",
+    "category": "diary",
+    "name": "Boss' Notice",
+    "description": "Inside the Fire Depot: after picking up the protective suits, head upstairs to the desk right before the zipline.",
+    "pinId": "vladivostok-pin-diary-10"
+  },
+  {
+    "id": "vladivostok-diary-11",
+    "chapterId": "sams-story",
+    "category": "diary",
+    "name": "Seryi's Note",
+    "description": "Immediately after taking the Fire Depot zipline, enter the ruined house ahead and check the dresser left of the workbench.",
+    "pinId": "vladivostok-pin-diary-11"
+  },
+  {
+    "id": "vladivostok-melody-01",
+    "chapterId": "sams-story",
+    "category": "sheet_music",
+    "name": "Harmonica Melody #1",
+    "description": "Harmonica Melody #1 in Vladivostok.",
+    "pinId": "vladivostok-pin-7"
+  },
+  {
+    "id": "vladivostok-melody-02",
+    "chapterId": "sams-story",
+    "category": "sheet_music",
+    "name": "Harmonica Melody #2",
+    "description": "Found by the piano.",
+    "pinId": "vladivostok-pin-23"
+  },
+  {
+    "id": "vladivostok-melody-03",
+    "chapterId": "sams-story",
+    "category": "sheet_music",
+    "name": "Harmonica Melody #3",
+    "description": "Harmonica Melody #3 in Vladivostok.",
+    "pinId": "vladivostok-pin-10"
+  },
+  {
+    "id": "vladivostok-melody-04",
+    "chapterId": "sams-story",
+    "category": "sheet_music",
+    "name": "Harmonica Melody #4",
+    "description": "Harmonica Melody #4 in Vladivostok.",
+    "pinId": "vladivostok-pin-13"
+  },
+  {
+    "id": "vladivostok-melody-05",
+    "chapterId": "sams-story",
+    "category": "sheet_music",
+    "name": "Harmonica Melody #5",
+    "description": "Harmonica Melody #5 in Vladivostok.",
+    "pinId": "vladivostok-pin-18"
+  },
+  {
+    "id": "vladivostok-melody-06",
+    "chapterId": "sams-story",
+    "category": "sheet_music",
+    "name": "Harmonica Melody #6",
+    "description": "Harmonica Melody #6 in Vladivostok.",
+    "pinId": "vladivostok-pin-31"
+  },
+  {
+    "id": "vladivostok-melody-07",
+    "chapterId": "sams-story",
+    "category": "sheet_music",
+    "name": "Harmonica Melody #7",
+    "description": "Up the ladder on the outside of the building, cut the traps, and go through the yellow door.",
+    "pinId": "vladivostok-pin-32"
+  },
+  {
+    "id": "vladivostok-melody-08",
+    "chapterId": "sams-story",
+    "category": "sheet_music",
+    "name": "Harmonica Melody #8",
+    "description": "From the pier, head right up the stairs along the walkway; pinned to the wall ahead.",
+    "pinId": "vladivostok-pin-35"
+  },
+  {
+    "id": "vladivostok-melody-09",
+    "chapterId": "sams-story",
+    "category": "sheet_music",
+    "name": "Harmonica Melody #9",
+    "description": "Attached to the side of a green rail car.",
+    "pinId": "vladivostok-pin-36"
+  },
+  {
+    "id": "vladivostok-suit-night-vision-goggles",
+    "chapterId": "sams-story",
+    "category": "suit_upgrade",
+    "name": "Night Vision Goggles",
+    "description": "Suit upgrade found in Vladivostok (Sam's Story).",
+    "pinId": "vladivostok-pin-2"
+  },
+  {
+    "id": "vladivostok-suit-throwing-weapons-harness",
+    "chapterId": "sams-story",
+    "category": "suit_upgrade",
+    "name": "Throwing Weapons Harness",
+    "description": "Increases throwing weapon carrying capacity (Sam's Story).",
+    "pinId": "vladivostok-pin-3"
+  },
+  {
+    "id": "vladivostok-suit-reinforced-helmet",
+    "chapterId": "sams-story",
+    "category": "suit_upgrade",
+    "name": "Reinforced Helmet",
+    "description": "Reinforced helmet upgrade in Vladivostok (Sam's Story).",
+    "pinId": "vladivostok-pin-14"
+  },
+  {
+    "id": "vladivostok-suit-ammo-pouches",
+    "chapterId": "sams-story",
+    "category": "suit_upgrade",
+    "name": "Ammo Pouches",
+    "description": "Increases ammo carrying capacity in Vladivostok (Sam's Story).",
+    "pinId": "vladivostok-pin-16"
+  },
+  {
+    "id": "vladivostok-suit-extended-battery",
+    "chapterId": "sams-story",
+    "category": "suit_upgrade",
+    "name": "Extended Battery",
+    "description": "Upstairs, head to the balcony, kick the boxes in the doorway, and shoot the glass jars inside the cubby behind.",
+    "pinId": "vladivostok-pin-25"
+  },
+  {
+    "id": "vladivostok-mod-sammy-rifle",
+    "chapterId": "sams-story",
+    "category": "weapon_upgrade",
+    "name": "Sammy Rifle",
+    "weapon": "Sammy",
+    "description": "Found on the banister in the same room as the armor upgrade.",
+    "pinId": "vladivostok-pin-20"
+  },
+  {
+    "id": "vladivostok-mod-sammy-reflex",
+    "chapterId": "sams-story",
+    "category": "weapon_upgrade",
+    "name": "Sammy Reflex Sight",
+    "weapon": "Sammy",
+    "description": "Reflex sight attachment for the Sammy rifle.",
+    "pinId": "vladivostok-pin-21"
+  },
+  {
+    "id": "vladivostok-mod-sammy-laser",
+    "chapterId": "sams-story",
+    "category": "weapon_upgrade",
+    "name": "Sammy Laser Sight",
+    "weapon": "Sammy",
+    "description": "Laser sight attachment for the Sammy rifle.",
+    "pinId": "vladivostok-pin-21"
+  },
+  {
+    "id": "vladivostok-mod-stallion-suppressor",
+    "chapterId": "sams-story",
+    "category": "weapon_upgrade",
+    "name": "Stallion Suppressor",
+    "weapon": "Stallion",
+    "description": "Suppressor attachment for the Stallion pistol.",
+    "pinId": "vladivostok-pin-22"
+  },
+  {
+    "id": "vladivostok-mod-stallion-laser",
+    "chapterId": "sams-story",
+    "category": "weapon_upgrade",
+    "name": "Stallion Laser Sight",
+    "weapon": "Stallion",
+    "description": "Laser sight attachment for the Stallion pistol.",
+    "pinId": "vladivostok-pin-22"
+  },
+  {
+    "id": "vladivostok-mod-stallion-ext-mag-1",
+    "chapterId": "sams-story",
+    "category": "weapon_upgrade",
+    "name": "Stallion Extended Magazine",
+    "weapon": "Stallion",
+    "description": "Extended magazine found behind the red door after cutting the rope through the wall opening.",
+    "pinId": "vladivostok-pin-24"
+  },
+  {
+    "id": "vladivostok-mod-sammy-thermal-sight",
+    "chapterId": "sams-story",
+    "category": "weapon_upgrade",
+    "name": "Thermal Sight",
+    "weapon": "Sammy",
+    "description": "Thermal sight found behind the red door after cutting the rope through the wall opening.",
+    "pinId": "vladivostok-pin-24"
+  },
+  {
+    "id": "vladivostok-mod-stallion-ext-mag-2",
+    "chapterId": "sams-story",
+    "category": "weapon_upgrade",
+    "name": "Stallion Extended Magazine (Canal)",
+    "weapon": "Stallion",
+    "description": "Extended magazine found on the table reached by crawling under the table and through the wall opening.",
+    "pinId": "vladivostok-pin-26"
+  },
+  {
+    "id": "vladivostok-mod-stallion-laser-2",
+    "chapterId": "sams-story",
+    "category": "weapon_upgrade",
+    "name": "Stallion Laser Sight (Canal)",
+    "weapon": "Stallion",
+    "description": "Laser sight found on the table reached by crawling under the table and through the wall opening.",
+    "pinId": "vladivostok-pin-26"
+  },
+  {
+    "id": "vladivostok-mod-stallion-suppressor-2",
+    "chapterId": "sams-story",
+    "category": "weapon_upgrade",
+    "name": "Stallion Suppressor (Red Door)",
+    "weapon": "Stallion",
+    "description": "Suppressor found via the red door balcony past the Reinforced Helmet room.",
+    "pinId": "vladivostok-pin-27"
+  },
+  {
+    "id": "vladivostok-mod-stallion-reflex",
+    "chapterId": "sams-story",
+    "category": "weapon_upgrade",
+    "name": "Stallion Reflex Sight",
+    "weapon": "Stallion",
+    "description": "Reflex sight found via the red door balcony past the Reinforced Helmet room.",
+    "pinId": "vladivostok-pin-27"
+  },
+  {
+    "id": "vladivostok-mod-sammy-ext-mag-1",
+    "chapterId": "sams-story",
+    "category": "weapon_upgrade",
+    "name": "Sammy Extended Magazine",
+    "weapon": "Sammy",
+    "description": "Extended magazine found past the makeshift bridge from the workbench.",
+    "pinId": "vladivostok-pin-28"
+  },
+  {
+    "id": "vladivostok-mod-sammy-closed-reflex",
+    "chapterId": "sams-story",
+    "category": "weapon_upgrade",
+    "name": "Closed Reflex Sight",
+    "weapon": "Sammy",
+    "description": "Closed reflex sight found past the makeshift bridge from the workbench.",
+    "pinId": "vladivostok-pin-28"
+  },
+  {
+    "id": "vladivostok-mod-sammy-nvg-scope",
+    "chapterId": "sams-story",
+    "category": "weapon_upgrade",
+    "name": "Night Vision Scope",
+    "weapon": "Sammy",
+    "description": "Night vision binoculars/scope found past the makeshift bridge from the workbench.",
+    "pinId": "vladivostok-pin-28"
+  },
+  {
+    "id": "vladivostok-mod-sammy-heavy-stock",
+    "chapterId": "sams-story",
+    "category": "weapon_upgrade",
+    "name": "Sammy Heavy Stock",
+    "weapon": "Sammy",
+    "description": "Heavy stock found by the motorboat dock.",
+    "pinId": "vladivostok-pin-30"
+  },
+  {
+    "id": "vladivostok-mod-sammy-high-cap-mag",
+    "chapterId": "sams-story",
+    "category": "weapon_upgrade",
+    "name": "Sammy High-Capacity Magazine",
+    "weapon": "Sammy",
+    "description": "High-capacity magazine found by the motorboat dock.",
+    "pinId": "vladivostok-pin-30"
+  },
+  {
+    "id": "vladivostok-mod-stallion-stable-stock",
+    "chapterId": "sams-story",
+    "category": "weapon_upgrade",
+    "name": "Stallion Stable Stock",
+    "weapon": "Stallion",
+    "description": "Stable stock found behind the rusted door beneath bandit sign 312.",
+    "pinId": "vladivostok-pin-33"
+  },
+  {
+    "id": "vladivostok-mod-stallion-full-auto",
+    "chapterId": "sams-story",
+    "category": "weapon_upgrade",
+    "name": "Stallion Full-Auto Receiver",
+    "weapon": "Stallion",
+    "description": "Full-auto modification found behind the rusted door beneath bandit sign 312.",
+    "pinId": "vladivostok-pin-33"
+  },
+  {
+    "id": "vladivostok-mod-sammy-reinforced-stock",
+    "chapterId": "sams-story",
+    "category": "weapon_upgrade",
+    "name": "Sammy Reinforced Stock",
+    "weapon": "Sammy",
+    "description": "Reinforced stock on the walkway past the first red flag.",
+    "pinId": "vladivostok-pin-34"
+  },
+  {
+    "id": "vladivostok-mod-sammy-ext-mag-2",
+    "chapterId": "sams-story",
+    "category": "weapon_upgrade",
+    "name": "Sammy Extended Magazine (Pier)",
+    "weapon": "Sammy",
+    "description": "Extended magazine on the walkway past the first red flag.",
+    "pinId": "vladivostok-pin-34"
+  },
+  {
+    "id": "vladivostok-mod-sammy-collimator",
+    "chapterId": "sams-story",
+    "category": "weapon_upgrade",
+    "name": "Closed Collimator Scope",
+    "weapon": "Sammy",
+    "description": "Collimator scope reached via the generator-powered water container and pipe near Melody #9.",
+    "pinId": "vladivostok-pin-37"
+  },
+  {
+    "id": "vladivostok-mod-stallion-ext-mag-3",
+    "chapterId": "sams-story",
+    "category": "weapon_upgrade",
+    "name": "Stallion Extended Magazine (Railcar)",
+    "weapon": "Stallion",
+    "description": "Extended magazine reached via the generator-powered water container and pipe near Melody #9.",
+    "pinId": "vladivostok-pin-37"
+  },
+  {
+    "id": "vladivostok-mod-stallion-flashlight",
+    "chapterId": "sams-story",
+    "category": "weapon_upgrade",
+    "name": "Tactical Flashlight",
+    "weapon": "Stallion",
+    "description": "Flashlight attachment reached via the generator-powered water container and pipe near Melody #9.",
+    "pinId": "vladivostok-pin-37"
+  }
+]

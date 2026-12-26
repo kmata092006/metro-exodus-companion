@@ -1,0 +1,139 @@
+{
+  "id": "the-dead-city",
+  "chapterId": "the-dead-city",
+  "name": "The Dead City",
+  "segment": "base",
+  "bounds": [
+    2048,
+    2048
+  ],
+  "imagePath": "/assets/maps/dead-city.png",
+  "pins": [
+    {
+      "id": "dead-city-pin-2",
+      "x": 399,
+      "y": 1766.88,
+      "category": "postcard",
+      "title": "Postcard #20",
+      "description": "Early in the metro tunnels after the first Nosalis fight, pinned inside the side room next to a blue locker. (Fixed from wiki duplicate \"Postcard 21\".)",
+      "itemIds": [
+        "dead-city-postcard-20"
+      ]
+    },
+    {
+      "id": "dead-city-pin-6",
+      "x": 404,
+      "y": 1666,
+      "category": "postcard",
+      "title": "Postcard #21",
+      "description": "Inside Kirill's safe-room hideout, pinned on the support pillar near the sniper rifle table.",
+      "itemIds": [
+        "dead-city-postcard-21"
+      ]
+    },
+    {
+      "id": "dead-city-pin-3",
+      "x": 366,
+      "y": 1583,
+      "category": "diary",
+      "title": "Radio Transcript",
+      "description": "Collectible diary entry \"Radio Transcript\" found in The Dead City.",
+      "itemIds": [
+        "dead-city-diary-radio-transcript"
+      ]
+    },
+    {
+      "id": "dead-city-pin-4",
+      "x": 356,
+      "y": 1861.5,
+      "category": "diary",
+      "title": "Weathered Report",
+      "description": "Collectible diary entry \"Weathered Report\" found in The Dead City.",
+      "itemIds": [
+        "dead-city-diary-weathered-report"
+      ]
+    },
+    {
+      "id": "dead-city-pin-5",
+      "x": 398,
+      "y": 1669,
+      "category": "diary",
+      "title": "Orders",
+      "description": "Collectible diary entry \"Orders\" found in The Dead City.",
+      "itemIds": [
+        "dead-city-diary-orders"
+      ]
+    },
+    {
+      "id": "dead-city-pin-7",
+      "x": 447,
+      "y": 1713,
+      "category": "diary",
+      "title": "Notebook",
+      "description": "Collectible diary entry \"Notebook\" found in The Dead City.",
+      "itemIds": [
+        "dead-city-diary-notebook"
+      ]
+    },
+    {
+      "id": "dead-city-pin-8",
+      "x": 694,
+      "y": 1793,
+      "category": "diary",
+      "title": "Worn-Out Diary",
+      "description": "Collectible diary entry \"Worn-Out Diary\" found in The Dead City.",
+      "itemIds": [
+        "dead-city-diary-worn-out-diary"
+      ]
+    },
+    {
+      "id": "dead-city-pin-10",
+      "x": 1382,
+      "y": 1064,
+      "category": "diary",
+      "title": "Browned Note",
+      "description": "Collectible diary entry \"Browned Note\" found in The Dead City.",
+      "itemIds": [
+        "dead-city-diary-browned-note"
+      ]
+    },
+    {
+      "id": "dead-city-pin-dusty-notebook",
+      "x": 1340,
+      "y": 1225,
+      "category": "diary",
+      "title": "Dusty Notebook",
+      "description": "After the war hallucination, drop into the icy courtyard near the crashed tank, turn left into the dead-end passage, and check the body buried in the snow. (Estimated map coordinate)",
+      "itemIds": [
+        "dead-city-diary-dusty-notebook"
+      ]
+    },
+    {
+      "id": "dead-city-pin-shopping-list",
+      "x": 1380,
+      "y": 1310,
+      "category": "diary",
+      "title": "Shopping List",
+      "description": "Right after putting Anna's gas mask on during the hallucination, drop into the Institute building, head downstairs, and pass through the turquoise door to find it on a surgical table. (Estimated map coordinate)",
+      "itemIds": [
+        "dead-city-diary-shopping-list"
+      ]
+    }
+  ],
+  "pois": [
+    {
+      "id": "dead-city-poi-1",
+      "x": 366.28,
+      "y": 1769.18,
+      "category": "craft_bench",
+      "title": "Craft Bench"
+    },
+    {
+      "id": "dead-city-poi-9",
+      "x": 854,
+      "y": 1608,
+      "category": "craft_bench",
+      "title": "Craft Bench"
+    }
+  ]
+}
