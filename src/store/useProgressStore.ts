@@ -1,0 +1,540 @@
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+import {
+  ALL_ITEM_CATEGORIES,
+  ALL_POI_CATEGORIES,
+  CURRENT_SCHEMA_VERSION,
+  DEFAULT_EXPORT_PREFS,
+} from '../services/backupService';
+import { progressJsonStorage, STORAGE_KEY } from '../services/storageService';
+import type { ExportPrefs, PlaythroughProfile, UserProgressSave } from '../types';
+
+export type ActiveTab = 'home' | 'obtainables' | 'map' | 'achievements';
+export type ObtainablesSubtab = 'all' | 'collectibles' | 'gear-mods';
+
+export type MapFocusTarget = {
+  mapId: string;
+  pinId: string;
+} | null;
+
+export type ToastVariant = 'info' | 'success' | 'warning' | 'error';
+
+export interface ToastAction {
+  label: string;
+  onClick: () => void;
+}
+
+export interface ToastItem {
+  id: string;
+  message: string;
+  variant: ToastVariant;
+  action?: ToastAction;
+}
+
+export interface CreateProfileInput {
+  name: string;
+  difficulty?: string;
+  isNewGamePlus?: boolean;
+}
+
+const DEFAULT_PROFILE_ID = 'run-1-ranger-hardcore';
+
+function createInitialSave(): UserProgressSave {
+  const now = new Date().toISOString();
+  return {
+    schemaVersion: CURRENT_SCHEMA_VERSION,
+    updatedAt: now,
+    activeProfileId: DEFAULT_PROFILE_ID,
+    profiles: {
+      [DEFAULT_PROFILE_ID]: {
+        id: DEFAULT_PROFILE_ID,
+        name: 'Run 1 — Ranger Hardcore',
+        difficulty: 'Ranger Hardcore',
+        isNewGamePlus: false,
+        createdAt: now,
+        obtainedItems: {},
+      },
+    },
+    unlockedAchievements: {},
+    exportPrefs: { ...DEFAULT_EXPORT_PREFS },
+    mapPrefs: {
+      activeMapId: 'the-volga',
+      hideCompletedPins: false,
+      visibleItemCategories: [...ALL_ITEM_CATEGORIES],
+      visiblePoiCategories: [...ALL_POI_CATEGORIES],
+    },
+  };
+}
+
+function generateProfileId(name: string, existing: Record<string, PlaythroughProfile>): string {
+  const slug =
+    name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 32) || 'playthrough';
+  let candidate = slug;
+  let counter = 2;
+  while (candidate in existing) {
+    candidate = `${slug}-${counter}`;
+    counter++;
+  }
+  return candidate;
+}
+
+const toastTimers = new Map<string, ReturnType<typeof setTimeout>>();
+
+export interface ProgressStoreState extends UserProgressSave {
+  // Ephemeral UI navigation & feedback state
+  activeTab: ActiveTab;
+  obtainablesSubtab: ObtainablesSubtab;
+  globalSearchQuery: string;
+  mapFocusTarget: MapFocusTarget;
+  lastSavedAt: string | null;
+  toasts: ToastItem[];
+
+  // Tab 1 & Tab 2 per-profile item toggles
+  toggleItem: (itemId: string) => void;
+  setItemObtained: (itemId: string, obtained: boolean) => void;
+
+  // Tab 3 global achievement toggles
+  toggleAchievement: (achievementId: string) => void;
+
+  // Playthrough profile management
+  switchProfile: (profileId: string) => void;
+  createProfile: (input: CreateProfileInput) => string;
+  renameProfile: (
+    profileId: string,
+    name: string,
+    difficulty?: string,
+    isNewGamePlus?: boolean,
+  ) => void;
+  duplicateProfile: (profileId: string) => string | null;
+  resetProfile: (profileId: string) => void;
+  deleteProfile: (profileId: string) => boolean;
+
+  // Settings / Export preferences
+  updateExportPrefs: (patch: Partial<ExportPrefs>) => void;
+
+  // Map preferences & cross-tab navigation
+  updateMapPrefs: (patch: Partial<UserProgressSave['mapPrefs']>) => void;
+  setActiveTab: (tab: ActiveTab) => void;
+  setObtainablesSubtab: (subtab: ObtainablesSubtab) => void;
+  openObtainables: (subtab?: ObtainablesSubtab) => void;
+  setGlobalSearchQuery: (query: string) => void;
+  setMapFocusTarget: (target: MapFocusTarget) => void;
+  focusMapPin: (mapId: string, pinId: string) => void;
+  jumpToRegionMap: (mapId: string) => void;
+
+  // Backup import/export helpers
+  importProgress: (save: UserProgressSave) => void;
+  getSerializableSave: () => UserProgressSave;
+
+  // Toast notifications
+  pushToast: (toast: Omit<ToastItem, 'id'>) => string;
+  dismissToast: (id: string) => void;
+}
+
+const initialSave = createInitialSave();
+
+export const useProgressStore = create<ProgressStoreState>()(
+  persist(
+    (set, get) => ({
+      ...initialSave,
+
+      activeTab: 'home',
+      obtainablesSubtab: 'all',
+      globalSearchQuery: '',
+      mapFocusTarget: null,
+      lastSavedAt: null,
+      toasts: [],
+
+      toggleItem: (itemId) => {
+        const state = get();
+        const active = state.profiles[state.activeProfileId];
+        if (!active) return;
+        const nextVal = !active.obtainedItems[itemId];
+        const now = new Date().toISOString();
+        set({
+          updatedAt: now,
+          lastSavedAt: now,
+          profiles: {
+            ...state.profiles,
+            [state.activeProfileId]: {
+              ...active,
+              obtainedItems: {
+                ...active.obtainedItems,
+                [itemId]: nextVal,
+              },
+            },
+          },
+        });
+      },
+
+      setItemObtained: (itemId, obtained) => {
+        const state = get();
+        const active = state.profiles[state.activeProfileId];
+        if (!active) return;
+        const now = new Date().toISOString();
+        set({
+          updatedAt: now,
+          lastSavedAt: now,
+          profiles: {
+            ...state.profiles,
+            [state.activeProfileId]: {
+              ...active,
+              obtainedItems: {
+                ...active.obtainedItems,
+                [itemId]: obtained,
+              },
+            },
+          },
+        });
+      },
+
+      toggleAchievement: (achievementId) => {
+        const state = get();
+        const now = new Date().toISOString();
+        set({
+          updatedAt: now,
+          lastSavedAt: now,
+          unlockedAchievements: {
+            ...state.unlockedAchievements,
+            [achievementId]: !state.unlockedAchievements[achievementId],
+          },
+        });
+      },
+
+      switchProfile: (profileId) => {
+        const state = get();
+        const target = state.profiles[profileId];
+        if (!target || profileId === state.activeProfileId) return;
+        const now = new Date().toISOString();
+        set({
+          activeProfileId: profileId,
+          updatedAt: now,
+          lastSavedAt: now,
+        });
+        get().pushToast({
+          variant: 'info',
+          message: `Switched to "${target.name}"`,
+        });
+      },
+
+      createProfile: ({ name, difficulty, isNewGamePlus }) => {
+        const state = get();
+        const trimmedName = name.trim() || 'New Playthrough';
+        const id = generateProfileId(trimmedName, state.profiles);
+        const now = new Date().toISOString();
+        const profile: PlaythroughProfile = {
+          id,
+          name: trimmedName,
+          difficulty: difficulty?.trim() || undefined,
+          isNewGamePlus: Boolean(isNewGamePlus),
+          createdAt: now,
+          obtainedItems: {},
+        };
+        set({
+          activeProfileId: id,
+          updatedAt: now,
+          lastSavedAt: now,
+          profiles: {
+            ...state.profiles,
+            [id]: profile,
+          },
+        });
+        get().pushToast({
+          variant: 'success',
+          message: `Created profile "${trimmedName}"`,
+        });
+        return id;
+      },
+
+      renameProfile: (profileId, name, difficulty, isNewGamePlus) => {
+        const state = get();
+        const target = state.profiles[profileId];
+        if (!target) return;
+        const trimmedName = name.trim();
+        if (!trimmedName) return;
+        const now = new Date().toISOString();
+        set({
+          updatedAt: now,
+          lastSavedAt: now,
+          profiles: {
+            ...state.profiles,
+            [profileId]: {
+              ...target,
+              name: trimmedName,
+              difficulty: difficulty !== undefined ? difficulty.trim() || undefined : target.difficulty,
+              isNewGamePlus: isNewGamePlus !== undefined ? isNewGamePlus : target.isNewGamePlus,
+            },
+          },
+        });
+        get().pushToast({
+          variant: 'success',
+          message: `Updated profile "${trimmedName}"`,
+        });
+      },
+
+      duplicateProfile: (profileId) => {
+        const state = get();
+        const source = state.profiles[profileId];
+        if (!source) return null;
+        const copyName = `${source.name} (Copy)`;
+        const id = generateProfileId(copyName, state.profiles);
+        const now = new Date().toISOString();
+        set({
+          activeProfileId: id,
+          updatedAt: now,
+          lastSavedAt: now,
+          profiles: {
+            ...state.profiles,
+            [id]: {
+              ...source,
+              id,
+              name: copyName,
+              createdAt: now,
+              obtainedItems: { ...source.obtainedItems },
+            },
+          },
+        });
+        get().pushToast({
+          variant: 'success',
+          message: `Duplicated as "${copyName}"`,
+        });
+        return id;
+      },
+
+      resetProfile: (profileId) => {
+        const state = get();
+        const target = state.profiles[profileId];
+        if (!target) return;
+        const previousItems = { ...target.obtainedItems };
+        const now = new Date().toISOString();
+        set({
+          updatedAt: now,
+          lastSavedAt: now,
+          profiles: {
+            ...state.profiles,
+            [profileId]: {
+              ...target,
+              obtainedItems: {},
+            },
+          },
+        });
+        get().pushToast({
+          variant: 'warning',
+          message: `Reset item progress for "${target.name}"`,
+          action: {
+            label: 'Undo',
+            onClick: () => {
+              const current = get();
+              const existing = current.profiles[profileId];
+              if (!existing) return;
+              const undoNow = new Date().toISOString();
+              set({
+                updatedAt: undoNow,
+                lastSavedAt: undoNow,
+                profiles: {
+                  ...current.profiles,
+                  [profileId]: {
+                    ...existing,
+                    obtainedItems: previousItems,
+                  },
+                },
+              });
+              get().pushToast({
+                variant: 'info',
+                message: `Restored progress for "${existing.name}"`,
+              });
+            },
+          },
+        });
+      },
+
+      deleteProfile: (profileId) => {
+        const state = get();
+        const keys = Object.keys(state.profiles);
+        if (keys.length <= 1) {
+          get().pushToast({
+            variant: 'warning',
+            message: 'Cannot delete the last remaining playthrough profile.',
+          });
+          return false;
+        }
+        const target = state.profiles[profileId];
+        if (!target) return false;
+
+        const nextProfiles = { ...state.profiles };
+        delete nextProfiles[profileId];
+        const nextActiveId =
+          state.activeProfileId === profileId ? Object.keys(nextProfiles)[0] : state.activeProfileId;
+        const now = new Date().toISOString();
+
+        set({
+          profiles: nextProfiles,
+          activeProfileId: nextActiveId,
+          updatedAt: now,
+          lastSavedAt: now,
+        });
+        get().pushToast({
+          variant: 'info',
+          message: `Deleted profile "${target.name}"`,
+        });
+        return true;
+      },
+
+      updateExportPrefs: (patch) => {
+        const state = get();
+        const now = new Date().toISOString();
+        set({
+          updatedAt: now,
+          lastSavedAt: now,
+          exportPrefs: {
+            ...state.exportPrefs,
+            ...patch,
+          },
+        });
+      },
+
+      updateMapPrefs: (patch) => {
+        const state = get();
+        const now = new Date().toISOString();
+        set({
+          updatedAt: now,
+          lastSavedAt: now,
+          mapPrefs: {
+            ...state.mapPrefs,
+            ...patch,
+          },
+        });
+      },
+
+      setActiveTab: (tab) => set({ activeTab: tab }),
+      setObtainablesSubtab: (subtab) =>
+        set({ activeTab: 'obtainables', obtainablesSubtab: subtab }),
+      openObtainables: (subtab = 'all') =>
+        set({ activeTab: 'obtainables', obtainablesSubtab: subtab }),
+      setGlobalSearchQuery: (query) => set({ globalSearchQuery: query }),
+      setMapFocusTarget: (target) => set({ mapFocusTarget: target }),
+
+      focusMapPin: (mapId, pinId) => {
+        const state = get();
+        const now = new Date().toISOString();
+        set({
+          activeTab: 'map',
+          mapFocusTarget: { mapId, pinId },
+          updatedAt: now,
+          lastSavedAt: now,
+          mapPrefs: {
+            ...state.mapPrefs,
+            activeMapId: mapId,
+          },
+        });
+      },
+
+      jumpToRegionMap: (mapId) => {
+        const state = get();
+        const now = new Date().toISOString();
+        set({
+          activeTab: 'map',
+          mapFocusTarget: null,
+          updatedAt: now,
+          lastSavedAt: now,
+          mapPrefs: {
+            ...state.mapPrefs,
+            activeMapId: mapId,
+          },
+        });
+      },
+
+      importProgress: (save) => {
+        const now = new Date().toISOString();
+        set({
+          schemaVersion: CURRENT_SCHEMA_VERSION,
+          updatedAt: now,
+          lastSavedAt: now,
+          activeProfileId: save.activeProfileId,
+          profiles: save.profiles,
+          unlockedAchievements: save.unlockedAchievements,
+          exportPrefs: save.exportPrefs ?? { ...DEFAULT_EXPORT_PREFS },
+          mapPrefs: save.mapPrefs,
+          mapFocusTarget: null,
+        });
+        const activeName = save.profiles[save.activeProfileId]?.name ?? 'Imported Profile';
+        get().pushToast({
+          variant: 'success',
+          message: `Backup imported — active profile: "${activeName}"`,
+        });
+      },
+
+      getSerializableSave: () => {
+        const state = get();
+        return {
+          schemaVersion: state.schemaVersion,
+          updatedAt: state.updatedAt,
+          activeProfileId: state.activeProfileId,
+          profiles: state.profiles,
+          unlockedAchievements: state.unlockedAchievements,
+          exportPrefs: state.exportPrefs,
+          mapPrefs: state.mapPrefs,
+        };
+      },
+
+      pushToast: (toast) => {
+        const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+        const duration = toast.action ? 7000 : 4500;
+        set((state) => ({
+          toasts: [...state.toasts.slice(-3), { ...toast, id }],
+        }));
+        const timer = setTimeout(() => {
+          get().dismissToast(id);
+        }, duration);
+        toastTimers.set(id, timer);
+        return id;
+      },
+
+      dismissToast: (id) => {
+        const timer = toastTimers.get(id);
+        if (timer) {
+          clearTimeout(timer);
+          toastTimers.delete(id);
+        }
+        set((state) => ({
+          toasts: state.toasts.filter((t) => t.id !== id),
+        }));
+      },
+    }),
+    {
+      name: STORAGE_KEY,
+      storage: progressJsonStorage,
+      partialize: (state): UserProgressSave => ({
+        schemaVersion: state.schemaVersion,
+        updatedAt: state.updatedAt,
+        activeProfileId: state.activeProfileId,
+        profiles: state.profiles,
+        unlockedAchievements: state.unlockedAchievements,
+        exportPrefs: state.exportPrefs,
+        mapPrefs: state.mapPrefs,
+      }),
+      merge: (persistedState, currentState) => {
+        const persisted = persistedState as Partial<UserProgressSave> | undefined;
+        if (!persisted) return currentState;
+        return {
+          ...currentState,
+          ...persisted,
+          exportPrefs: {
+            ...DEFAULT_EXPORT_PREFS,
+            ...(persisted.exportPrefs ?? {}),
+          },
+          mapPrefs: {
+            ...currentState.mapPrefs,
+            ...(persisted.mapPrefs ?? {}),
+          },
+        };
+      },
+    },
+  ),
+);
+
+export * from './progressStats';

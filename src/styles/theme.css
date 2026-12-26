@@ -225,6 +225,55 @@
   box-shadow: var(--glow-completed);
 }
 
+/* Static Non-Clickable Major Layout Panels ([ARC-06] v2) */
+.dossier-panel {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+/* Genuinely Clickable Cards / Rows ([ARC-06] v2) */
+.dossier-card-interactive {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  transition: transform var(--duration-fast) var(--ease-out-expo),
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+}
+
+.dossier-card-interactive:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--border-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.dossier-card-interactive:active {
+  transform: scale(0.99);
+}
+
+/* Smooth Sidebar Subtab Collapse ([ARC-07] v2) */
+.sidebar-subnav {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows var(--duration-panel) var(--ease-out-expo),
+    opacity var(--duration-panel) ease;
+}
+
+.sidebar-subnav[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.sidebar-subnav > div {
+  overflow: hidden;
+}
+
 .launcher-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-hairline);
@@ -315,6 +364,29 @@
   color: var(--pill-missable-text);
 }
 
+/* Modal & Toast Surfaces ([ARC-07]) */
+.launcher-modal-backdrop {
+  background-color: rgba(8, 9, 12, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.launcher-modal-panel {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hover);
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  animation: modal-enter var(--duration-panel) var(--ease-out-expo);
+}
+
+.launcher-toast {
+  background-color: rgba(27, 30, 37, 0.96);
+  border: 1px solid var(--border-hover);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48);
+  animation: modal-enter var(--duration-panel) var(--ease-out-expo);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -326,6 +398,8 @@
   }
 
   .launcher-card:hover,
+  .dossier-card-interactive:hover,
+  .dossier-card-interactive:active,
   .launcher-control:active {
     transform: none !important;
   }

@@ -1,0 +1,358 @@
+import { open, save as saveDialog } from '@tauri-apps/plugin-dialog';
+import { writeTextFile } from '@tauri-apps/plugin-fs';
+import { REGION_MAPS } from '../data';
+import type {
+  ExportPrefs,
+  ItemCategory,
+  PlaythroughProfile,
+  PoiCategory,
+  UserProgressSave,
+} from '../types';
+
+export const CURRENT_SCHEMA_VERSION = 1;
+
+export const DEFAULT_EXPORT_PREFS: ExportPrefs = {
+  exportFolder: null,
+  rememberExportFolder: false,
+};
+
+export const ALL_ITEM_CATEGORIES: ItemCategory[] = [
+  'diary',
+  'postcard',
+  'sheet_music',
+  'side_item',
+  'weapon_upgrade',
+  'suit_upgrade',
+];
+
+export const ALL_POI_CATEGORIES: PoiCategory[] = [
+  'safehouse',
+  'craft_bench',
+  'rowboat',
+  'motorboat',
+  'bandit_camp',
+  'mutant_nest',
+  'wolf_den',
+  'bonfire',
+];
+
+const VALID_ITEM_CATEGORY_SET = new Set<string>(ALL_ITEM_CATEGORIES);
+const VALID_POI_CATEGORY_SET = new Set<string>(ALL_POI_CATEGORIES);
+
+export interface BackupSummary {
+  profileCount: number;
+  activeProfileName: string;
+  obtainedCount: number;
+  achievementCount: number;
+  updatedAt: string;
+}
+
+export type BackupValidationResult =
+  | { ok: true; data: UserProgressSave; summary: BackupSummary }
+  | { ok: false; error: string };
+
+export type ExportBackupResult =
+  | { status: 'saved'; path: string; mode: 'direct' | 'dialog' | 'browser' }
+  | { status: 'cancelled' }
+  | { status: 'error'; error: string };
+
+export function isTauriRuntime(): boolean {
+  return typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
+}
+
+export function joinPath(folder: string, filename: string): string {
+  const normalizedFolder = folder.replace(/[\\/]+$/, '');
+  const sep = normalizedFolder.includes('\\') ? '\\' : '/';
+  return `${normalizedFolder}${sep}${filename}`;
+}
+
+export function getDefaultBackupFilename(): string {
+  const dateStamp = new Date().toISOString().slice(0, 10);
+  return `metro-exodus-progress-${dateStamp}.json`;
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isBooleanRecord(value: unknown): value is Record<string, boolean> {
+  if (!isPlainObject(value)) return false;
+  return Object.values(value).every((v) => typeof v === 'boolean');
+}
+
+function countTrue(record: Record<string, boolean>): number {
+  let count = 0;
+  for (const val of Object.values(record)) {
+    if (val) count++;
+  }
+  return count;
+}
+
+export function exportProgressToJson(save: UserProgressSave): string {
+  const payload: UserProgressSave = {
+    schemaVersion: CURRENT_SCHEMA_VERSION,
+    updatedAt: new Date().toISOString(),
+    activeProfileId: save.activeProfileId,
+    profiles: save.profiles,
+    unlockedAchievements: save.unlockedAchievements,
+    exportPrefs: save.exportPrefs ?? { ...DEFAULT_EXPORT_PREFS },
+    mapPrefs: save.mapPrefs,
+  };
+  return JSON.stringify(payload, null, 2);
+}
+
+function downloadJsonInBrowser(json: string, filename: string): void {
+  const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  document.body.removeChild(anchor);
+  URL.revokeObjectURL(url);
+}
+
+export async function pickExportFolder(defaultPath?: string | null): Promise<string | null> {
+  if (!isTauriRuntime()) {
+    return null;
+  }
+  const selected = await open({
+    directory: true,
+    multiple: false,
+    defaultPath: defaultPath ?? undefined,
+    title: 'Choose Backup Export Folder',
+  });
+  return typeof selected === 'string' && selected.trim() ? selected : null;
+}
+
+export async function exportProgressBackup(save: UserProgressSave): Promise<ExportBackupResult> {
+  const filename = getDefaultBackupFilename();
+  const json = exportProgressToJson(save);
+
+  if (!isTauriRuntime()) {
+    try {
+      downloadJsonInBrowser(json, filename);
+      return { status: 'saved', path: filename, mode: 'browser' };
+    } catch (err) {
+      return {
+        status: 'error',
+        error: err instanceof Error ? err.message : 'Could not download backup file.',
+      };
+    }
+  }
+
+  try {
+    const prefs = save.exportPrefs ?? DEFAULT_EXPORT_PREFS;
+    if (prefs.rememberExportFolder && prefs.exportFolder) {
+      const targetPath = joinPath(prefs.exportFolder, filename);
+      await writeTextFile(targetPath, json);
+      return { status: 'saved', path: targetPath, mode: 'direct' };
+    }
+
+    const defaultPath = prefs.exportFolder ? joinPath(prefs.exportFolder, filename) : filename;
+    const chosenPath = await saveDialog({
+      title: 'Export Metro Exodus Progress',
+      defaultPath,
+      filters: [{ name: 'JSON Backup', extensions: ['json'] }],
+    });
+
+    if (!chosenPath) {
+      return { status: 'cancelled' };
+    }
+
+    await writeTextFile(chosenPath, json);
+    return { status: 'saved', path: chosenPath, mode: 'dialog' };
+  } catch (err) {
+    return {
+      status: 'error',
+      error: err instanceof Error ? err.message : 'Failed to write backup file to disk.',
+    };
+  }
+}
+
+export function readBackupFile(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        resolve(reader.result);
+      } else {
+        reject(new Error('Could not read the selected file as text.'));
+      }
+    };
+    reader.onerror = () => reject(new Error('Failed to read the selected backup file.'));
+    reader.readAsText(file, 'utf-8');
+  });
+}
+
+export function validateProgressBackup(rawText: string): BackupValidationResult {
+  if (!rawText || !rawText.trim()) {
+    return { ok: false, error: 'The selected file is empty.' };
+  }
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(rawText);
+  } catch {
+    return { ok: false, error: 'Invalid JSON syntax. Please choose a valid .json backup file.' };
+  }
+
+  if (!isPlainObject(parsed)) {
+    return { ok: false, error: 'Backup file root must be a JSON object.' };
+  }
+
+  const schemaVersion = parsed.schemaVersion;
+  if (typeof schemaVersion !== 'number' || !Number.isInteger(schemaVersion) || schemaVersion < 1) {
+    return {
+      ok: false,
+      error: 'Missing or invalid "schemaVersion". This does not look like an Aurora Field Dossier backup.',
+    };
+  }
+  if (schemaVersion > CURRENT_SCHEMA_VERSION) {
+    return {
+      ok: false,
+      error: `Backup schemaVersion (${schemaVersion}) is newer than this app supports (v${CURRENT_SCHEMA_VERSION}).`,
+    };
+  }
+
+  if (typeof parsed.updatedAt !== 'string' || !parsed.updatedAt.trim()) {
+    return { ok: false, error: 'Missing or invalid "updatedAt" timestamp.' };
+  }
+
+  if (!isPlainObject(parsed.profiles)) {
+    return { ok: false, error: 'Missing or invalid "profiles" object.' };
+  }
+
+  const profileKeys = Object.keys(parsed.profiles);
+  if (profileKeys.length === 0) {
+    return { ok: false, error: 'Backup must contain at least one playthrough profile.' };
+  }
+
+  const validatedProfiles: Record<string, PlaythroughProfile> = {};
+  for (const key of profileKeys) {
+    const rawProfile = parsed.profiles[key];
+    if (!isPlainObject(rawProfile)) {
+      return { ok: false, error: `Profile "${key}" is not a valid object.` };
+    }
+    if (typeof rawProfile.id !== 'string' || !rawProfile.id.trim()) {
+      return { ok: false, error: `Profile "${key}" is missing a valid "id".` };
+    }
+    if (typeof rawProfile.name !== 'string' || !rawProfile.name.trim()) {
+      return { ok: false, error: `Profile "${key}" is missing a valid "name".` };
+    }
+    if (typeof rawProfile.createdAt !== 'string' || !rawProfile.createdAt.trim()) {
+      return { ok: false, error: `Profile "${rawProfile.name}" is missing a valid "createdAt" timestamp.` };
+    }
+    if (rawProfile.difficulty !== undefined && typeof rawProfile.difficulty !== 'string') {
+      return { ok: false, error: `Profile "${rawProfile.name}" has an invalid "difficulty" value.` };
+    }
+    if (rawProfile.isNewGamePlus !== undefined && typeof rawProfile.isNewGamePlus !== 'boolean') {
+      return { ok: false, error: `Profile "${rawProfile.name}" has an invalid "isNewGamePlus" flag.` };
+    }
+    if (!isBooleanRecord(rawProfile.obtainedItems)) {
+      return {
+        ok: false,
+        error: `Profile "${rawProfile.name}" has an invalid "obtainedItems" map (expected boolean values).`,
+      };
+    }
+
+    validatedProfiles[key] = {
+      id: rawProfile.id,
+      name: rawProfile.name.trim(),
+      difficulty: rawProfile.difficulty,
+      isNewGamePlus: rawProfile.isNewGamePlus,
+      createdAt: rawProfile.createdAt,
+      obtainedItems: { ...rawProfile.obtainedItems },
+    };
+  }
+
+  if (typeof parsed.activeProfileId !== 'string' || !(parsed.activeProfileId in validatedProfiles)) {
+    return {
+      ok: false,
+      error: 'The "activeProfileId" does not match any profile in the backup.',
+    };
+  }
+
+  if (!isBooleanRecord(parsed.unlockedAchievements)) {
+    return {
+      ok: false,
+      error: 'Missing or invalid "unlockedAchievements" map (expected boolean values).',
+    };
+  }
+
+  // exportPrefs is optional for backwards compatibility with pre-settings backups
+  let validatedExportPrefs: ExportPrefs = { ...DEFAULT_EXPORT_PREFS };
+  if (parsed.exportPrefs !== undefined) {
+    if (!isPlainObject(parsed.exportPrefs)) {
+      return { ok: false, error: 'Invalid "exportPrefs" object.' };
+    }
+    const ep = parsed.exportPrefs;
+    if (ep.exportFolder !== null && typeof ep.exportFolder !== 'string') {
+      return { ok: false, error: 'Invalid "exportPrefs.exportFolder" (expected string or null).' };
+    }
+    if (typeof ep.rememberExportFolder !== 'boolean') {
+      return { ok: false, error: 'Invalid "exportPrefs.rememberExportFolder" (expected boolean).' };
+    }
+    validatedExportPrefs = {
+      exportFolder: ep.exportFolder,
+      rememberExportFolder: ep.rememberExportFolder,
+    };
+  }
+
+  if (!isPlainObject(parsed.mapPrefs)) {
+    return { ok: false, error: 'Missing or invalid "mapPrefs" object.' };
+  }
+
+  const mp = parsed.mapPrefs;
+  if (typeof mp.activeMapId !== 'string' || !(mp.activeMapId in REGION_MAPS)) {
+    return {
+      ok: false,
+      error: `Invalid "mapPrefs.activeMapId" ("${String(mp.activeMapId)}"). Expected a known region map ID.`,
+    };
+  }
+  if (typeof mp.hideCompletedPins !== 'boolean') {
+    return { ok: false, error: 'Invalid "mapPrefs.hideCompletedPins" (expected boolean).' };
+  }
+  if (
+    !Array.isArray(mp.visibleItemCategories) ||
+    !mp.visibleItemCategories.every((c) => typeof c === 'string' && VALID_ITEM_CATEGORY_SET.has(c))
+  ) {
+    return { ok: false, error: 'Invalid "mapPrefs.visibleItemCategories" array.' };
+  }
+  if (
+    !Array.isArray(mp.visiblePoiCategories) ||
+    !mp.visiblePoiCategories.every((c) => typeof c === 'string' && VALID_POI_CATEGORY_SET.has(c))
+  ) {
+    return { ok: false, error: 'Invalid "mapPrefs.visiblePoiCategories" array.' };
+  }
+
+  const data: UserProgressSave = {
+    schemaVersion,
+    updatedAt: parsed.updatedAt,
+    activeProfileId: parsed.activeProfileId,
+    profiles: validatedProfiles,
+    unlockedAchievements: { ...parsed.unlockedAchievements },
+    exportPrefs: validatedExportPrefs,
+    mapPrefs: {
+      activeMapId: mp.activeMapId,
+      hideCompletedPins: mp.hideCompletedPins,
+      visibleItemCategories: [...(mp.visibleItemCategories as ItemCategory[])],
+      visiblePoiCategories: [...(mp.visiblePoiCategories as PoiCategory[])],
+    },
+  };
+
+  const activeProfile = validatedProfiles[data.activeProfileId];
+
+  return {
+    ok: true,
+    data,
+    summary: {
+      profileCount: profileKeys.length,
+      activeProfileName: activeProfile.name,
+      obtainedCount: countTrue(activeProfile.obtainedItems),
+      achievementCount: countTrue(data.unlockedAchievements),
+      updatedAt: data.updatedAt,
+    },
+  };
+}

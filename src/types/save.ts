@@ -10,12 +10,18 @@ export interface PlaythroughProfile {
   obtainedItems: Record<string, boolean>;
 }
 
+export interface ExportPrefs {
+  exportFolder: string | null;
+  rememberExportFolder: boolean;
+}
+
 export interface UserProgressSave {
   schemaVersion: number;
   updatedAt: string;
   activeProfileId: string;
   profiles: Record<string, PlaythroughProfile>;
   unlockedAchievements: Record<string, boolean>;
+  exportPrefs: ExportPrefs;
   mapPrefs: {
     activeMapId: string;
     hideCompletedPins: boolean;
