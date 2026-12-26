@@ -1,0 +1,332 @@
+@import "tailwindcss";
+
+@theme {
+  --color-chrome: #0e0f12;
+  --color-sidebar: #14161b;
+  --color-card: #1b1e25;
+  --color-card-hover: #232732;
+  --color-hairline: #2a2f3a;
+  --color-hairline-hover: #3e4656;
+
+  --color-text-primary: #f0f2f5;
+  --color-text-secondary: #9ca3b2;
+  --color-text-muted: #7c8596;
+
+  --color-nixie: #e59a3c;
+  --color-rust: #d4622a;
+  --color-completed: #4e9f58;
+  --color-completed-deep: #5f7a3d;
+  --color-missable: #e05252;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Surface Tokens ([ARC-06]) */
+  --bg-chrome: #0e0f12;
+  --bg-sidebar: #14161b;
+  --bg-card: #1b1e25;
+  --bg-card-hover: #232732;
+
+  /* Structural Borders */
+  --border-hairline: #2a2f3a;
+  --border-hover: #3e4656;
+
+  /* High-Contrast Typography (WCAG AA >= 4.5:1) */
+  --text-primary: #f0f2f5;
+  --text-secondary: #9ca3b2;
+  --text-muted: #7c8596;
+
+  /* Primary Metro / Spartan Accents */
+  --accent-nixie: #e59a3c;
+  --accent-rust: #d4622a;
+  --accent-completed: #4e9f58;
+  --accent-completed-deep: #5f7a3d;
+  --accent-missable: #e05252;
+
+  /* Category Pill Palette (15% fill / 40% border / bright legible text) */
+  --pill-diary-bg: rgba(229, 154, 60, 0.15);
+  --pill-diary-border: rgba(229, 154, 60, 0.4);
+  --pill-diary-text: #f3bd75;
+
+  --pill-postcard-bg: rgba(45, 190, 200, 0.15);
+  --pill-postcard-border: rgba(45, 190, 200, 0.4);
+  --pill-postcard-text: #72dde5;
+
+  --pill-sheet-bg: rgba(167, 139, 250, 0.15);
+  --pill-sheet-border: rgba(167, 139, 250, 0.4);
+  --pill-sheet-text: #cbb6fb;
+
+  --pill-weapon-bg: rgba(96, 150, 210, 0.15);
+  --pill-weapon-border: rgba(96, 150, 210, 0.4);
+  --pill-weapon-text: #94c0ef;
+
+  --pill-suit-bg: rgba(78, 159, 88, 0.15);
+  --pill-suit-border: rgba(78, 159, 88, 0.4);
+  --pill-suit-text: #86cf8e;
+
+  --pill-side-bg: rgba(234, 197, 79, 0.15);
+  --pill-side-border: rgba(234, 197, 79, 0.4);
+  --pill-side-text: #f4dc85;
+
+  --pill-dlc-bg: rgba(129, 140, 248, 0.15);
+  --pill-dlc-border: rgba(129, 140, 248, 0.4);
+  --pill-dlc-text: #b2bafc;
+
+  --pill-missable-bg: rgba(224, 82, 82, 0.15);
+  --pill-missable-border: rgba(224, 82, 82, 0.4);
+  --pill-missable-text: #f28e8e;
+
+  /* Nixie-Glow & Gradient Tokens ([ARC-07]) */
+  --gradient-nixie: linear-gradient(90deg, #d4622a 0%, #e59a3c 100%);
+  --gradient-completed: linear-gradient(90deg, #5f7a3d 0%, #4e9f58 100%);
+  --glow-nixie: 0 0 12px rgba(229, 154, 60, 0.45), 0 0 24px rgba(212, 98, 42, 0.2);
+  --glow-nixie-subtle: 0 0 8px rgba(229, 154, 60, 0.28);
+  --glow-completed: 0 0 12px rgba(78, 159, 88, 0.42), 0 0 24px rgba(95, 122, 61, 0.18);
+
+  /* Typography */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Motion Tokens */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-panel: 220ms;
+  --duration-progress: 300ms;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    font-family: var(--font-sans);
+    background-color: var(--bg-chrome);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-chrome);
+    color: var(--text-primary);
+    overflow: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-nixie);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle dark scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2f3542 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #2f3542;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #424a5c;
+}
+
+/* Micro-interaction Keyframes ([ARC-07]) */
+@keyframes nixie-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 8px rgba(229, 154, 60, 0.35);
+    opacity: 0.92;
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(229, 154, 60, 0.65), 0 0 28px rgba(212, 98, 42, 0.3);
+    opacity: 1;
+  }
+}
+
+@keyframes radar-pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+@keyframes completion-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(78, 159, 88, 0.5);
+  }
+  60% {
+    box-shadow: 0 0 18px 2px rgba(78, 159, 88, 0.35);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(78, 159, 88, 0);
+  }
+}
+
+@keyframes modal-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Reusable Launcher & Nixie Utility Classes */
+.nixie-counter {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.nixie-progress-track {
+  position: relative;
+  height: 0.5rem;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  background-color: #111318;
+  border: 1px solid var(--border-hairline);
+}
+
+.nixie-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--gradient-nixie);
+  box-shadow: var(--glow-nixie);
+  transition: width var(--duration-progress) var(--ease-out-expo),
+    background var(--duration-panel) ease,
+    box-shadow var(--duration-panel) ease;
+}
+
+.nixie-progress-fill--complete {
+  background: var(--gradient-completed);
+  box-shadow: var(--glow-completed);
+}
+
+.launcher-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  transition: transform var(--duration-fast) var(--ease-out-expo),
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+}
+
+.launcher-card:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--border-hover);
+  transform: translateY(-1px);
+}
+
+.launcher-control {
+  transition: background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    transform var(--duration-fast) var(--ease-out-expo),
+    box-shadow var(--duration-fast) ease;
+}
+
+.launcher-control:active {
+  transform: scale(0.98);
+}
+
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.category-pill--diary {
+  background-color: var(--pill-diary-bg);
+  border-color: var(--pill-diary-border);
+  color: var(--pill-diary-text);
+}
+
+.category-pill--postcard {
+  background-color: var(--pill-postcard-bg);
+  border-color: var(--pill-postcard-border);
+  color: var(--pill-postcard-text);
+}
+
+.category-pill--sheet {
+  background-color: var(--pill-sheet-bg);
+  border-color: var(--pill-sheet-border);
+  color: var(--pill-sheet-text);
+}
+
+.category-pill--weapon {
+  background-color: var(--pill-weapon-bg);
+  border-color: var(--pill-weapon-border);
+  color: var(--pill-weapon-text);
+}
+
+.category-pill--suit {
+  background-color: var(--pill-suit-bg);
+  border-color: var(--pill-suit-border);
+  color: var(--pill-suit-text);
+}
+
+.category-pill--side {
+  background-color: var(--pill-side-bg);
+  border-color: var(--pill-side-border);
+  color: var(--pill-side-text);
+}
+
+.category-pill--dlc {
+  background-color: var(--pill-dlc-bg);
+  border-color: var(--pill-dlc-border);
+  color: var(--pill-dlc-text);
+}
+
+.category-pill--missable {
+  background-color: var(--pill-missable-bg);
+  border-color: var(--pill-missable-border);
+  color: var(--pill-missable-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .launcher-card:hover,
+  .launcher-control:active {
+    transform: none !important;
+  }
+}
