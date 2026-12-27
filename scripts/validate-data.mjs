@@ -205,17 +205,37 @@ for (const { pin, map } of pinById.values()) {
 }
 
 // Achievements validation
+const VALID_ACH_GROUPS = new Set(['base', 'ng_plus', 'two_colonels', 'sams_story']);
+const VALID_ACH_LOCS = new Set([
+  'general',
+  'moscow',
+  'the-volga',
+  'yamantau',
+  'the-caspian',
+  'aurora-summer',
+  'the-taiga',
+  'the-dead-city',
+  'ng-plus',
+  'the-two-colonels',
+  'sams-story',
+]);
 const achIds = new Set();
 let baseAch = 0;
 let dlcAch = 0;
+let hiddenAch = 0;
 for (const a of achievements) {
   if (achIds.has(a.id)) fail(`Duplicate achievement id: ${a.id}`);
   achIds.add(a.id);
   if (!VALID_SEGMENTS.has(a.segment)) fail(`Invalid achievement segment: ${a.id}`);
+  if (!VALID_ACH_GROUPS.has(a.achievementGroup)) fail(`Invalid achievementGroup: ${a.id} -> ${a.achievementGroup}`);
+  if (!VALID_ACH_LOCS.has(a.locationGroup)) fail(`Invalid locationGroup: ${a.id} -> ${a.locationGroup}`);
   if (a.chapterId && !chapterById.has(a.chapterId)) fail(`Achievement ${a.id} has unknown chapterId: ${a.chapterId}`);
   if (a.segment === 'base') baseAch++;
   else dlcAch++;
+  if (a.isHidden) hiddenAch++;
 }
+if (achievements.length !== 68) fail(`Expected 68 achievements, found ${achievements.length}`);
+if (hiddenAch !== 10) fail(`Expected 10 hidden achievements, found ${hiddenAch}`);
 
 for (const iconName of EXPECTED_ICONS) {
   assertValidPng(join(ICONS_DIR, iconName), `icon /assets/icons/${iconName}`);

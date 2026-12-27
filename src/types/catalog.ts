@@ -37,6 +37,21 @@ export interface ObtainableItem {
   screenshotPath?: string;
 }
 
+export type AchievementGroup = 'base' | 'ng_plus' | 'two_colonels' | 'sams_story';
+
+export type AchievementLocationGroup =
+  | 'general'
+  | 'moscow'
+  | 'the-volga'
+  | 'yamantau'
+  | 'the-caspian'
+  | 'aurora-summer'
+  | 'the-taiga'
+  | 'the-dead-city'
+  | 'ng-plus'
+  | 'the-two-colonels'
+  | 'sams-story';
+
 export interface Achievement {
   id: string;
   storefrontIds?: {
@@ -44,8 +59,11 @@ export interface Achievement {
     epicId?: string;
   };
   segment: GameSegment;
+  achievementGroup?: AchievementGroup;
+  locationGroup?: AchievementLocationGroup;
   chapterId?: string;
   name: string;
   description: string;
   isMissable?: boolean;
+  isHidden?: boolean;
 }

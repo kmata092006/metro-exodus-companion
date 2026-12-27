@@ -286,6 +286,85 @@ export function computeAchievementsStats(
   };
 }
 
+export interface AchievementsBreakdown {
+  overall: CompletionStat;
+  baseCampaign: CompletionStat;
+  ngPlus: CompletionStat;
+  twoColonels: CompletionStat;
+  samsStory: CompletionStat;
+  hidden: CompletionStat;
+  missable: CompletionStat;
+}
+
+export function computeAchievementsBreakdown(
+  unlockedAchievements: Record<string, boolean>,
+): AchievementsBreakdown {
+  let overallDone = 0;
+  let baseDone = 0;
+  let baseTotal = 0;
+  let ngDone = 0;
+  let ngTotal = 0;
+  let ttcDone = 0;
+  let ttcTotal = 0;
+  let ssDone = 0;
+  let ssTotal = 0;
+  let hiddenDone = 0;
+  let hiddenTotal = 0;
+  let missableDone = 0;
+  let missableTotal = 0;
+
+  for (const a of ACHIEVEMENTS) {
+    const unlocked = Boolean(unlockedAchievements[a.id]);
+    if (unlocked) overallDone++;
+
+    const group =
+      a.achievementGroup ??
+      (a.chapterId === 'the-two-colonels'
+        ? 'two_colonels'
+        : a.chapterId === 'sams-story'
+          ? 'sams_story'
+          : 'base');
+
+    switch (group) {
+      case 'base':
+        baseTotal++;
+        if (unlocked) baseDone++;
+        break;
+      case 'ng_plus':
+        ngTotal++;
+        if (unlocked) ngDone++;
+        break;
+      case 'two_colonels':
+        ttcTotal++;
+        if (unlocked) ttcDone++;
+        break;
+      case 'sams_story':
+        ssTotal++;
+        if (unlocked) ssDone++;
+        break;
+    }
+
+    if (a.isHidden) {
+      hiddenTotal++;
+      if (unlocked) hiddenDone++;
+    }
+    if (a.isMissable) {
+      missableTotal++;
+      if (unlocked) missableDone++;
+    }
+  }
+
+  return {
+    overall: makeStat(overallDone, ACHIEVEMENTS.length),
+    baseCampaign: makeStat(baseDone, baseTotal),
+    ngPlus: makeStat(ngDone, ngTotal),
+    twoColonels: makeStat(ttcDone, ttcTotal),
+    samsStory: makeStat(ssDone, ssTotal),
+    hidden: makeStat(hiddenDone, hiddenTotal),
+    missable: makeStat(missableDone, missableTotal),
+  };
+}
+
 export interface CategoryBreakdownEntry {
   category: ItemCategory;
   label: string;

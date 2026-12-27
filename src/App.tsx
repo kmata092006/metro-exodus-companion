@@ -1,13 +1,12 @@
-import { useMemo, useState } from 'react';
-import { Trophy } from 'lucide-react';
+import { useState } from 'react';
 import { BackupModal } from './components/BackupModal';
-import { NixieProgressBar } from './components/NixieProgressBar';
 import { ProfileSwitcher } from './components/ProfileSwitcher';
 import { SettingsModal } from './components/SettingsModal';
 import { SidebarNav } from './components/SidebarNav';
 import { TitleBar } from './components/TitleBar';
 import { ToastHost } from './components/ToastHost';
-import { computeAchievementsStats, useProgressStore } from './store/useProgressStore';
+import { useProgressStore } from './store/useProgressStore';
+import { AchievementsTab } from './tabs/AchievementsTab';
 import { HomeTab } from './tabs/HomeTab';
 import { InteractiveMapTab } from './tabs/InteractiveMapTab';
 import { ObtainablesTab } from './tabs/ObtainablesTab';
@@ -18,13 +17,6 @@ export function App() {
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   const activeTab = useProgressStore((s) => s.activeTab);
-  const unlockedAchievements = useProgressStore((s) => s.unlockedAchievements);
-  const setActiveTab = useProgressStore((s) => s.setActiveTab);
-
-  const achStats = useMemo(
-    () => computeAchievementsStats(unlockedAchievements),
-    [unlockedAchievements],
-  );
 
   const isMapView = activeTab === 'map';
 
@@ -64,68 +56,8 @@ export function App() {
               {/* OBTAINABLES TAB (OVERALL + COLLECTIBLES + GEAR & MODS) */}
               {activeTab === 'obtainables' && <ObtainablesTab />}
 
-              {/* ACHIEVEMENTS PLACEHOLDER (PHASE 6) */}
-              {activeTab === 'achievements' && (
-              <section className="dossier-panel p-6 sm:p-8">
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div className="space-y-1.5">
-                    <p className="flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.12em] text-[var(--accent-nixie)]">
-                      <Trophy className="h-3.5 w-3.5" />
-                      Achievements // Phase 6 Preview
-                    </p>
-                    <h1 className="text-xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-2xl">
-                      Achievements Tracker (Global)
-                    </h1>
-                    <p className="max-w-2xl text-sm text-[var(--text-secondary)]">
-                      Achievements are stored globally at the root of{' '}
-                      <code className="rounded bg-[var(--bg-chrome)] px-1.5 py-0.5 font-mono text-xs text-[var(--pill-diary-text)]">
-                        UserProgressSave
-                      </code>{' '}
-                      so unlocks persist across every playthrough profile. The full achievement tracker with Chapter/DLC/NG+/Hidden filter pills arrives in{' '}
-                      <span className="font-medium text-[var(--text-primary)]">Phase 6</span>.
-                    </p>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab('home')}
-                    className="launcher-control min-h-[40px] rounded-lg border border-[var(--border-hover)] bg-[var(--bg-sidebar)] px-3.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-nixie)]"
-                  >
-                    Back to Home
-                  </button>
-                </div>
-
-                <div className="mt-6 grid gap-4 border-t border-[var(--border-hairline)] pt-5 md:grid-cols-3">
-                  <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-4">
-                    <NixieProgressBar
-                      label="Total Achievements"
-                      completed={achStats.overall.completed}
-                      total={achStats.overall.total}
-                      size="lg"
-                      showPercent
-                    />
-                  </div>
-                  <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-4">
-                    <NixieProgressBar
-                      label="Base Game"
-                      completed={achStats.base.completed}
-                      total={achStats.base.total}
-                      size="lg"
-                      showPercent
-                    />
-                  </div>
-                  <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-4">
-                    <NixieProgressBar
-                      label="DLC (Two Colonels + Sam's Story)"
-                      completed={achStats.dlc.completed}
-                      total={achStats.dlc.total}
-                      size="lg"
-                      showPercent
-                    />
-                  </div>
-                </div>
-              </section>
-            )}
+              {/* ACHIEVEMENTS TAB (GLOBAL 68 ACHIEVEMENTS) */}
+              {activeTab === 'achievements' && <AchievementsTab />}
             </div>
           )}
         </main>

@@ -3,9 +3,9 @@
 > **Read this file first** when resuming work or switching AI tools. It tracks the live state of the repository, authoritative specs, key conventions, and the next phase to execute.
 
 ## Current Status
-- **Completed & Committed:** Phase 0 (`docs/phases/phase-0-scaffold.md`), Phase 1 (`docs/phases/phase-1-data-assets.md`), Phase 2 (`docs/phases/phase-2-store-shell.md`), Phase 3 (`docs/phases/phase-3-obtainables.md`, `v2`, `v3`, `v4`), Phase 4 (`docs/phases/phase-4-home-analytics.md`, `v2`, `v3`)
-- **Completed & Validated (Pending Commit):** Phase 5 ([phase-5-interactive-map.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-5-interactive-map.md) — Standalone Leaflet `L.CRS.Simple` Interactive Map, 6 local maps, bundled multi-item pin popups, collapsible Layer/POI drawer, `Locate on Map` `flyTo` + radar pulse) + v2 Map UX Polish ([phase-5-v2-map-ux-polish.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-5-v2-map-ux-polish.md) — isolated map stacking, modal/toast z-index, Dim default on startup, fractional-zoom auto-fit on resize, drawer hover highlights)
-- **Next Phase:** **Phase 6 — Achievements Tracker (Global 68 achievements + filter pills)** (`[ARC-08]` in `project-architecture-v2.md`)
+- **Completed & Committed:** Phase 0 (`docs/phases/phase-0-scaffold.md`), Phase 1 (`docs/phases/phase-1-data-assets.md`), Phase 2 (`docs/phases/phase-2-store-shell.md`), Phase 3 (`docs/phases/phase-3-obtainables.md`, `v2`, `v3`, `v4`), Phase 4 (`docs/phases/phase-4-home-analytics.md`, `v2`, `v3`), Phase 5 (`docs/phases/phase-5-interactive-map.md`, `v2`)
+- **Completed & Validated (Pending Commit):** Phase 6 ([phase-6-achievements.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-6-achievements.md) — Global 68 Achievements Tracker, enriched `achievements.json` metadata, `storefrontSync.ts` placeholder, `resetAllAchievements()` with Undo toast, live location/hidden/missable filter pills) + v2 Achievements Polish ([phase-6-v2-achievements-polish.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-6-v2-achievements-polish.md) — removed duplicate breakdown counters, `Mask Hidden` enabled by default)
+- **Next Phase:** **Phase 7 — Global Search Redesign, HCI/Offline Audit & Windows Packaging** (`[ARC-08]` in `project-architecture-v2.md`)
 
 **Standing Rules for All Future Phases:**
 - At the end of every phase, always create/update `docs/phases/phase-<N>-<slug>.md` with a detailed changelog and refresh this `docs/HANDOFF.md` before finishing.
@@ -25,9 +25,9 @@
 | Phase 2 | State Store, Profiles, Settings, Drag-Drop & Launcher Shell | Done & Committed |
 | Phase 3 | Obtainables Tab (Overall + Collectibles & Gear/Mods Subtabs) | Done & Committed (v1–v4; note pill tweak completed in Phase 4) |
 | Phase 4 | Home Tab (Analytics Dashboard & Artyom's Nixie-Watch Clock) | Done & Committed (v1–v3) |
-| Phase 5 | Standalone Interactive Map (`L.CRS.Simple`, bundled pins, POI drawer) | Done & Validated (Pending Commit) |
-| **Phase 6** | **Achievements Tracker (Global 68 achievements + filter pills)** | **Next** |
-| Phase 7 | Global Search Redesign, HCI/Offline Audit & Windows Packaging | Pending |
+| Phase 5 | Standalone Interactive Map (`L.CRS.Simple`, bundled pins, POI drawer) | Done & Committed (v1–v2) |
+| Phase 6 | Achievements Tracker (Global 68 achievements + filter pills) | Done & Validated (Pending Commit) |
+| **Phase 7** | **Global Search Redesign, HCI/Offline Audit & Windows Packaging** | **Next** |
 
 ## Tech Stack Snapshot
 - **Desktop Shell:** Tauri v2 (Rust + Windows WebView2), frameless dark window (`decorations: false`, `dragDropEnabled: false`, `#0E0F12`), plugins: `@tauri-apps/plugin-dialog` + `@tauri-apps/plugin-fs`
@@ -58,9 +58,10 @@
 - `public/assets/` — `maps/` (6 valid PNGs), `icons/` (20 valid PNGs), `guides/` (reserved)
 - `src/types/` — TypeScript contracts (`catalog.ts`, `map.ts`, `save.ts` incl. `ExportPrefs` & `itemNotes`, `index.ts`)
 - `src/data/` — `chapters.json`, `items.json` (195 aligned items), `achievements.json`, `maps/*.json`, typed barrel `index.ts`
-- `src/services/` — `storageService.ts`, `backupService.ts` (native dialog/fs export + drag-drop validated import), `mapCoords.ts`
-- `src/store/` — `useProgressStore.ts` (`activeTab`, `obtainablesSubtab`, `pendingObtainablesChapter`, `exportPrefs`, `setItemNote`, `resetItemsByIds`, profiles, global achievements), `progressStats.ts` (incl. category breakdown, chapter analytics, missables stats)
+- `src/services/` — `storageService.ts`, `backupService.ts` (native dialog/fs export + drag-drop validated import), `mapCoords.ts`, `storefrontSync.ts` (Steam / Epic placeholder interface)
+- `src/store/` — `useProgressStore.ts` (`activeTab`, `obtainablesSubtab`, `pendingObtainablesChapter`, `exportPrefs`, `setItemNote`, `resetItemsByIds`, `resetAllAchievements`, profiles, global achievements), `progressStats.ts` (incl. category breakdown, chapter analytics, missables stats, achievements breakdown)
 - `src/components/` — `TitleBar.tsx` (search bar temporarily hidden until Phase 7), `SidebarNav.tsx`, `ProfileSwitcher.tsx`, `SettingsModal.tsx`, `BackupModal.tsx`, `NixieProgressBar.tsx`, `NixieClock.tsx`, `CategoryPill.tsx`, `ToastHost.tsx`
+- `src/tabs/AchievementsTab/` — `index.tsx`, `AchievementRow.tsx`
 - `src/tabs/HomeTab/` — `index.tsx`, `CategoryBreakdownCard.tsx`, `ChapterProgressChart.tsx`, `ReadinessInsightsCard.tsx`
 - `src/tabs/InteractiveMapTab/` — `index.tsx`, `MapCanvas.tsx`, `MapRegionHeader.tsx`, `MapControlsDrawer.tsx`, `PinPopupContent.tsx`, `PoiPopupContent.tsx`, `mapIcons.ts`
 - `src/tabs/ObtainablesTab/` — `index.tsx`, `OverallObtainablesView.tsx`, `CollectiblesSubtabView.tsx`, `GearModsSubtabView.tsx`, `ObtainableRow.tsx`, `ScopedResetModal.tsx`, `copySummary.ts`
@@ -78,8 +79,8 @@
 - **Omitted Non-`PoiCategory` Landmarks (5):** `Radiation Zone` & `Krest's Railcar` (Volga), `Saul's Van`, `The False Baron`, & `Anna Meeting Spot` (Caspian) are excluded from `pois[]`.
 - **Map Focus Handoff Tested in Placeholder:** Clicking `"Locate on Map"` on any pinned Obtainable jumps to `activeTab: 'map'` and displays the received target banner inside the Phase 5 placeholder.
 
-## Next Phase Brief — Phase 6: Achievements Tracker
+## Next Phase Brief — Phase 7: Global Search Redesign, HCI/Offline Audit & Windows Packaging
 Deliverables from `project-architecture-v2.md` (`[ARC-08]`):
-1. Build `src/tabs/AchievementsTab/` replacing the Achievements placeholder in `src/App.tsx` with global account-wide tracking for all 68 Base Game + DLC achievements.
-2. Include Chapter/Location/DLC/New Game+/Hidden/Missable filter pills with live counts, Base/DLC `NixieProgressBar` meters, and manual toggles.
-3. Add `src/services/storefrontSync.ts` placeholder interface for future Steam / Epic Games Store sync.
+1. Redesign the top-bar Global Search in `TitleBar.tsx` around the completed 4-tab app shell (cross-searching Obtainables, Map Pins, and Achievements with direct jump routing).
+2. Run full WCAG AA contrast, keyboard navigation, `rem` scaling, and `prefers-reduced-motion` audit.
+3. Verify 100% offline operation and build native Windows `.exe` / `.msi` installer via `npm run tauri build`.

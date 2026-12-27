@@ -761,8 +761,51 @@ const vladivostokMap = {
   pois: vladPois,
 };
 
-// ---------- ACHIEVEMENTS (68 total: 52 Base + 8 Two Colonels + 8 Sam's Story) ----------
-const ACHIEVEMENTS = [
+// ---------- ACHIEVEMENTS (68 total: 49 Base Campaign + 3 NG+ + 8 Two Colonels + 8 Sam's Story) ----------
+const HIDDEN_ACHIEVEMENT_IDS = new Set([
+  'duke',
+  'damir',
+  'gorko',
+  'alyosha',
+  'full-strength',
+  'eternal-voyage',
+  'your-destination',
+  'ttc-duty-and-conscience',
+  'ttc-father-and-son',
+  'ss-man-of-principle',
+]);
+
+const NG_PLUS_ACHIEVEMENT_IDS = new Set(['toy-seller', 'mutation', 'iron-mode']);
+
+function deriveAchievementLocationGroup(a) {
+  if (NG_PLUS_ACHIEVEMENT_IDS.has(a.id)) return 'ng-plus';
+  if (a.chapterId === 'moscow') return 'moscow';
+  if (a.chapterId === 'winter' || a.chapterId === 'summer') return 'aurora-summer';
+  if (a.chapterId === 'the-volga') return 'the-volga';
+  if (a.chapterId === 'yamantau') return 'yamantau';
+  if (a.chapterId === 'the-caspian') return 'the-caspian';
+  if (a.chapterId === 'the-taiga') return 'the-taiga';
+  if (
+    a.chapterId === 'the-dead-city' ||
+    a.id === 'full-strength' ||
+    a.id === 'eternal-voyage' ||
+    a.id === 'your-destination'
+  ) {
+    return 'the-dead-city';
+  }
+  if (a.chapterId === 'the-two-colonels') return 'the-two-colonels';
+  if (a.chapterId === 'sams-story') return 'sams-story';
+  return 'general';
+}
+
+function deriveAchievementGroup(a) {
+  if (NG_PLUS_ACHIEVEMENT_IDS.has(a.id)) return 'ng_plus';
+  if (a.chapterId === 'the-two-colonels') return 'two_colonels';
+  if (a.chapterId === 'sams-story') return 'sams_story';
+  return 'base';
+}
+
+const RAW_ACHIEVEMENTS = [
   { id: 'brakeman', storefrontIds: {}, segment: 'base', chapterId: 'moscow', name: 'Brakeman', description: 'Detach all cars on the Moscow level.', isMissable: true },
   { id: 'exodus', storefrontIds: {}, segment: 'base', chapterId: 'moscow', name: 'Exodus', description: 'Complete the Moscow level.' },
   { id: 'aurora', storefrontIds: {}, segment: 'base', chapterId: 'winter', name: 'Aurora', description: 'Name the locomotive.' },
@@ -830,8 +873,15 @@ const ACHIEVEMENTS = [
   { id: 'ss-great-owl', storefrontIds: {}, segment: 'dlc', chapterId: 'sams-story', name: 'Great Owl', description: "Find all the Night Hunters' secret stashes in the Sam's Story chapter.", isMissable: true },
   { id: 'ss-music-lover', storefrontIds: {}, segment: 'dlc', chapterId: 'sams-story', name: 'Music Lover', description: "Collect all harmonica melodies in the Sam's Story chapter.", isMissable: true },
   { id: 'ss-lord-of-war', storefrontIds: {}, segment: 'dlc', chapterId: 'sams-story', name: 'Lord of War', description: "Collect all upgrades for the Sammy rifle and Stallion pistol in the Sam's Story chapter.", isMissable: true },
-  { id: 'ss-untouchable', storefrontIds: {}, segment: 'dlc', chapterId: 'sams-story', name: 'Untouchable', description: "Complete Sam's Story on Normal or higher difficulty without dying in Batwing encounters.", isMissable: true },
+  { id: 'ss-untouchable', storefrontIds: {}, segment: 'dlc', chapterId: 'sams-story', name: "Untouchable", description: "Complete Sam's Story on Normal or higher difficulty without dying in Batwing encounters.", isMissable: true },
 ];
+
+const ACHIEVEMENTS = RAW_ACHIEVEMENTS.map((a) => ({
+  ...a,
+  achievementGroup: deriveAchievementGroup(a),
+  locationGroup: deriveAchievementLocationGroup(a),
+  ...(HIDDEN_ACHIEVEMENT_IDS.has(a.id) ? { isHidden: true } : {}),
+}));
 
 // ---------- WRITE OUTPUT ----------
 mkdirSync(MAPS_DATA_DIR, { recursive: true });

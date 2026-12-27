@@ -105,6 +105,7 @@ export interface ProgressStoreState extends UserProgressSave {
 
   // Tab 3 global achievement toggles
   toggleAchievement: (achievementId: string) => void;
+  resetAllAchievements: () => void;
 
   // Playthrough profile management
   switchProfile: (profileId: string) => void;
@@ -291,6 +292,36 @@ export const useProgressStore = create<ProgressStoreState>()(
           unlockedAchievements: {
             ...state.unlockedAchievements,
             [achievementId]: !state.unlockedAchievements[achievementId],
+          },
+        });
+      },
+
+      resetAllAchievements: () => {
+        const state = get();
+        const prevUnlocked = { ...state.unlockedAchievements };
+        const now = new Date().toISOString();
+        set({
+          updatedAt: now,
+          lastSavedAt: now,
+          unlockedAchievements: {},
+        });
+        get().pushToast({
+          variant: 'warning',
+          message: 'Reset all global achievements.',
+          action: {
+            label: 'Undo',
+            onClick: () => {
+              const undoNow = new Date().toISOString();
+              set({
+                updatedAt: undoNow,
+                lastSavedAt: undoNow,
+                unlockedAchievements: prevUnlocked,
+              });
+              get().pushToast({
+                variant: 'info',
+                message: 'Restored global achievements.',
+              });
+            },
           },
         });
       },
