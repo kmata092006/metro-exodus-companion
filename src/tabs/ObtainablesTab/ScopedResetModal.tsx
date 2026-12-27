@@ -35,7 +35,7 @@ export function ScopedResetModal({
       aria-modal="true"
       aria-label={title}
       onClick={onCancel}
-      className="launcher-modal-backdrop fixed inset-0 z-40 flex items-center justify-center p-4"
+      className="launcher-modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4"
     >
       <div
         onClick={(e) => e.stopPropagation()}

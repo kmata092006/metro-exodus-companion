@@ -1,24 +1,15 @@
 import { useMemo, useState } from 'react';
-import {
-  Map as MapIcon,
-  MapPin,
-  Trophy,
-} from 'lucide-react';
+import { Trophy } from 'lucide-react';
 import { BackupModal } from './components/BackupModal';
-import { CategoryPill } from './components/CategoryPill';
 import { NixieProgressBar } from './components/NixieProgressBar';
 import { ProfileSwitcher } from './components/ProfileSwitcher';
 import { SettingsModal } from './components/SettingsModal';
 import { SidebarNav } from './components/SidebarNav';
 import { TitleBar } from './components/TitleBar';
 import { ToastHost } from './components/ToastHost';
-import { CHAPTERS, ITEMS, REGION_MAPS } from './data';
-import {
-  computeAchievementsStats,
-  computeObtainablesStats,
-  useProgressStore,
-} from './store/useProgressStore';
+import { computeAchievementsStats, useProgressStore } from './store/useProgressStore';
 import { HomeTab } from './tabs/HomeTab';
+import { InteractiveMapTab } from './tabs/InteractiveMapTab';
 import { ObtainablesTab } from './tabs/ObtainablesTab';
 
 export function App() {
@@ -27,45 +18,15 @@ export function App() {
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   const activeTab = useProgressStore((s) => s.activeTab);
-  const activeProfileId = useProgressStore((s) => s.activeProfileId);
-  const profiles = useProgressStore((s) => s.profiles);
   const unlockedAchievements = useProgressStore((s) => s.unlockedAchievements);
-  const mapPrefs = useProgressStore((s) => s.mapPrefs);
-  const mapFocusTarget = useProgressStore((s) => s.mapFocusTarget);
-  const setMapFocusTarget = useProgressStore((s) => s.setMapFocusTarget);
-  const updateMapPrefs = useProgressStore((s) => s.updateMapPrefs);
   const setActiveTab = useProgressStore((s) => s.setActiveTab);
 
-  const activeProfile = profiles[activeProfileId];
-  const obtainedItems = activeProfile?.obtainedItems;
-
-  const obtainStats = useMemo(
-    () => computeObtainablesStats(obtainedItems ?? {}),
-    [obtainedItems],
-  );
   const achStats = useMemo(
     () => computeAchievementsStats(unlockedAchievements),
     [unlockedAchievements],
   );
 
-  const activeMap = REGION_MAPS[mapPrefs.activeMapId] ?? REGION_MAPS['the-volga'];
-  const activeMapChapter = CHAPTERS.find((c) => c.id === activeMap.chapterId);
-  const activeMapStat = obtainStats.byChapter[activeMap.chapterId] ?? {
-    completed: 0,
-    total: 0,
-    percent: 0,
-  };
-
-  const focusedPinInfo = useMemo(() => {
-    if (!mapFocusTarget) return null;
-    const map = REGION_MAPS[mapFocusTarget.mapId];
-    const pin = map?.pins.find((p) => p.id === mapFocusTarget.pinId);
-    if (!map || !pin) return null;
-    const linked = pin.itemIds
-      .map((id) => ITEMS.find((i) => i.id === id)?.name)
-      .filter((n): n is string => Boolean(n));
-    return { mapName: map.name, pin, linked };
-  }, [mapFocusTarget]);
+  const isMapView = activeTab === 'map';
 
   return (
     <div className="flex h-screen w-screen flex-col overflow-hidden bg-[var(--bg-chrome)] text-[var(--text-primary)]">
@@ -78,130 +39,33 @@ export function App() {
       <div className="flex min-h-0 flex-1 overflow-hidden">
         <SidebarNav />
 
-        <main className="min-w-0 flex-1 overflow-y-auto bg-[var(--bg-chrome)] p-5 sm:p-6">
-          <div className="mx-auto max-w-5xl space-y-5">
-            {/* HOME TAB: ANALYTICS DASHBOARD & ARTYOM'S NIXIE CLOCK */}
-            {activeTab === 'home' && (
-              <HomeTab
-                onOpenProfiles={() => setProfilesOpen(true)}
-                onOpenBackup={() => setBackupOpen(true)}
-                onOpenSettings={() => setSettingsOpen(true)}
-              />
-            )}
+        <main
+          className={
+            isMapView
+              ? 'flex min-w-0 flex-1 flex-col overflow-hidden bg-[var(--bg-chrome)] p-4 sm:p-5'
+              : 'min-w-0 flex-1 overflow-y-auto bg-[var(--bg-chrome)] p-5 sm:p-6'
+          }
+        >
+          {isMapView ? (
+            <div className="flex h-full min-h-0 w-full flex-col">
+              <InteractiveMapTab />
+            </div>
+          ) : (
+            <div className="mx-auto max-w-5xl space-y-5">
+              {/* HOME TAB: ANALYTICS DASHBOARD & ARTYOM'S NIXIE CLOCK */}
+              {activeTab === 'home' && (
+                <HomeTab
+                  onOpenProfiles={() => setProfilesOpen(true)}
+                  onOpenBackup={() => setBackupOpen(true)}
+                  onOpenSettings={() => setSettingsOpen(true)}
+                />
+              )}
 
-            {/* OBTAINABLES TAB (OVERALL + COLLECTIBLES + GEAR & MODS) */}
-            {activeTab === 'obtainables' && <ObtainablesTab />}
+              {/* OBTAINABLES TAB (OVERALL + COLLECTIBLES + GEAR & MODS) */}
+              {activeTab === 'obtainables' && <ObtainablesTab />}
 
-            {/* INTERACTIVE MAP PLACEHOLDER (PHASE 5) */}
-            {activeTab === 'map' && (
-              <section className="dossier-panel p-6 sm:p-8">
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div className="space-y-1.5">
-                    <p className="flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.12em] text-[var(--accent-nixie)]">
-                      <MapIcon className="h-3.5 w-3.5" />
-                      Interactive Map // Phase 5 Preview
-                    </p>
-                    <h1 className="text-xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-2xl">
-                      {activeMap.name}
-                    </h1>
-                    <p className="max-w-2xl text-sm text-[var(--text-secondary)]">
-                      The interactive Leaflet{' '}
-                      <code className="rounded bg-[var(--bg-chrome)] px-1.5 py-0.5 font-mono text-xs text-[var(--pill-postcard-text)]">
-                        L.CRS.Simple
-                      </code>{' '}
-                      map viewer, bundled pin popups, and collapsible POI drawer will be built in{' '}
-                      <span className="font-medium text-[var(--text-primary)]">Phase 5</span>.
-                    </p>
-                  </div>
-
-                  {activeMap.segment === 'dlc' && <CategoryPill variant="dlc" />}
-                </div>
-
-                {/* Live Locate on Map Handoff Verification Banner */}
-                {focusedPinInfo && (
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--pill-postcard-border)] bg-[var(--pill-postcard-bg)] p-4">
-                    <div className="flex items-start gap-2.5 text-xs text-[var(--pill-postcard-text)]">
-                      <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
-                      <div className="space-y-0.5">
-                        <p className="font-semibold">
-                          Locate on Map Target Received: {focusedPinInfo.pin.title}
-                        </p>
-                        <p className="font-mono text-[var(--text-primary)]">
-                          {focusedPinInfo.mapName} · [{focusedPinInfo.pin.x}, {focusedPinInfo.pin.y}] · Pin{' '}
-                          {focusedPinInfo.pin.id}
-                          {focusedPinInfo.linked.length > 1
-                            ? ` (${focusedPinInfo.linked.length} bundled items)`
-                            : ''}
-                        </p>
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setMapFocusTarget(null)}
-                      className="launcher-control h-8 rounded-lg border border-[var(--border-hover)] bg-[var(--bg-card)] px-3 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                    >
-                      Clear
-                    </button>
-                  </div>
-                )}
-
-                <div className="mt-6 grid gap-3 border-t border-[var(--border-hairline)] pt-5 sm:grid-cols-4">
-                  <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-3.5">
-                    <p className="text-xs text-[var(--text-muted)]">Canvas Bounds</p>
-                    <p className="nixie-counter mt-1 text-base font-semibold text-[var(--text-primary)]">
-                      {activeMap.bounds[0]}×{activeMap.bounds[1]}
-                    </p>
-                  </div>
-                  <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-3.5">
-                    <p className="text-xs text-[var(--text-muted)]">Obtainable Pins</p>
-                    <p className="nixie-counter mt-1 text-base font-semibold text-[var(--accent-nixie)]">
-                      {activeMap.pins.length}
-                    </p>
-                  </div>
-                  <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-3.5">
-                    <p className="text-xs text-[var(--text-muted)]">Map-Only POIs</p>
-                    <p className="nixie-counter mt-1 text-base font-semibold text-[var(--text-primary)]">
-                      {activeMap.pois.length}
-                    </p>
-                  </div>
-                  <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-3.5">
-                    <p className="text-xs text-[var(--text-muted)]">Region Items</p>
-                    <p className="nixie-counter mt-1 text-base font-semibold text-[var(--pill-suit-text)]">
-                      {activeMapStat.completed}/{activeMapStat.total}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-4">
-                  <div className="space-y-0.5">
-                    <p className="text-xs font-medium text-[var(--text-primary)]">
-                      Persisted Map Preference: Hide Completed Pins
-                    </p>
-                    <p className="text-xs text-[var(--text-muted)]">
-                      Chapter: {activeMapChapter?.name ?? activeMap.chapterId} · Asset:{' '}
-                      <span className="font-mono">{activeMap.imagePath}</span>
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      updateMapPrefs({ hideCompletedPins: !mapPrefs.hideCompletedPins })
-                    }
-                    aria-pressed={mapPrefs.hideCompletedPins}
-                    className={`launcher-control min-h-[38px] rounded-lg border px-3.5 text-xs font-semibold ${
-                      mapPrefs.hideCompletedPins
-                        ? 'border-[var(--pill-diary-border)] bg-[var(--pill-diary-bg)] text-[var(--pill-diary-text)]'
-                        : 'border-[var(--border-hover)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                    }`}
-                  >
-                    {mapPrefs.hideCompletedPins ? 'Hidden: ON' : 'Hidden: OFF'}
-                  </button>
-                </div>
-              </section>
-            )}
-
-            {/* ACHIEVEMENTS PLACEHOLDER (PHASE 6) */}
-            {activeTab === 'achievements' && (
+              {/* ACHIEVEMENTS PLACEHOLDER (PHASE 6) */}
+              {activeTab === 'achievements' && (
               <section className="dossier-panel p-6 sm:p-8">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="space-y-1.5">
@@ -262,7 +126,8 @@ export function App() {
                 </div>
               </section>
             )}
-          </div>
+            </div>
+          )}
         </main>
       </div>
 

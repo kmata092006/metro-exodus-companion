@@ -1,5 +1,11 @@
 import { ACHIEVEMENTS, CHAPTERS, ITEMS } from '../data';
-import type { ChecklistGroup, GameSegment, ItemCategory, ObtainableItem } from '../types';
+import type {
+  ChecklistGroup,
+  GameSegment,
+  ItemCategory,
+  ObtainableItem,
+  RegionMapData,
+} from '../types';
 
 export interface CompletionStat {
   completed: number;
@@ -484,4 +490,21 @@ export function computeMissablesStats(
     percent: computePercent(completed, total),
     remainingItems,
   };
+}
+
+export function computeMapRegionStats(
+  map: RegionMapData,
+  obtainedItems: Record<string, boolean>,
+): CompletionStat {
+  const uniqueIds = new Set<string>();
+  for (const pin of map.pins) {
+    for (const itemId of pin.itemIds) {
+      uniqueIds.add(itemId);
+    }
+  }
+  let completed = 0;
+  for (const itemId of uniqueIds) {
+    if (obtainedItems[itemId]) completed++;
+  }
+  return makeStat(completed, uniqueIds.size);
 }

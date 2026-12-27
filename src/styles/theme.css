@@ -540,6 +540,187 @@
   animation: modal-enter var(--duration-panel) var(--ease-out-expo);
 }
 
+/* Interactive Map — Dark Aurora Leaflet Overrides & Custom Markers (Phase 5) */
+/* Isolated stacking context: all Leaflet panes/controls stay trapped inside the map card */
+.aurora-map-card {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.aurora-map-canvas .leaflet-container {
+  background-color: #0e0f12;
+  font-family: var(--font-sans);
+  outline: none;
+}
+
+.aurora-map-canvas .leaflet-popup-content-wrapper {
+  background-color: rgba(20, 22, 27, 0.96);
+  backdrop-filter: blur(10px);
+  border: 1px solid #3e4656;
+  border-radius: 12px;
+  color: var(--text-primary);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  padding: 0;
+}
+
+.aurora-map-canvas .leaflet-popup-content {
+  margin: 0;
+  width: auto !important;
+  line-height: 1.4;
+}
+
+.aurora-map-canvas .leaflet-popup-tip {
+  background-color: rgba(20, 22, 27, 0.96);
+  border: 1px solid #3e4656;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.aurora-map-canvas .leaflet-popup-close-button {
+  top: 8px !important;
+  right: 8px !important;
+  width: 24px !important;
+  height: 24px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  color: #9ca3b2 !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.aurora-map-canvas .leaflet-popup-close-button:hover {
+  background-color: #232732;
+  color: #f0f2f5 !important;
+}
+
+.aurora-leaflet-icon {
+  background: transparent;
+  border: none;
+}
+
+.aurora-pin-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+}
+
+.aurora-pin-radar {
+  pointer-events: none;
+  position: absolute;
+  inset: -5px;
+  border-radius: 9999px;
+  border: 2px solid #e59a3c;
+  box-shadow: 0 0 12px rgba(229, 154, 60, 0.55);
+  animation: radar-pulse 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.aurora-pin-marker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background-color: rgba(14, 15, 18, 0.92);
+  border: 2px solid #e59a3c;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+  transition: transform 150ms var(--ease-out-expo),
+    opacity 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.aurora-pin-wrap:hover .aurora-pin-marker {
+  transform: scale(1.12);
+  opacity: 1;
+}
+
+.aurora-pin-marker--complete {
+  border-color: #4e9f58;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), 0 0 8px rgba(78, 159, 88, 0.25);
+}
+
+.aurora-pin-marker--dim {
+  opacity: 0.5;
+  filter: saturate(0.55);
+}
+
+.aurora-pin-wrap:hover .aurora-pin-marker--dim {
+  opacity: 0.96;
+}
+
+.aurora-pin-marker img {
+  width: 19px;
+  height: 19px;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.75));
+}
+
+.aurora-pin-badge {
+  position: absolute;
+  top: -5px;
+  right: -6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3.5px;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  line-height: 1;
+  border: 1.5px solid #0e0f12;
+  background-color: #e59a3c;
+  color: #0e0f12;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.aurora-pin-badge--complete {
+  background-color: #4e9f58;
+  color: #0b140d;
+}
+
+.aurora-poi-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background-color: rgba(20, 22, 27, 0.88);
+  border: 1.5px solid #4d5669;
+  opacity: 0.86;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+  transition: transform 150ms var(--ease-out-expo),
+    opacity 150ms ease,
+    border-color 150ms ease;
+}
+
+.aurora-poi-marker:hover {
+  opacity: 1;
+  border-color: #9ca3b2;
+  transform: scale(1.1);
+}
+
+.aurora-poi-marker img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.7));
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -558,6 +739,11 @@
   }
 
   .nixie-tube-colon {
+    animation: none !important;
+    opacity: 0.9 !important;
+  }
+
+  .aurora-pin-radar {
     animation: none !important;
     opacity: 0.9 !important;
   }

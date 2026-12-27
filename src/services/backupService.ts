@@ -4,6 +4,7 @@ import { REGION_MAPS } from '../data';
 import type {
   ExportPrefs,
   ItemCategory,
+  ObtainedPinsMode,
   PlaythroughProfile,
   PoiCategory,
   UserProgressSave,
@@ -328,6 +329,24 @@ export function validateProgressBackup(rawText: string): BackupValidationResult 
   if (typeof mp.hideCompletedPins !== 'boolean') {
     return { ok: false, error: 'Invalid "mapPrefs.hideCompletedPins" (expected boolean).' };
   }
+  const VALID_OBTAINED_MODES = new Set<string>(['show', 'dim', 'hide']);
+  let validatedObtainedPinsMode: ObtainedPinsMode | undefined;
+  if (mp.obtainedPinsMode !== undefined) {
+    if (typeof mp.obtainedPinsMode !== 'string' || !VALID_OBTAINED_MODES.has(mp.obtainedPinsMode)) {
+      return {
+        ok: false,
+        error: 'Invalid "mapPrefs.obtainedPinsMode" (expected "show", "dim", or "hide").',
+      };
+    }
+    validatedObtainedPinsMode = mp.obtainedPinsMode as ObtainedPinsMode;
+  }
+  let validatedShowPois: boolean | undefined;
+  if (mp.showPois !== undefined) {
+    if (typeof mp.showPois !== 'boolean') {
+      return { ok: false, error: 'Invalid "mapPrefs.showPois" (expected boolean).' };
+    }
+    validatedShowPois = mp.showPois;
+  }
   if (
     !Array.isArray(mp.visibleItemCategories) ||
     !mp.visibleItemCategories.every((c) => typeof c === 'string' && VALID_ITEM_CATEGORY_SET.has(c))
@@ -351,6 +370,8 @@ export function validateProgressBackup(rawText: string): BackupValidationResult 
     mapPrefs: {
       activeMapId: mp.activeMapId,
       hideCompletedPins: mp.hideCompletedPins,
+      obtainedPinsMode: validatedObtainedPinsMode ?? (mp.hideCompletedPins ? 'hide' : 'dim'),
+      showPois: validatedShowPois ?? true,
       visibleItemCategories: [...(mp.visibleItemCategories as ItemCategory[])],
       visiblePoiCategories: [...(mp.visiblePoiCategories as PoiCategory[])],
     },

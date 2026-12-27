@@ -16,6 +16,8 @@ export interface ExportPrefs {
   rememberExportFolder: boolean;
 }
 
+export type ObtainedPinsMode = 'show' | 'dim' | 'hide';
+
 export interface UserProgressSave {
   schemaVersion: number;
   updatedAt: string;
@@ -26,6 +28,8 @@ export interface UserProgressSave {
   mapPrefs: {
     activeMapId: string;
     hideCompletedPins: boolean;
+    obtainedPinsMode?: ObtainedPinsMode;
+    showPois?: boolean;
     visibleItemCategories: ItemCategory[];
     visiblePoiCategories: PoiCategory[];
   };

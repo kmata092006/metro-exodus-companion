@@ -37,7 +37,7 @@ export function ToastHost() {
     <div
       aria-live="polite"
       aria-label="Notifications"
-      className="pointer-events-none fixed right-5 bottom-5 z-50 flex w-full max-w-sm flex-col gap-2.5"
+      className="pointer-events-none fixed right-5 bottom-5 z-[60] flex w-full max-w-sm flex-col gap-2.5"
     >
       {toasts.map((toast) => {
         const { border, iconColor, Icon } = VARIANT_META[toast.variant];

@@ -61,6 +61,8 @@ function createInitialSave(): UserProgressSave {
     mapPrefs: {
       activeMapId: 'the-volga',
       hideCompletedPins: false,
+      obtainedPinsMode: 'dim',
+      showPois: true,
       visibleItemCategories: [...ALL_ITEM_CATEGORIES],
       visiblePoiCategories: [...ALL_POI_CATEGORIES],
     },
@@ -493,13 +495,19 @@ export const useProgressStore = create<ProgressStoreState>()(
       updateMapPrefs: (patch) => {
         const state = get();
         const now = new Date().toISOString();
+        const nextMapPrefs = {
+          ...state.mapPrefs,
+          ...patch,
+        };
+        if (patch.obtainedPinsMode !== undefined) {
+          nextMapPrefs.hideCompletedPins = patch.obtainedPinsMode === 'hide';
+        } else if (patch.hideCompletedPins !== undefined) {
+          nextMapPrefs.obtainedPinsMode = patch.hideCompletedPins ? 'hide' : 'dim';
+        }
         set({
           updatedAt: now,
           lastSavedAt: now,
-          mapPrefs: {
-            ...state.mapPrefs,
-            ...patch,
-          },
+          mapPrefs: nextMapPrefs,
         });
       },
 
@@ -638,6 +646,11 @@ export const useProgressStore = create<ProgressStoreState>()(
         const existingVisible = persisted.mapPrefs?.visibleItemCategories ?? currentState.mapPrefs.visibleItemCategories;
         const mergedVisible = Array.from(new Set([...existingVisible, 'night_hunter_stash', 'base_weapon'])) as UserProgressSave['mapPrefs']['visibleItemCategories'];
 
+        // Obtained Pins Mode is a per-session view preference: always start every launch on 'dim'
+        // (never carry 'show' / 'hide' across restarts, never migrate old saves to 'show').
+        const normalizedMode = 'dim' as const;
+        const normalizedShowPois = persisted.mapPrefs?.showPois ?? true;
+
         return {
           ...currentState,
           ...persisted,
@@ -649,6 +662,9 @@ export const useProgressStore = create<ProgressStoreState>()(
           mapPrefs: {
             ...currentState.mapPrefs,
             ...(persisted.mapPrefs ?? {}),
+            obtainedPinsMode: normalizedMode,
+            hideCompletedPins: false,
+            showPois: normalizedShowPois,
             visibleItemCategories: mergedVisible,
           },
         };

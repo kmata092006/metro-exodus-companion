@@ -176,7 +176,7 @@ export function BackupModal({ open, onClose, onOpenSettings }: BackupModalProps)
       aria-modal="true"
       aria-label="Backup and Restore Progress"
       onClick={onClose}
-      className="launcher-modal-backdrop fixed inset-0 z-40 flex items-center justify-center p-4"
+      className="launcher-modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4"
     >
       <div
         onClick={(e) => e.stopPropagation()}
