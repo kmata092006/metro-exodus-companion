@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BackupModal } from './components/BackupModal';
+import { CommandPalette } from './components/CommandPalette';
 import { OnboardingProfileModal, ProfileSwitcher } from './components/ProfileSwitcher';
 import { SettingsModal } from './components/SettingsModal';
 import { SidebarNav } from './components/SidebarNav';
@@ -12,6 +13,7 @@ import { InteractiveMapTab } from './tabs/InteractiveMapTab';
 import { ObtainablesTab } from './tabs/ObtainablesTab';
 
 export function App() {
+  const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [profilesOpen, setProfilesOpen] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -33,7 +35,39 @@ export function App() {
     }
   }, [reduceMotion]);
 
+  // Global Ctrl+K / Cmd+K shortcut for Command Palette (disabled during fresh onboarding)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (needsOnboarding) return;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCommandPaletteOpen((prev) => {
+          const next = !prev;
+          if (next) {
+            setProfilesOpen(false);
+            setBackupOpen(false);
+            setSettingsOpen(false);
+            setSettingsReturnTarget(null);
+          }
+          return next;
+        });
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [needsOnboarding]);
+
+  const handleOpenCommandPalette = () => {
+    if (needsOnboarding) return;
+    setProfilesOpen(false);
+    setBackupOpen(false);
+    setSettingsOpen(false);
+    setSettingsReturnTarget(null);
+    setCommandPaletteOpen(true);
+  };
+
   const handleOpenProfiles = () => {
+    setCommandPaletteOpen(false);
     setBackupOpen(false);
     setSettingsOpen(false);
     setSettingsReturnTarget(null);
@@ -41,6 +75,7 @@ export function App() {
   };
 
   const handleOpenBackup = () => {
+    setCommandPaletteOpen(false);
     setProfilesOpen(false);
     setSettingsOpen(false);
     setSettingsReturnTarget(null);
@@ -48,6 +83,7 @@ export function App() {
   };
 
   const handleOpenSettingsStandalone = () => {
+    setCommandPaletteOpen(false);
     setProfilesOpen(false);
     setBackupOpen(false);
     setSettingsReturnTarget(null);
@@ -78,6 +114,7 @@ export function App() {
   return (
     <div className="flex h-screen w-screen flex-col overflow-hidden bg-[var(--bg-chrome)] text-[var(--text-primary)]">
       <TitleBar
+        onOpenCommandPalette={handleOpenCommandPalette}
         onOpenProfiles={handleOpenProfiles}
         onOpenBackup={handleOpenBackup}
         onOpenSettings={handleOpenSettingsStandalone}
@@ -119,6 +156,13 @@ export function App() {
         </main>
       </div>
 
+      <CommandPalette
+        open={commandPaletteOpen}
+        onClose={() => setCommandPaletteOpen(false)}
+        onOpenProfiles={handleOpenProfiles}
+        onOpenBackup={handleOpenBackup}
+        onOpenSettings={handleOpenSettingsStandalone}
+      />
       <ProfileSwitcher open={profilesOpen} onClose={() => setProfilesOpen(false)} />
       <BackupModal
         open={backupOpen}

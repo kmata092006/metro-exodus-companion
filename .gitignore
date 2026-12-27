@@ -22,6 +22,9 @@ src-tauri/gen/schemas/
 logs/
 *.log
 
+# Local Scratch Prompts & Wishlists
+docs/temp/
+
 # OS & Editors
 .DS_Store
 Thumbs.db

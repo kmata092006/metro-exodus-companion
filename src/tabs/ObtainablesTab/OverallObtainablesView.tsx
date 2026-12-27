@@ -44,6 +44,10 @@ export function OverallObtainablesView() {
   const consumePendingObtainablesChapter = useProgressStore(
     (s) => s.consumePendingObtainablesChapter,
   );
+  const pendingObtainablesSearch = useProgressStore((s) => s.pendingObtainablesSearch);
+  const consumePendingObtainablesSearch = useProgressStore(
+    (s) => s.consumePendingObtainablesSearch,
+  );
 
   const activeProfile = profiles[activeProfileId];
   const obtainedItems = activeProfile?.obtainedItems ?? {};
@@ -60,16 +64,22 @@ export function OverallObtainablesView() {
   const [resetModalOpen, setResetModalOpen] = useState(false);
 
   useEffect(() => {
-    if (!pendingObtainablesChapter) return;
+    if (!pendingObtainablesChapter && pendingObtainablesSearch === null) return;
     setGroupFilter('all');
     setCollectibleTypeFilter('all');
     setGearTypeFilter('all');
     setWeaponFilter('all');
     setStatusFilter('all');
-    setSearchQuery('');
-    setChapterFilter(pendingObtainablesChapter);
-    consumePendingObtainablesChapter();
-  }, [pendingObtainablesChapter, consumePendingObtainablesChapter]);
+    setSearchQuery(pendingObtainablesSearch ?? '');
+    setChapterFilter(pendingObtainablesChapter ?? 'all');
+    if (pendingObtainablesChapter) consumePendingObtainablesChapter();
+    if (pendingObtainablesSearch !== null) consumePendingObtainablesSearch();
+  }, [
+    pendingObtainablesChapter,
+    pendingObtainablesSearch,
+    consumePendingObtainablesChapter,
+    consumePendingObtainablesSearch,
+  ]);
 
   const handleCopySummary = async () => {
     const text = buildScopedSummary(

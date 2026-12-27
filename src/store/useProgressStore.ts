@@ -93,6 +93,8 @@ export interface ProgressStoreState extends UserProgressSave {
   activeTab: ActiveTab;
   obtainablesSubtab: ObtainablesSubtab;
   pendingObtainablesChapter: string | null;
+  pendingObtainablesSearch: string | null;
+  pendingAchievementsSearch: string | null;
   globalSearchQuery: string;
   mapFocusTarget: MapFocusTarget;
   lastSavedAt: string | null;
@@ -134,6 +136,10 @@ export interface ProgressStoreState extends UserProgressSave {
   openObtainables: (subtab?: ObtainablesSubtab) => void;
   openObtainablesForChapter: (chapterId: string) => void;
   consumePendingObtainablesChapter: () => void;
+  openObtainablesWithSearch: (query: string, chapterId?: string) => void;
+  consumePendingObtainablesSearch: () => void;
+  openAchievementsWithSearch: (query: string) => void;
+  consumePendingAchievementsSearch: () => void;
   setGlobalSearchQuery: (query: string) => void;
   setMapFocusTarget: (target: MapFocusTarget) => void;
   focusMapPin: (mapId: string, pinId: string) => void;
@@ -159,6 +165,8 @@ export const useProgressStore = create<ProgressStoreState>()(
       activeTab: 'home',
       obtainablesSubtab: 'all',
       pendingObtainablesChapter: null,
+      pendingObtainablesSearch: null,
+      pendingAchievementsSearch: null,
       globalSearchQuery: '',
       mapFocusTarget: null,
       lastSavedAt: null,
@@ -708,6 +716,31 @@ export const useProgressStore = create<ProgressStoreState>()(
         })),
       consumePendingObtainablesChapter: () =>
         set({ pendingObtainablesChapter: null }),
+      openObtainablesWithSearch: (query, chapterId) =>
+        set((state) => ({
+          activeTab: 'obtainables',
+          obtainablesSubtab: 'all',
+          pendingObtainablesSearch: query,
+          pendingObtainablesChapter: chapterId ?? null,
+          appSettings: {
+            ...state.appSettings,
+            lastActiveTab: 'obtainables',
+            lastObtainablesSubtab: 'all',
+          },
+        })),
+      consumePendingObtainablesSearch: () =>
+        set({ pendingObtainablesSearch: null }),
+      openAchievementsWithSearch: (query) =>
+        set((state) => ({
+          activeTab: 'achievements',
+          pendingAchievementsSearch: query,
+          appSettings: {
+            ...state.appSettings,
+            lastActiveTab: 'achievements',
+          },
+        })),
+      consumePendingAchievementsSearch: () =>
+        set({ pendingAchievementsSearch: null }),
       setGlobalSearchQuery: (query) => set({ globalSearchQuery: query }),
       setMapFocusTarget: (target) => set({ mapFocusTarget: target }),
 

@@ -77,6 +77,10 @@ function buildAchievementsSummary(unlockedMap: Record<string, boolean>): string 
 export function AchievementsTab() {
   const unlockedAchievements = useProgressStore((s) => s.unlockedAchievements);
   const defaultMaskHidden = useProgressStore((s) => s.appSettings.defaultMaskHidden);
+  const pendingAchievementsSearch = useProgressStore((s) => s.pendingAchievementsSearch);
+  const consumePendingAchievementsSearch = useProgressStore(
+    (s) => s.consumePendingAchievementsSearch,
+  );
   const toggleAchievement = useProgressStore((s) => s.toggleAchievement);
   const resetAllAchievements = useProgressStore((s) => s.resetAllAchievements);
   const pushToast = useProgressStore((s) => s.pushToast);
@@ -92,6 +96,16 @@ export function AchievementsTab() {
   useEffect(() => {
     setMaskHiddenDetails(defaultMaskHidden);
   }, [defaultMaskHidden]);
+
+  useEffect(() => {
+    if (pendingAchievementsSearch === null) return;
+    setStatusFilter('all');
+    setLocationFilter('all');
+    setHiddenOnly(false);
+    setMissableOnly(false);
+    setSearchQuery(pendingAchievementsSearch);
+    consumePendingAchievementsSearch();
+  }, [pendingAchievementsSearch, consumePendingAchievementsSearch]);
 
   const breakdown = useMemo(
     () => computeAchievementsBreakdown(unlockedAchievements),

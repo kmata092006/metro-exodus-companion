@@ -5,6 +5,7 @@ import {
   Copy,
   DatabaseBackup,
   Minus,
+  Search,
   Settings,
   Square,
   UserRound,
@@ -15,6 +16,7 @@ import { computeObtainablesStats, useProgressStore } from '../store/useProgressS
 import { ProfileLockGlyph } from './ProfileLockIcon';
 
 interface TitleBarProps {
+  onOpenCommandPalette: () => void;
   onOpenProfiles: () => void;
   onOpenBackup: () => void;
   onOpenSettings: () => void;
@@ -22,6 +24,7 @@ interface TitleBarProps {
 }
 
 export function TitleBar({
+  onOpenCommandPalette,
   onOpenProfiles,
   onOpenBackup,
   onOpenSettings,
@@ -141,6 +144,22 @@ export function TitleBar({
 
       {/* Right Utility Controls (Outside Drag Region; reserves right space for floating window controls) */}
       <div className="flex h-full shrink-0 items-center gap-1.5 pr-[8.5rem]">
+        {/* Compact Command Palette Trigger */}
+        <button
+          type="button"
+          disabled={disableWorkspaceActions}
+          onClick={onOpenCommandPalette}
+          aria-label="Open command palette search (Ctrl+K)"
+          title="Search everything (Ctrl+K)"
+          className="launcher-control flex h-8 cursor-pointer items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] px-2.5 text-xs text-[var(--text-muted)] hover:border-[var(--accent-nixie)]/60 hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)] disabled:pointer-events-none disabled:opacity-45 sm:px-3"
+        >
+          <Search className="h-3.5 w-3.5 shrink-0 text-[var(--accent-nixie)]" strokeWidth={2} />
+          <span className="hidden sm:inline">Search…</span>
+          <kbd className="hidden rounded border border-[var(--border-hairline)] bg-[var(--bg-chrome)] px-1.5 py-0.5 font-mono text-[0.5625rem] text-[var(--text-muted)] lg:inline-block">
+            Ctrl K
+          </kbd>
+        </button>
+
         {/* Compact Overall Progress + Saved Dot */}
         <div
           title={lastSavedAt ? `Auto-saved at ${new Date(lastSavedAt).toLocaleTimeString()}` : 'Auto-save enabled'}
