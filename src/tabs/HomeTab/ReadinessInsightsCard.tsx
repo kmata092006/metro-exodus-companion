@@ -42,7 +42,6 @@ export function ReadinessInsightsCard({
   const baseRemaining = Math.max(0, obtainStats.base.total - obtainStats.base.completed);
   const dlcRemaining = Math.max(0, obtainStats.dlc.total - obtainStats.dlc.completed);
   const allMissablesSecured = missables.remaining === 0;
-  const previewMissables = missables.remainingItems.slice(0, 4);
 
   return (
     <div className="space-y-5">
@@ -75,49 +74,55 @@ export function ReadinessInsightsCard({
         </div>
 
         <div className="grid gap-4 lg:grid-cols-12">
-          {/* Segment Remaining Summary */}
+          {/* Segment Remaining Summary (Horizontally centered cards, left-aligned inner text) */}
           <div className="grid gap-3 sm:grid-cols-3 lg:col-span-5">
-            <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-3.5">
-              <div className="flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
-                <Layers className="h-3.5 w-3.5 text-[var(--accent-nixie)]" aria-hidden="true" />
-                <span>Base Left</span>
+            <div className="flex items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-3.5">
+              <div className="inline-flex flex-col text-left">
+                <div className="flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
+                  <Layers className="h-3.5 w-3.5 text-[var(--accent-nixie)]" aria-hidden="true" />
+                  <span>Base Left</span>
+                </div>
+                <p className="nixie-counter mt-2 text-2xl font-bold leading-none text-[var(--text-primary)]">
+                  {baseRemaining}
+                </p>
+                <p className="mt-1 font-mono text-[0.6875rem] text-[var(--text-muted)]">
+                  of {obtainStats.base.total} items
+                </p>
               </div>
-              <p className="nixie-counter mt-2 text-2xl font-bold leading-none text-[var(--text-primary)]">
-                {baseRemaining}
-              </p>
-              <p className="mt-1 font-mono text-[0.6875rem] text-[var(--text-muted)]">
-                of {obtainStats.base.total} items
-              </p>
             </div>
 
-            <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-3.5">
-              <div className="flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
-                <Layers className="h-3.5 w-3.5 text-[var(--pill-dlc-text)]" aria-hidden="true" />
-                <span>DLC Left</span>
+            <div className="flex items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-3.5">
+              <div className="inline-flex flex-col text-left">
+                <div className="flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
+                  <Layers className="h-3.5 w-3.5 text-[var(--pill-dlc-text)]" aria-hidden="true" />
+                  <span>DLC Left</span>
+                </div>
+                <p className="nixie-counter mt-2 text-2xl font-bold leading-none text-[var(--pill-dlc-text)]">
+                  {dlcRemaining}
+                </p>
+                <p className="mt-1 font-mono text-[0.6875rem] text-[var(--text-muted)]">
+                  of {obtainStats.dlc.total} items
+                </p>
               </div>
-              <p className="nixie-counter mt-2 text-2xl font-bold leading-none text-[var(--pill-dlc-text)]">
-                {dlcRemaining}
-              </p>
-              <p className="mt-1 font-mono text-[0.6875rem] text-[var(--text-muted)]">
-                of {obtainStats.dlc.total} items
-              </p>
             </div>
 
-            <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-3.5">
-              <div className="flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
-                <StickyNote className="h-3.5 w-3.5 text-[var(--pill-diary-text)]" aria-hidden="true" />
-                <span>Field Notes</span>
+            <div className="flex items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-3.5">
+              <div className="inline-flex flex-col text-left">
+                <div className="flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
+                  <StickyNote className="h-3.5 w-3.5 text-[var(--pill-diary-text)]" aria-hidden="true" />
+                  <span>Field Notes</span>
+                </div>
+                <p className="nixie-counter mt-2 text-2xl font-bold leading-none text-[var(--text-primary)]">
+                  {notesCount}
+                </p>
+                <p className="mt-1 font-mono text-[0.6875rem] text-[var(--text-muted)]">
+                  saved in run
+                </p>
               </div>
-              <p className="nixie-counter mt-2 text-2xl font-bold leading-none text-[var(--text-primary)]">
-                {notesCount}
-              </p>
-              <p className="mt-1 font-mono text-[0.6875rem] text-[var(--text-muted)]">
-                saved in run
-              </p>
             </div>
           </div>
 
-          {/* Missables Watchlist */}
+          {/* Scrollable Missables Watchlist (All remaining missable items) */}
           <div className="flex flex-col rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-3.5 lg:col-span-7">
             <div className="mb-2.5 flex items-center justify-between gap-2">
               <span className="text-xs font-medium text-[var(--text-secondary)]">
@@ -136,13 +141,13 @@ export function ReadinessInsightsCard({
                 </span>
               </div>
             ) : (
-              <ul className="grid gap-1.5 sm:grid-cols-2">
-                {previewMissables.map(({ item, chapterName }) => (
+              <ul className="grid max-h-[196px] gap-1.5 overflow-y-auto pr-1 sm:grid-cols-2">
+                {missables.remainingItems.map(({ item, chapterName }) => (
                   <li key={item.id}>
                     <button
                       type="button"
                       onClick={() => onOpenChapter(item.chapterId)}
-                      className="flex w-full items-center justify-between gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 py-2 text-left transition-colors hover:border-[var(--pill-missable-border)] hover:bg-[var(--bg-card-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-nixie)]"
+                      className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 py-2 text-left transition-colors hover:border-[var(--pill-missable-border)] hover:bg-[var(--bg-card-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-nixie)]"
                     >
                       <span className="min-w-0">
                         <span className="block truncate text-xs font-medium text-[var(--text-primary)]">
@@ -157,12 +162,6 @@ export function ReadinessInsightsCard({
                   </li>
                 ))}
               </ul>
-            )}
-
-            {missables.remaining > previewMissables.length && (
-              <p className="mt-2 font-mono text-[0.6875rem] text-[var(--text-muted)]">
-                +{missables.remaining - previewMissables.length} more missable items remaining in Obtainables
-              </p>
             )}
           </div>
         </div>
@@ -180,7 +179,7 @@ export function ReadinessInsightsCard({
           <button
             type="button"
             onClick={() => onOpenObtainables('all')}
-            className="dossier-card-interactive flex flex-col justify-between gap-3 p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-nixie)]"
+            className="dossier-card-interactive flex cursor-pointer flex-col justify-between gap-3 p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-nixie)]"
           >
             <div className="flex items-center justify-between">
               <ClipboardList className="h-4 w-4 text-[var(--accent-nixie)]" strokeWidth={2} />
@@ -197,7 +196,7 @@ export function ReadinessInsightsCard({
           <button
             type="button"
             onClick={() => onOpenObtainables('collectibles')}
-            className="dossier-card-interactive flex flex-col justify-between gap-3 p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-nixie)]"
+            className="dossier-card-interactive flex cursor-pointer flex-col justify-between gap-3 p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-nixie)]"
           >
             <div className="flex items-center justify-between">
               <BookOpen className="h-4 w-4 text-[var(--pill-diary-text)]" strokeWidth={2} />
@@ -214,7 +213,7 @@ export function ReadinessInsightsCard({
           <button
             type="button"
             onClick={() => onOpenObtainables('gear-mods')}
-            className="dossier-card-interactive flex flex-col justify-between gap-3 p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-nixie)]"
+            className="dossier-card-interactive flex cursor-pointer flex-col justify-between gap-3 p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-nixie)]"
           >
             <div className="flex items-center justify-between">
               <Wrench className="h-4 w-4 text-[var(--pill-weapon-text)]" strokeWidth={2} />
@@ -231,7 +230,7 @@ export function ReadinessInsightsCard({
           <button
             type="button"
             onClick={() => onSetActiveTab('map')}
-            className="dossier-card-interactive flex flex-col justify-between gap-3 p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-nixie)]"
+            className="dossier-card-interactive flex cursor-pointer flex-col justify-between gap-3 p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-nixie)]"
           >
             <div className="flex items-center justify-between">
               <MapIcon className="h-4 w-4 text-[var(--pill-postcard-text)]" strokeWidth={2} />
@@ -248,7 +247,7 @@ export function ReadinessInsightsCard({
           <button
             type="button"
             onClick={() => onSetActiveTab('achievements')}
-            className="dossier-card-interactive flex flex-col justify-between gap-3 p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-nixie)]"
+            className="dossier-card-interactive flex cursor-pointer flex-col justify-between gap-3 p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-nixie)]"
           >
             <div className="flex items-center justify-between">
               <Trophy className="h-4 w-4 text-[var(--pill-suit-text)]" strokeWidth={2} />

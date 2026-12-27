@@ -176,7 +176,7 @@ export function ObtainableRow({
               className={`text-sm font-medium transition-colors sm:text-[0.9375rem] ${
                 obtained
                   ? 'text-[var(--text-muted)] line-through'
-                  : 'text-[var(--text-primary)]'
+                  : 'interactive-label-hover text-[var(--text-primary)]'
               }`}
             >
               {item.name}

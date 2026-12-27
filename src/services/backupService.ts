@@ -2,11 +2,15 @@ import { open, save as saveDialog } from '@tauri-apps/plugin-dialog';
 import { writeTextFile } from '@tauri-apps/plugin-fs';
 import { REGION_MAPS } from '../data';
 import type {
+  AppSettings,
+  ClockFormat,
   ExportPrefs,
   ItemCategory,
   ObtainedPinsMode,
   PlaythroughProfile,
   PoiCategory,
+  ProfileLockState,
+  ReduceMotionPref,
   UserProgressSave,
 } from '../types';
 
@@ -15,6 +19,14 @@ export const CURRENT_SCHEMA_VERSION = 1;
 export const DEFAULT_EXPORT_PREFS: ExportPrefs = {
   exportFolder: null,
   rememberExportFolder: false,
+};
+
+export const DEFAULT_APP_SETTINGS: AppSettings = {
+  preserveOpenedTab: false,
+  clockFormat: '24h',
+  reduceMotion: 'system',
+  defaultMaskHidden: true,
+  defaultObtainedPinsMode: 'dim',
 };
 
 export const ALL_ITEM_CATEGORIES: ItemCategory[] = [
@@ -104,6 +116,7 @@ export function exportProgressToJson(save: UserProgressSave): string {
     profiles: save.profiles,
     unlockedAchievements: save.unlockedAchievements,
     exportPrefs: save.exportPrefs ?? { ...DEFAULT_EXPORT_PREFS },
+    appSettings: save.appSettings ?? { ...DEFAULT_APP_SETTINGS },
     mapPrefs: save.mapPrefs,
   };
   return JSON.stringify(payload, null, 2);
@@ -258,6 +271,17 @@ export function validateProgressBackup(rawText: string): BackupValidationResult 
     if (rawProfile.isNewGamePlus !== undefined && typeof rawProfile.isNewGamePlus !== 'boolean') {
       return { ok: false, error: `Profile "${rawProfile.name}" has an invalid "isNewGamePlus" flag.` };
     }
+    const VALID_LOCK_STATES = new Set<string>(['unlocked', 'protected', 'locked']);
+    let validatedLockState: ProfileLockState = 'unlocked';
+    if (rawProfile.lockState !== undefined) {
+      if (typeof rawProfile.lockState !== 'string' || !VALID_LOCK_STATES.has(rawProfile.lockState)) {
+        return {
+          ok: false,
+          error: `Profile "${rawProfile.name}" has an invalid "lockState" (expected unlocked, protected, or locked).`,
+        };
+      }
+      validatedLockState = rawProfile.lockState as ProfileLockState;
+    }
     if (!isBooleanRecord(rawProfile.obtainedItems)) {
       return {
         ok: false,
@@ -276,17 +300,21 @@ export function validateProgressBackup(rawText: string): BackupValidationResult 
       name: rawProfile.name.trim(),
       difficulty: rawProfile.difficulty,
       isNewGamePlus: rawProfile.isNewGamePlus,
+      lockState: validatedLockState,
       createdAt: rawProfile.createdAt,
       obtainedItems: { ...rawProfile.obtainedItems },
       itemNotes: rawProfile.itemNotes ? { ...rawProfile.itemNotes } : {},
     };
   }
 
-  if (typeof parsed.activeProfileId !== 'string' || !(parsed.activeProfileId in validatedProfiles)) {
-    return {
-      ok: false,
-      error: 'The "activeProfileId" does not match any profile in the backup.',
-    };
+  // Allow empty profiles object (triggers fresh onboarding modal)
+  if (profileKeys.length > 0) {
+    if (typeof parsed.activeProfileId !== 'string' || !(parsed.activeProfileId in validatedProfiles)) {
+      return {
+        ok: false,
+        error: 'The "activeProfileId" does not match any profile in the backup.',
+      };
+    }
   }
 
   if (!isBooleanRecord(parsed.unlockedAchievements)) {
@@ -313,6 +341,57 @@ export function validateProgressBackup(rawText: string): BackupValidationResult 
       exportFolder: ep.exportFolder,
       rememberExportFolder: ep.rememberExportFolder,
     };
+  }
+
+  // appSettings is optional for backwards compatibility with pre-Phase-7 backups
+  const validatedAppSettings: AppSettings = { ...DEFAULT_APP_SETTINGS };
+  if (parsed.appSettings !== undefined) {
+    if (!isPlainObject(parsed.appSettings)) {
+      return { ok: false, error: 'Invalid "appSettings" object.' };
+    }
+    const as = parsed.appSettings;
+    if (as.preserveOpenedTab !== undefined && typeof as.preserveOpenedTab !== 'boolean') {
+      return { ok: false, error: 'Invalid "appSettings.preserveOpenedTab".' };
+    }
+    if (as.clockFormat !== undefined && as.clockFormat !== '24h' && as.clockFormat !== '12h') {
+      return { ok: false, error: 'Invalid "appSettings.clockFormat".' };
+    }
+    if (as.reduceMotion !== undefined && as.reduceMotion !== 'system' && as.reduceMotion !== 'always') {
+      return { ok: false, error: 'Invalid "appSettings.reduceMotion".' };
+    }
+    if (as.defaultMaskHidden !== undefined && typeof as.defaultMaskHidden !== 'boolean') {
+      return { ok: false, error: 'Invalid "appSettings.defaultMaskHidden".' };
+    }
+    if (
+      as.defaultObtainedPinsMode !== undefined &&
+      as.defaultObtainedPinsMode !== 'show' &&
+      as.defaultObtainedPinsMode !== 'dim' &&
+      as.defaultObtainedPinsMode !== 'hide'
+    ) {
+      return { ok: false, error: 'Invalid "appSettings.defaultObtainedPinsMode".' };
+    }
+    if (as.preserveOpenedTab !== undefined) validatedAppSettings.preserveOpenedTab = as.preserveOpenedTab;
+    if (as.clockFormat !== undefined) validatedAppSettings.clockFormat = as.clockFormat as ClockFormat;
+    if (as.reduceMotion !== undefined) validatedAppSettings.reduceMotion = as.reduceMotion as ReduceMotionPref;
+    if (as.defaultMaskHidden !== undefined) validatedAppSettings.defaultMaskHidden = as.defaultMaskHidden;
+    if (as.defaultObtainedPinsMode !== undefined) {
+      validatedAppSettings.defaultObtainedPinsMode = as.defaultObtainedPinsMode as ObtainedPinsMode;
+    }
+    if (
+      as.lastActiveTab === 'home' ||
+      as.lastActiveTab === 'obtainables' ||
+      as.lastActiveTab === 'map' ||
+      as.lastActiveTab === 'achievements'
+    ) {
+      validatedAppSettings.lastActiveTab = as.lastActiveTab;
+    }
+    if (
+      as.lastObtainablesSubtab === 'all' ||
+      as.lastObtainablesSubtab === 'collectibles' ||
+      as.lastObtainablesSubtab === 'gear-mods'
+    ) {
+      validatedAppSettings.lastObtainablesSubtab = as.lastObtainablesSubtab;
+    }
   }
 
   if (!isPlainObject(parsed.mapPrefs)) {
@@ -360,13 +439,19 @@ export function validateProgressBackup(rawText: string): BackupValidationResult 
     return { ok: false, error: 'Invalid "mapPrefs.visiblePoiCategories" array.' };
   }
 
+  const safeActiveProfileId =
+    typeof parsed.activeProfileId === 'string' && parsed.activeProfileId in validatedProfiles
+      ? parsed.activeProfileId
+      : '';
+
   const data: UserProgressSave = {
     schemaVersion,
     updatedAt: parsed.updatedAt,
-    activeProfileId: parsed.activeProfileId,
+    activeProfileId: safeActiveProfileId,
     profiles: validatedProfiles,
     unlockedAchievements: { ...parsed.unlockedAchievements },
     exportPrefs: validatedExportPrefs,
+    appSettings: validatedAppSettings,
     mapPrefs: {
       activeMapId: mp.activeMapId,
       hideCompletedPins: mp.hideCompletedPins,
@@ -384,8 +469,8 @@ export function validateProgressBackup(rawText: string): BackupValidationResult 
     data,
     summary: {
       profileCount: profileKeys.length,
-      activeProfileName: activeProfile.name,
-      obtainedCount: countTrue(activeProfile.obtainedItems),
+      activeProfileName: activeProfile?.name ?? 'No Profile',
+      obtainedCount: activeProfile ? countTrue(activeProfile.obtainedItems) : 0,
       achievementCount: countTrue(data.unlockedAchievements),
       updatedAt: data.updatedAt,
     },

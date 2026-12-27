@@ -12,14 +12,21 @@ import {
 } from 'lucide-react';
 import { isTauriRuntime } from '../services/backupService';
 import { computeObtainablesStats, useProgressStore } from '../store/useProgressStore';
+import { ProfileLockGlyph } from './ProfileLockIcon';
 
 interface TitleBarProps {
   onOpenProfiles: () => void;
   onOpenBackup: () => void;
   onOpenSettings: () => void;
+  disableWorkspaceActions?: boolean;
 }
 
-export function TitleBar({ onOpenProfiles, onOpenBackup, onOpenSettings }: TitleBarProps) {
+export function TitleBar({
+  onOpenProfiles,
+  onOpenBackup,
+  onOpenSettings,
+  disableWorkspaceActions = false,
+}: TitleBarProps) {
   const [isMaximized, setIsMaximized] = useState(false);
 
   const activeProfileId = useProgressStore((s) => s.activeProfileId);
@@ -94,7 +101,8 @@ export function TitleBar({ onOpenProfiles, onOpenBackup, onOpenSettings }: Title
   const isComplete = stats.overall.total > 0 && stats.overall.completed >= stats.overall.total;
 
   return (
-    <header className="flex h-12 w-full shrink-0 select-none items-center gap-2 border-b border-[var(--border-hairline)] bg-[var(--bg-chrome)]">
+    <>
+      <header className="flex h-[var(--titlebar-height)] w-full shrink-0 select-none items-center gap-2 border-b border-[var(--border-hairline)] bg-[var(--bg-chrome)]">
       {/* Left Brand + Flexible Draggable Title Region */}
       <div
         data-tauri-drag-region
@@ -131,8 +139,8 @@ export function TitleBar({ onOpenProfiles, onOpenBackup, onOpenSettings }: Title
         </span>
       </div>
 
-      {/* Right Utility Controls (Outside Drag Region) */}
-      <div className="flex h-full shrink-0 items-center gap-1.5 pr-1">
+      {/* Right Utility Controls (Outside Drag Region; reserves right space for floating window controls) */}
+      <div className="flex h-full shrink-0 items-center gap-1.5 pr-[8.5rem]">
         {/* Compact Overall Progress + Saved Dot */}
         <div
           title={lastSavedAt ? `Auto-saved at ${new Date(lastSavedAt).toLocaleTimeString()}` : 'Auto-save enabled'}
@@ -156,12 +164,29 @@ export function TitleBar({ onOpenProfiles, onOpenBackup, onOpenSettings }: Title
         {/* Profile Switcher Trigger */}
         <button
           type="button"
+          disabled={disableWorkspaceActions}
           onClick={onOpenProfiles}
           aria-label="Switch playthrough profile"
-          className="launcher-control flex h-9 max-w-[13rem] items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-card-hover)]"
+          className="launcher-control flex h-9 max-w-[13rem] cursor-pointer items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-card-hover)] disabled:pointer-events-none disabled:opacity-45"
         >
           <UserRound className="h-3.5 w-3.5 shrink-0 text-[var(--accent-nixie)]" strokeWidth={2} />
           <span className="truncate">{activeProfile?.name ?? 'Playthrough'}</span>
+          {activeProfile?.lockState === 'protected' && (
+            <span
+              title="Profile protected (editing allowed, reset/delete blocked)"
+              className="inline-flex shrink-0 items-center text-[var(--accent-nixie)]"
+            >
+              <ProfileLockGlyph lockState="protected" className="h-3 w-3" />
+            </span>
+          )}
+          {activeProfile?.lockState === 'locked' && (
+            <span
+              title="Profile fully locked (read-only)"
+              className="inline-flex shrink-0 items-center text-[var(--accent-missable)]"
+            >
+              <ProfileLockGlyph lockState="locked" className="h-3 w-3" />
+            </span>
+          )}
           {activeProfile?.isNewGamePlus && (
             <span className="shrink-0 rounded bg-[var(--pill-dlc-bg)] px-1.5 py-0.5 font-mono text-[0.625rem] font-semibold text-[var(--pill-dlc-text)]">
               NG+
@@ -173,10 +198,11 @@ export function TitleBar({ onOpenProfiles, onOpenBackup, onOpenSettings }: Title
         {/* Backup / Data Button */}
         <button
           type="button"
+          disabled={disableWorkspaceActions}
           onClick={onOpenBackup}
           aria-label="Open backup and import modal"
           title="Export / Import Backup"
-          className="launcher-control flex h-10 w-10 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
+          className="launcher-control flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)] disabled:pointer-events-none disabled:opacity-45"
         >
           <DatabaseBackup className="h-4 w-4" strokeWidth={1.85} />
         </button>
@@ -184,53 +210,55 @@ export function TitleBar({ onOpenProfiles, onOpenBackup, onOpenSettings }: Title
         {/* Settings Button */}
         <button
           type="button"
+          disabled={disableWorkspaceActions}
           onClick={onOpenSettings}
           aria-label="Open app settings"
           title="Settings"
-          className="launcher-control flex h-10 w-10 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
+          className="launcher-control flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)] disabled:pointer-events-none disabled:opacity-45"
         >
           <Settings className="h-4 w-4" strokeWidth={1.85} />
         </button>
 
         <span aria-hidden="true" className="mx-1 h-5 w-px bg-[var(--border-hairline)]" />
-
-        {/* Native Window Controls */}
-        <div className="flex h-full items-center">
-          <button
-            type="button"
-            onClick={() => void handleMinimize()}
-            aria-label="Minimize window"
-            title="Minimize"
-            className="launcher-control flex h-12 w-11 items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)] focus-visible:z-10 focus-visible:outline-offset-[-2px]"
-          >
-            <Minus className="h-4 w-4" strokeWidth={1.75} />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => void handleToggleMaximize()}
-            aria-label={isMaximized ? 'Restore window' : 'Maximize window'}
-            title={isMaximized ? 'Restore' : 'Maximize'}
-            className="launcher-control flex h-12 w-11 items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)] focus-visible:z-10 focus-visible:outline-offset-[-2px]"
-          >
-            {isMaximized ? (
-              <Copy className="h-3.5 w-3.5" strokeWidth={1.75} />
-            ) : (
-              <Square className="h-3.5 w-3.5" strokeWidth={1.75} />
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => void handleClose()}
-            aria-label="Close window"
-            title="Close"
-            className="launcher-control flex h-12 w-11 items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--accent-missable)] hover:text-white focus-visible:z-10 focus-visible:outline-offset-[-2px]"
-          >
-            <X className="h-4 w-4" strokeWidth={1.75} />
-          </button>
-        </div>
       </div>
     </header>
+
+      {/* Floating Native Window Controls (Always crisp & interactive above blurred modals) */}
+      <div className="fixed top-0 right-0 z-[70] flex h-[var(--titlebar-height)] select-none items-center">
+        <button
+          type="button"
+          onClick={() => void handleMinimize()}
+          aria-label="Minimize window"
+          title="Minimize"
+          className="launcher-control flex h-full w-11 cursor-pointer items-center justify-center text-[var(--text-secondary)] hover:bg-white/10 hover:text-[var(--text-primary)] focus-visible:z-10 focus-visible:outline-offset-[-2px]"
+        >
+          <Minus className="h-4 w-4" strokeWidth={1.75} />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => void handleToggleMaximize()}
+          aria-label={isMaximized ? 'Restore window' : 'Maximize window'}
+          title={isMaximized ? 'Restore' : 'Maximize'}
+          className="launcher-control flex h-full w-11 cursor-pointer items-center justify-center text-[var(--text-secondary)] hover:bg-white/10 hover:text-[var(--text-primary)] focus-visible:z-10 focus-visible:outline-offset-[-2px]"
+        >
+          {isMaximized ? (
+            <Copy className="h-3.5 w-3.5" strokeWidth={1.75} />
+          ) : (
+            <Square className="h-3.5 w-3.5" strokeWidth={1.75} />
+          )}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => void handleClose()}
+          aria-label="Close window"
+          title="Close"
+          className="launcher-control flex h-full w-11 cursor-pointer items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--accent-missable)] hover:text-white focus-visible:z-10 focus-visible:outline-offset-[-2px]"
+        >
+          <X className="h-4 w-4" strokeWidth={1.75} />
+        </button>
+      </div>
+    </>
   );
 }

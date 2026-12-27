@@ -4,10 +4,17 @@ import {
   ALL_ITEM_CATEGORIES,
   ALL_POI_CATEGORIES,
   CURRENT_SCHEMA_VERSION,
+  DEFAULT_APP_SETTINGS,
   DEFAULT_EXPORT_PREFS,
 } from '../services/backupService';
 import { progressJsonStorage, STORAGE_KEY } from '../services/storageService';
-import type { ExportPrefs, PlaythroughProfile, UserProgressSave } from '../types';
+import type {
+  AppSettings,
+  ExportPrefs,
+  PlaythroughProfile,
+  ProfileLockState,
+  UserProgressSave,
+} from '../types';
 
 export type ActiveTab = 'home' | 'obtainables' | 'map' | 'achievements';
 export type ObtainablesSubtab = 'all' | 'collectibles' | 'gear-mods';
@@ -37,27 +44,16 @@ export interface CreateProfileInput {
   isNewGamePlus?: boolean;
 }
 
-const DEFAULT_PROFILE_ID = 'run-1-ranger-hardcore';
-
 function createInitialSave(): UserProgressSave {
   const now = new Date().toISOString();
   return {
     schemaVersion: CURRENT_SCHEMA_VERSION,
     updatedAt: now,
-    activeProfileId: DEFAULT_PROFILE_ID,
-    profiles: {
-      [DEFAULT_PROFILE_ID]: {
-        id: DEFAULT_PROFILE_ID,
-        name: 'Run 1 — Ranger Hardcore',
-        difficulty: 'Ranger Hardcore',
-        isNewGamePlus: false,
-        createdAt: now,
-        obtainedItems: {},
-        itemNotes: {},
-      },
-    },
+    activeProfileId: '',
+    profiles: {},
     unlockedAchievements: {},
     exportPrefs: { ...DEFAULT_EXPORT_PREFS },
+    appSettings: { ...DEFAULT_APP_SETTINGS },
     mapPrefs: {
       activeMapId: 'the-volga',
       hideCompletedPins: false,
@@ -67,6 +63,10 @@ function createInitialSave(): UserProgressSave {
       visiblePoiCategories: [...ALL_POI_CATEGORIES],
     },
   };
+}
+
+function getEffectiveLockState(profile: PlaythroughProfile | undefined): ProfileLockState {
+  return profile?.lockState ?? 'unlocked';
 }
 
 function generateProfileId(name: string, existing: Record<string, PlaythroughProfile>): string {
@@ -88,6 +88,7 @@ function generateProfileId(name: string, existing: Record<string, PlaythroughPro
 const toastTimers = new Map<string, ReturnType<typeof setTimeout>>();
 
 export interface ProgressStoreState extends UserProgressSave {
+  appSettings: AppSettings;
   // Ephemeral UI navigation & feedback state
   activeTab: ActiveTab;
   obtainablesSubtab: ObtainablesSubtab;
@@ -119,9 +120,12 @@ export interface ProgressStoreState extends UserProgressSave {
   duplicateProfile: (profileId: string) => string | null;
   resetProfile: (profileId: string) => void;
   deleteProfile: (profileId: string) => boolean;
+  cycleProfileLock: (profileId: string) => void;
 
-  // Settings / Export preferences
+  // Settings / Export preferences / Danger Zone
   updateExportPrefs: (patch: Partial<ExportPrefs>) => void;
+  updateAppSettings: (patch: Partial<AppSettings>) => void;
+  resetAllData: () => void;
 
   // Map preferences & cross-tab navigation
   updateMapPrefs: (patch: Partial<UserProgressSave['mapPrefs']>) => void;
@@ -150,6 +154,7 @@ export const useProgressStore = create<ProgressStoreState>()(
   persist(
     (set, get) => ({
       ...initialSave,
+      appSettings: { ...DEFAULT_APP_SETTINGS },
 
       activeTab: 'home',
       obtainablesSubtab: 'all',
@@ -163,6 +168,13 @@ export const useProgressStore = create<ProgressStoreState>()(
         const state = get();
         const active = state.profiles[state.activeProfileId];
         if (!active) return;
+        if (getEffectiveLockState(active) === 'locked') {
+          get().pushToast({
+            variant: 'warning',
+            message: `"${active.name}" is locked read-only. Unlock it in Profiles to edit items.`,
+          });
+          return;
+        }
         const nextVal = !active.obtainedItems[itemId];
         const now = new Date().toISOString();
         set({
@@ -185,6 +197,13 @@ export const useProgressStore = create<ProgressStoreState>()(
         const state = get();
         const active = state.profiles[state.activeProfileId];
         if (!active) return;
+        if (getEffectiveLockState(active) === 'locked') {
+          get().pushToast({
+            variant: 'warning',
+            message: `"${active.name}" is locked read-only. Unlock it in Profiles to edit items.`,
+          });
+          return;
+        }
         const now = new Date().toISOString();
         set({
           updatedAt: now,
@@ -206,6 +225,13 @@ export const useProgressStore = create<ProgressStoreState>()(
         const state = get();
         const active = state.profiles[state.activeProfileId];
         if (!active) return;
+        if (getEffectiveLockState(active) === 'locked') {
+          get().pushToast({
+            variant: 'warning',
+            message: `"${active.name}" is locked read-only. Unlock it in Profiles to edit notes.`,
+          });
+          return;
+        }
         const nextNotes = { ...(active.itemNotes ?? {}) };
         if (note.trim().length === 0) {
           delete nextNotes[itemId];
@@ -231,6 +257,13 @@ export const useProgressStore = create<ProgressStoreState>()(
         const profileId = state.activeProfileId;
         const active = state.profiles[profileId];
         if (!active) return;
+        if (getEffectiveLockState(active) === 'locked') {
+          get().pushToast({
+            variant: 'warning',
+            message: `"${active.name}" is locked read-only. Unlock it in Profiles to reset items.`,
+          });
+          return;
+        }
         const prevItems = { ...active.obtainedItems };
         const prevNotes = { ...(active.itemNotes ?? {}) };
         const nextItems = { ...active.obtainedItems };
@@ -352,6 +385,7 @@ export const useProgressStore = create<ProgressStoreState>()(
           name: trimmedName,
           difficulty: difficulty?.trim() || undefined,
           isNewGamePlus: Boolean(isNewGamePlus),
+          lockState: 'unlocked',
           createdAt: now,
           obtainedItems: {},
           itemNotes: {},
@@ -376,6 +410,13 @@ export const useProgressStore = create<ProgressStoreState>()(
         const state = get();
         const target = state.profiles[profileId];
         if (!target) return;
+        if (getEffectiveLockState(target) === 'locked') {
+          get().pushToast({
+            variant: 'warning',
+            message: `"${target.name}" is locked read-only. Unlock it before editing.`,
+          });
+          return;
+        }
         const trimmedName = name.trim();
         if (!trimmedName) return;
         const now = new Date().toISOString();
@@ -402,6 +443,13 @@ export const useProgressStore = create<ProgressStoreState>()(
         const state = get();
         const source = state.profiles[profileId];
         if (!source) return null;
+        if (getEffectiveLockState(source) === 'locked') {
+          get().pushToast({
+            variant: 'warning',
+            message: `"${source.name}" is fully locked (read-only). Unlock it to duplicate.`,
+          });
+          return null;
+        }
         const copyName = `${source.name} (Copy)`;
         const id = generateProfileId(copyName, state.profiles);
         const now = new Date().toISOString();
@@ -415,6 +463,7 @@ export const useProgressStore = create<ProgressStoreState>()(
               ...source,
               id,
               name: copyName,
+              lockState: 'unlocked',
               createdAt: now,
               obtainedItems: { ...source.obtainedItems },
               itemNotes: { ...(source.itemNotes ?? {}) },
@@ -432,6 +481,13 @@ export const useProgressStore = create<ProgressStoreState>()(
         const state = get();
         const target = state.profiles[profileId];
         if (!target) return;
+        if (getEffectiveLockState(target) !== 'unlocked') {
+          get().pushToast({
+            variant: 'warning',
+            message: `"${target.name}" is protected from reset. Unlock it first.`,
+          });
+          return;
+        }
         const previousItems = { ...target.obtainedItems };
         const previousNotes = { ...(target.itemNotes ?? {}) };
         const now = new Date().toISOString();
@@ -480,21 +536,21 @@ export const useProgressStore = create<ProgressStoreState>()(
 
       deleteProfile: (profileId) => {
         const state = get();
-        const keys = Object.keys(state.profiles);
-        if (keys.length <= 1) {
+        const target = state.profiles[profileId];
+        if (!target) return false;
+        if (getEffectiveLockState(target) !== 'unlocked') {
           get().pushToast({
             variant: 'warning',
-            message: 'Cannot delete the last remaining playthrough profile.',
+            message: `"${target.name}" is protected from deletion. Unlock it first.`,
           });
           return false;
         }
-        const target = state.profiles[profileId];
-        if (!target) return false;
 
         const nextProfiles = { ...state.profiles };
         delete nextProfiles[profileId];
+        const remainingIds = Object.keys(nextProfiles);
         const nextActiveId =
-          state.activeProfileId === profileId ? Object.keys(nextProfiles)[0] : state.activeProfileId;
+          state.activeProfileId === profileId ? (remainingIds[0] ?? '') : state.activeProfileId;
         const now = new Date().toISOString();
 
         set({
@@ -510,6 +566,37 @@ export const useProgressStore = create<ProgressStoreState>()(
         return true;
       },
 
+      cycleProfileLock: (profileId) => {
+        const state = get();
+        const target = state.profiles[profileId];
+        if (!target) return;
+        const current = getEffectiveLockState(target);
+        const next: ProfileLockState =
+          current === 'unlocked' ? 'protected' : current === 'protected' ? 'locked' : 'unlocked';
+        const now = new Date().toISOString();
+        set({
+          updatedAt: now,
+          lastSavedAt: now,
+          profiles: {
+            ...state.profiles,
+            [profileId]: {
+              ...target,
+              lockState: next,
+            },
+          },
+        });
+        const label =
+          next === 'unlocked'
+            ? `"${target.name}" unlocked (full access)`
+            : next === 'protected'
+              ? `"${target.name}" protected (editing allowed, reset/delete blocked)`
+              : `"${target.name}" fully locked (read-only)`;
+        get().pushToast({
+          variant: next === 'locked' ? 'warning' : 'info',
+          message: label,
+        });
+      },
+
       updateExportPrefs: (patch) => {
         const state = get();
         const now = new Date().toISOString();
@@ -520,6 +607,47 @@ export const useProgressStore = create<ProgressStoreState>()(
             ...state.exportPrefs,
             ...patch,
           },
+        });
+      },
+
+      updateAppSettings: (patch) => {
+        const state = get();
+        const now = new Date().toISOString();
+        const nextSettings: AppSettings = {
+          ...state.appSettings,
+          ...patch,
+        };
+        const nextMapPrefs =
+          patch.defaultObtainedPinsMode !== undefined
+            ? {
+                ...state.mapPrefs,
+                obtainedPinsMode: patch.defaultObtainedPinsMode,
+                hideCompletedPins: patch.defaultObtainedPinsMode === 'hide',
+              }
+            : state.mapPrefs;
+        set({
+          updatedAt: now,
+          lastSavedAt: now,
+          appSettings: nextSettings,
+          mapPrefs: nextMapPrefs,
+        });
+      },
+
+      resetAllData: () => {
+        const fresh = createInitialSave();
+        set({
+          ...fresh,
+          appSettings: { ...DEFAULT_APP_SETTINGS },
+          activeTab: 'home',
+          obtainablesSubtab: 'all',
+          pendingObtainablesChapter: null,
+          globalSearchQuery: '',
+          mapFocusTarget: null,
+          lastSavedAt: fresh.updatedAt,
+        });
+        get().pushToast({
+          variant: 'warning',
+          message: 'All Aurora data has been reset. Create a fresh playthrough profile to begin.',
         });
       },
 
@@ -542,17 +670,42 @@ export const useProgressStore = create<ProgressStoreState>()(
         });
       },
 
-      setActiveTab: (tab) => set({ activeTab: tab }),
+      setActiveTab: (tab) =>
+        set((state) => ({
+          activeTab: tab,
+          appSettings: { ...state.appSettings, lastActiveTab: tab },
+        })),
       setObtainablesSubtab: (subtab) =>
-        set({ activeTab: 'obtainables', obtainablesSubtab: subtab }),
+        set((state) => ({
+          activeTab: 'obtainables',
+          obtainablesSubtab: subtab,
+          appSettings: {
+            ...state.appSettings,
+            lastActiveTab: 'obtainables',
+            lastObtainablesSubtab: subtab,
+          },
+        })),
       openObtainables: (subtab = 'all') =>
-        set({ activeTab: 'obtainables', obtainablesSubtab: subtab }),
+        set((state) => ({
+          activeTab: 'obtainables',
+          obtainablesSubtab: subtab,
+          appSettings: {
+            ...state.appSettings,
+            lastActiveTab: 'obtainables',
+            lastObtainablesSubtab: subtab,
+          },
+        })),
       openObtainablesForChapter: (chapterId) =>
-        set({
+        set((state) => ({
           activeTab: 'obtainables',
           obtainablesSubtab: 'all',
           pendingObtainablesChapter: chapterId,
-        }),
+          appSettings: {
+            ...state.appSettings,
+            lastActiveTab: 'obtainables',
+            lastObtainablesSubtab: 'all',
+          },
+        })),
       consumePendingObtainablesChapter: () =>
         set({ pendingObtainablesChapter: null }),
       setGlobalSearchQuery: (query) => set({ globalSearchQuery: query }),
@@ -566,6 +719,7 @@ export const useProgressStore = create<ProgressStoreState>()(
           mapFocusTarget: { mapId, pinId },
           updatedAt: now,
           lastSavedAt: now,
+          appSettings: { ...state.appSettings, lastActiveTab: 'map' },
           mapPrefs: {
             ...state.mapPrefs,
             activeMapId: mapId,
@@ -581,6 +735,7 @@ export const useProgressStore = create<ProgressStoreState>()(
           mapFocusTarget: null,
           updatedAt: now,
           lastSavedAt: now,
+          appSettings: { ...state.appSettings, lastActiveTab: 'map' },
           mapPrefs: {
             ...state.mapPrefs,
             activeMapId: mapId,
@@ -590,6 +745,10 @@ export const useProgressStore = create<ProgressStoreState>()(
 
       importProgress: (save) => {
         const now = new Date().toISOString();
+        const nextAppSettings: AppSettings = {
+          ...DEFAULT_APP_SETTINGS,
+          ...(save.appSettings ?? {}),
+        };
         set({
           schemaVersion: CURRENT_SCHEMA_VERSION,
           updatedAt: now,
@@ -598,10 +757,11 @@ export const useProgressStore = create<ProgressStoreState>()(
           profiles: save.profiles,
           unlockedAchievements: save.unlockedAchievements,
           exportPrefs: save.exportPrefs ?? { ...DEFAULT_EXPORT_PREFS },
+          appSettings: nextAppSettings,
           mapPrefs: save.mapPrefs,
           mapFocusTarget: null,
         });
-        const activeName = save.profiles[save.activeProfileId]?.name ?? 'Imported Profile';
+        const activeName = save.profiles[save.activeProfileId]?.name ?? 'No Profile';
         get().pushToast({
           variant: 'success',
           message: `Backup imported — active profile: "${activeName}"`,
@@ -617,6 +777,7 @@ export const useProgressStore = create<ProgressStoreState>()(
           profiles: state.profiles,
           unlockedAchievements: state.unlockedAchievements,
           exportPrefs: state.exportPrefs,
+          appSettings: state.appSettings,
           mapPrefs: state.mapPrefs,
         };
       },
@@ -655,6 +816,7 @@ export const useProgressStore = create<ProgressStoreState>()(
         profiles: state.profiles,
         unlockedAchievements: state.unlockedAchievements,
         exportPrefs: state.exportPrefs,
+        appSettings: state.appSettings,
         mapPrefs: state.mapPrefs,
       }),
       merge: (persistedState, currentState) => {
@@ -666,26 +828,50 @@ export const useProgressStore = create<ProgressStoreState>()(
           for (const [id, profile] of Object.entries(persisted.profiles)) {
             nextProfiles[id] = {
               ...profile,
+              lockState: profile.lockState ?? 'unlocked',
               obtainedItems: profile.obtainedItems ?? {},
               itemNotes: profile.itemNotes ?? {},
             };
           }
-        } else {
-          Object.assign(nextProfiles, currentState.profiles);
         }
 
-        const existingVisible = persisted.mapPrefs?.visibleItemCategories ?? currentState.mapPrefs.visibleItemCategories;
-        const mergedVisible = Array.from(new Set([...existingVisible, 'night_hunter_stash', 'base_weapon'])) as UserProgressSave['mapPrefs']['visibleItemCategories'];
+        const mergedAppSettings: AppSettings = {
+          ...DEFAULT_APP_SETTINGS,
+          ...(persisted.appSettings ?? {}),
+        };
 
-        // Obtained Pins Mode is a per-session view preference: always start every launch on 'dim'
-        // (never carry 'show' / 'hide' across restarts, never migrate old saves to 'show').
-        const normalizedMode = 'dim' as const;
+        const existingVisible =
+          persisted.mapPrefs?.visibleItemCategories ?? currentState.mapPrefs.visibleItemCategories;
+        const mergedVisible = Array.from(
+          new Set([...existingVisible, 'night_hunter_stash', 'base_weapon']),
+        ) as UserProgressSave['mapPrefs']['visibleItemCategories'];
+
+        const defaultMode = mergedAppSettings.defaultObtainedPinsMode ?? 'dim';
         const normalizedShowPois = persisted.mapPrefs?.showPois ?? true;
+
+        const restoredTab: ActiveTab =
+          mergedAppSettings.preserveOpenedTab && mergedAppSettings.lastActiveTab
+            ? mergedAppSettings.lastActiveTab
+            : 'home';
+        const restoredSubtab: ObtainablesSubtab =
+          mergedAppSettings.preserveOpenedTab && mergedAppSettings.lastObtainablesSubtab
+            ? mergedAppSettings.lastObtainablesSubtab
+            : 'all';
+
+        const profileIds = Object.keys(nextProfiles);
+        const safeActiveId =
+          persisted.activeProfileId && persisted.activeProfileId in nextProfiles
+            ? persisted.activeProfileId
+            : (profileIds[0] ?? '');
 
         return {
           ...currentState,
           ...persisted,
+          activeProfileId: safeActiveId,
           profiles: nextProfiles,
+          appSettings: mergedAppSettings,
+          activeTab: restoredTab,
+          obtainablesSubtab: restoredSubtab,
           exportPrefs: {
             ...DEFAULT_EXPORT_PREFS,
             ...(persisted.exportPrefs ?? {}),
@@ -693,8 +879,8 @@ export const useProgressStore = create<ProgressStoreState>()(
           mapPrefs: {
             ...currentState.mapPrefs,
             ...(persisted.mapPrefs ?? {}),
-            obtainedPinsMode: normalizedMode,
-            hideCompletedPins: false,
+            obtainedPinsMode: defaultMode,
+            hideCompletedPins: defaultMode === 'hide',
             showPois: normalizedShowPois,
             visibleItemCategories: mergedVisible,
           },

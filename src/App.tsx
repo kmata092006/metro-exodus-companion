@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BackupModal } from './components/BackupModal';
-import { ProfileSwitcher } from './components/ProfileSwitcher';
+import { OnboardingProfileModal, ProfileSwitcher } from './components/ProfileSwitcher';
 import { SettingsModal } from './components/SettingsModal';
 import { SidebarNav } from './components/SidebarNav';
 import { TitleBar } from './components/TitleBar';
@@ -15,17 +15,73 @@ export function App() {
   const [profilesOpen, setProfilesOpen] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [settingsReturnTarget, setSettingsReturnTarget] = useState<'backup' | null>(null);
 
   const activeTab = useProgressStore((s) => s.activeTab);
+  const profiles = useProgressStore((s) => s.profiles);
+  const reduceMotion = useProgressStore((s) => s.appSettings.reduceMotion);
 
+  const needsOnboarding = Object.keys(profiles).length === 0;
   const isMapView = activeTab === 'map';
+
+  // Sync in-app Reduce Motion override onto document root
+  useEffect(() => {
+    if (reduceMotion === 'always') {
+      document.documentElement.dataset.reduceMotion = 'always';
+    } else {
+      delete document.documentElement.dataset.reduceMotion;
+    }
+  }, [reduceMotion]);
+
+  const handleOpenProfiles = () => {
+    setBackupOpen(false);
+    setSettingsOpen(false);
+    setSettingsReturnTarget(null);
+    setProfilesOpen(true);
+  };
+
+  const handleOpenBackup = () => {
+    setProfilesOpen(false);
+    setSettingsOpen(false);
+    setSettingsReturnTarget(null);
+    setBackupOpen(true);
+  };
+
+  const handleOpenSettingsStandalone = () => {
+    setProfilesOpen(false);
+    setBackupOpen(false);
+    setSettingsReturnTarget(null);
+    setSettingsOpen(true);
+  };
+
+  const handleOpenSettingsFromBackup = () => {
+    setBackupOpen(false);
+    setSettingsReturnTarget('backup');
+    setSettingsOpen(true);
+  };
+
+  const handleCloseSettings = () => {
+    setSettingsOpen(false);
+    if (settingsReturnTarget === 'backup') {
+      setSettingsReturnTarget(null);
+      setBackupOpen(true);
+    }
+  };
+
+  const handleResetComplete = () => {
+    setSettingsOpen(false);
+    setBackupOpen(false);
+    setProfilesOpen(false);
+    setSettingsReturnTarget(null);
+  };
 
   return (
     <div className="flex h-screen w-screen flex-col overflow-hidden bg-[var(--bg-chrome)] text-[var(--text-primary)]">
       <TitleBar
-        onOpenProfiles={() => setProfilesOpen(true)}
-        onOpenBackup={() => setBackupOpen(true)}
-        onOpenSettings={() => setSettingsOpen(true)}
+        onOpenProfiles={handleOpenProfiles}
+        onOpenBackup={handleOpenBackup}
+        onOpenSettings={handleOpenSettingsStandalone}
+        disableWorkspaceActions={needsOnboarding}
       />
 
       <div className="flex min-h-0 flex-1 overflow-hidden">
@@ -49,7 +105,7 @@ export function App() {
                 <HomeTab
                   onOpenProfiles={() => setProfilesOpen(true)}
                   onOpenBackup={() => setBackupOpen(true)}
-                  onOpenSettings={() => setSettingsOpen(true)}
+                  onOpenSettings={handleOpenSettingsStandalone}
                 />
               )}
 
@@ -67,9 +123,15 @@ export function App() {
       <BackupModal
         open={backupOpen}
         onClose={() => setBackupOpen(false)}
-        onOpenSettings={() => setSettingsOpen(true)}
+        onOpenSettings={handleOpenSettingsFromBackup}
       />
-      <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
+      <SettingsModal
+        open={settingsOpen}
+        returnToBackup={settingsReturnTarget === 'backup'}
+        onClose={handleCloseSettings}
+        onResetComplete={handleResetComplete}
+      />
+      <OnboardingProfileModal open={needsOnboarding} />
       <ToastHost />
     </div>
   );

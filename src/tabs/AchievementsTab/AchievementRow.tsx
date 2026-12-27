@@ -60,7 +60,9 @@ export function AchievementRow({
         <div className="flex flex-wrap items-center gap-2">
           <span
             className={`text-sm font-semibold transition-colors sm:text-[0.9375rem] ${
-              unlocked ? 'text-[var(--pill-suit-text)]' : 'text-[var(--text-primary)]'
+              unlocked
+                ? 'text-[var(--pill-suit-text)]'
+                : 'interactive-label-hover text-[var(--text-primary)]'
             }`}
           >
             {achievement.name}

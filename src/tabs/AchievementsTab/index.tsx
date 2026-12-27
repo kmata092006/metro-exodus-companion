@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Copy,
@@ -76,6 +76,7 @@ function buildAchievementsSummary(unlockedMap: Record<string, boolean>): string 
 
 export function AchievementsTab() {
   const unlockedAchievements = useProgressStore((s) => s.unlockedAchievements);
+  const defaultMaskHidden = useProgressStore((s) => s.appSettings.defaultMaskHidden);
   const toggleAchievement = useProgressStore((s) => s.toggleAchievement);
   const resetAllAchievements = useProgressStore((s) => s.resetAllAchievements);
   const pushToast = useProgressStore((s) => s.pushToast);
@@ -85,8 +86,12 @@ export function AchievementsTab() {
   const [locationFilter, setLocationFilter] = useState<LocationFilter>('all');
   const [hiddenOnly, setHiddenOnly] = useState(false);
   const [missableOnly, setMissableOnly] = useState(false);
-  const [maskHiddenDetails, setMaskHiddenDetails] = useState(true);
+  const [maskHiddenDetails, setMaskHiddenDetails] = useState(defaultMaskHidden);
   const [resetModalOpen, setResetModalOpen] = useState(false);
+
+  useEffect(() => {
+    setMaskHiddenDetails(defaultMaskHidden);
+  }, [defaultMaskHidden]);
 
   const breakdown = useMemo(
     () => computeAchievementsBreakdown(unlockedAchievements),

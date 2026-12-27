@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useRef } from 'react';
 import {
   DatabaseBackup,
   Home as HomeIcon,
@@ -8,6 +8,8 @@ import {
 import { CategoryPill, type PillVariant } from '../../components/CategoryPill';
 import { NixieClock } from '../../components/NixieClock';
 import { NixieProgressBar } from '../../components/NixieProgressBar';
+import { ProfileLockGlyph } from '../../components/ProfileLockIcon';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import {
   computeAchievementsStats,
   computeCategoryBreakdown,
@@ -41,6 +43,10 @@ interface HomeTabProps {
 }
 
 export function HomeTab({ onOpenProfiles, onOpenBackup, onOpenSettings }: HomeTabProps) {
+  const headerRef = useRef<HTMLElement>(null);
+  const clockWrapRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
+
   const activeProfileId = useProgressStore((s) => s.activeProfileId);
   const profiles = useProgressStore((s) => s.profiles);
   const unlockedAchievements = useProgressStore((s) => s.unlockedAchievements);
@@ -77,11 +83,48 @@ export function HomeTab({ onOpenProfiles, onOpenBackup, onOpenSettings }: HomeTa
     [itemNotes],
   );
 
+  const handleHeaderMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (reducedMotion) return;
+    const header = headerRef.current;
+    if (!header) return;
+    const rect = header.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    header.style.setProperty('--spotlight-x', `${x}px`);
+    header.style.setProperty('--spotlight-y', `${y}px`);
+    header.style.setProperty('--spotlight-opacity', '1');
+
+    const clockEl = clockWrapRef.current;
+    if (clockEl) {
+      const cRect = clockEl.getBoundingClientRect();
+      const dx = Math.max(cRect.left - e.clientX, 0, e.clientX - cRect.right);
+      const dy = Math.max(cRect.top - e.clientY, 0, e.clientY - cRect.bottom);
+      const distance = Math.hypot(dx, dy);
+      const maxRange = 340;
+      const boost = Math.max(0, Math.min(1, 1 - distance / maxRange));
+      clockEl.style.setProperty('--led-boost', boost.toFixed(3));
+    }
+  };
+
+  const handleHeaderMouseLeave = () => {
+    headerRef.current?.style.setProperty('--spotlight-opacity', '0');
+    clockWrapRef.current?.style.setProperty('--led-boost', '0');
+  };
+
+  const lockState = activeProfile?.lockState ?? 'unlocked';
+
   return (
     <div className="space-y-5">
-      {/* Main Header Panel with Artyom's Nixie Watch & Color Legend */}
-      <header className="dossier-panel p-5 sm:p-6">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+      {/* Main Header Panel with Cursor Spotlight, Reactive Nixie Stealth Watch & Color Legend */}
+      <header
+        ref={headerRef}
+        onMouseMove={handleHeaderMouseMove}
+        onMouseLeave={handleHeaderMouseLeave}
+        className="dossier-panel relative overflow-hidden p-5 sm:p-6"
+      >
+        <div className="home-header-spotlight" aria-hidden="true" />
+
+        <div className="relative z-[2] flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0 flex-1 space-y-3">
             <div className="space-y-1.5">
               <p className="flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.12em] text-[var(--accent-nixie)]">
@@ -93,6 +136,24 @@ export function HomeTab({ onOpenProfiles, onOpenBackup, onOpenSettings }: HomeTa
                 <h1 className="text-xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-2xl">
                   {activeProfile?.name ?? 'Active Playthrough'}
                 </h1>
+                {lockState === 'protected' && (
+                  <span
+                    title="Profile protected: reset & deletion blocked, editing allowed"
+                    className="inline-flex items-center gap-1 rounded-full border border-[var(--pill-diary-border)] bg-[var(--pill-diary-bg)] px-2 py-0.5 font-mono text-[0.6875rem] font-medium text-[#E59A3C]"
+                  >
+                    <ProfileLockGlyph lockState="protected" className="h-3 w-3" />
+                    Protected
+                  </span>
+                )}
+                {lockState === 'locked' && (
+                  <span
+                    title="Profile fully locked: read-only until unlocked"
+                    className="inline-flex items-center gap-1 rounded-full border border-[var(--pill-missable-border)] bg-[var(--pill-missable-bg)] px-2 py-0.5 font-mono text-[0.6875rem] font-medium text-[#E05252]"
+                  >
+                    <ProfileLockGlyph lockState="locked" className="h-3 w-3" />
+                    Read-Only
+                  </span>
+                )}
                 {activeProfile?.difficulty && (
                   <span className="rounded-full border border-[var(--border-hover)] bg-[var(--bg-sidebar)] px-2.5 py-0.5 font-mono text-[0.6875rem] font-medium text-[var(--text-secondary)]">
                     {activeProfile.difficulty}
@@ -121,7 +182,7 @@ export function HomeTab({ onOpenProfiles, onOpenBackup, onOpenSettings }: HomeTa
               <button
                 type="button"
                 onClick={onOpenProfiles}
-                className="launcher-control inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--border-hover)] bg-[var(--bg-sidebar)] px-3.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-nixie)]"
+                className="launcher-control inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-hover)] bg-[var(--bg-sidebar)] px-3.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-nixie)]"
               >
                 <UserRound className="h-3.5 w-3.5 text-[var(--accent-nixie)]" />
                 Manage Profiles
@@ -129,7 +190,7 @@ export function HomeTab({ onOpenProfiles, onOpenBackup, onOpenSettings }: HomeTa
               <button
                 type="button"
                 onClick={onOpenBackup}
-                className="launcher-control inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--border-hover)] bg-[var(--bg-sidebar)] px-3.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-nixie)]"
+                className="launcher-control inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-hover)] bg-[var(--bg-sidebar)] px-3.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-nixie)]"
               >
                 <DatabaseBackup className="h-3.5 w-3.5 text-[var(--pill-weapon-text)]" />
                 Backup / Import
@@ -137,7 +198,7 @@ export function HomeTab({ onOpenProfiles, onOpenBackup, onOpenSettings }: HomeTa
               <button
                 type="button"
                 onClick={onOpenSettings}
-                className="launcher-control inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--border-hover)] bg-[var(--bg-sidebar)] px-3.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-nixie)]"
+                className="launcher-control inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-hover)] bg-[var(--bg-sidebar)] px-3.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-nixie)]"
               >
                 <Settings className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
                 Settings
@@ -145,13 +206,13 @@ export function HomeTab({ onOpenProfiles, onOpenBackup, onOpenSettings }: HomeTa
             </div>
           </div>
 
-          <div className="flex shrink-0 lg:justify-end">
+          <div ref={clockWrapRef} className="flex shrink-0 lg:justify-end">
             <NixieClock />
           </div>
         </div>
 
         {/* Retained Category & Status Pills Serving as Chart Legend */}
-        <div className="mt-5 space-y-2 border-t border-[var(--border-hairline)] pt-4">
+        <div className="relative z-[2] mt-5 space-y-2 border-t border-[var(--border-hairline)] pt-4">
           <p className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-[var(--text-muted)]">
             Chart &amp; Analytics Color Legend
           </p>

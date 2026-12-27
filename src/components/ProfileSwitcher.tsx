@@ -10,7 +10,10 @@ import {
   X,
 } from 'lucide-react';
 import { computeObtainablesStats, useProgressStore } from '../store/useProgressStore';
+import type { ProfileLockState } from '../types';
+import { DifficultySelect } from './DifficultySelect';
 import { NixieProgressBar } from './NixieProgressBar';
+import { ProfileLockGlyph } from './ProfileLockIcon';
 
 const DIFFICULTY_OPTIONS = [
   'Reader',
@@ -19,6 +22,34 @@ const DIFFICULTY_OPTIONS = [
   'Hardcore',
   'Ranger Hardcore',
 ] as const;
+
+const LOCK_META: Record<
+  ProfileLockState,
+  {
+    label: string;
+    tooltip: string;
+    className: string;
+  }
+> = {
+  unlocked: {
+    label: 'Unlocked',
+    tooltip: 'Unlocked — Click to protect profile',
+    className:
+      'border-[var(--border-hairline)] bg-[var(--bg-card)] text-[#8B949E] hover:border-[var(--border-hover)] hover:text-[#f0f2f5]',
+  },
+  protected: {
+    label: 'Protected',
+    tooltip: 'Protected (Edit Allowed) — Click to fully lock',
+    className:
+      'border-[var(--pill-diary-border)] bg-[var(--pill-diary-bg)] text-[#E59A3C] hover:brightness-110',
+  },
+  locked: {
+    label: 'Locked',
+    tooltip: 'Fully Locked — Click to unlock',
+    className:
+      'border-[var(--pill-missable-border)] bg-[var(--pill-missable-bg)] text-[#E05252] hover:brightness-110',
+  },
+};
 
 interface ProfileSwitcherProps {
   open: boolean;
@@ -39,6 +70,7 @@ export function ProfileSwitcher({ open, onClose }: ProfileSwitcherProps) {
   const duplicateProfile = useProgressStore((s) => s.duplicateProfile);
   const resetProfile = useProgressStore((s) => s.resetProfile);
   const deleteProfile = useProgressStore((s) => s.deleteProfile);
+  const cycleProfileLock = useProgressStore((s) => s.cycleProfileLock);
 
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [newName, setNewName] = useState('');
@@ -69,7 +101,6 @@ export function ProfileSwitcher({ open, onClose }: ProfileSwitcherProps) {
   if (!open) return null;
 
   const profileList = Object.values(profiles);
-  const canDelete = profileList.length > 1;
 
   const handleCreate = (e: React.FormEvent) => {
     e.preventDefault();
@@ -88,7 +119,7 @@ export function ProfileSwitcher({ open, onClose }: ProfileSwitcherProps) {
 
   const startEditing = (profileId: string) => {
     const p = profiles[profileId];
-    if (!p) return;
+    if (!p || p.lockState === 'locked') return;
     setConfirmAction(null);
     setEditingId(profileId);
     setEditName(p.name);
@@ -101,6 +132,15 @@ export function ProfileSwitcher({ open, onClose }: ProfileSwitcherProps) {
     if (!editName.trim()) return;
     renameProfile(profileId, editName, editDifficulty, editNgPlus);
     setEditingId(null);
+  };
+
+  const handleConfirmDelete = (profileId: string) => {
+    const wasLast = profileList.length <= 1;
+    const deleted = deleteProfile(profileId);
+    setConfirmAction(null);
+    if (deleted && wasLast) {
+      onClose();
+    }
   };
 
   return (
@@ -126,7 +166,7 @@ export function ProfileSwitcher({ open, onClose }: ProfileSwitcherProps) {
                 Playthrough Profiles
               </h2>
               <p className="text-xs text-[var(--text-muted)]">
-                Obtainables & map pins swap per profile. Achievements stay global.
+                Obtainables &amp; map pins swap per profile. Achievements stay global.
               </p>
             </div>
           </div>
@@ -135,7 +175,7 @@ export function ProfileSwitcher({ open, onClose }: ProfileSwitcherProps) {
             type="button"
             onClick={onClose}
             aria-label="Close profile switcher"
-            className="launcher-control flex h-9 w-9 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
+            className="launcher-control flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
           >
             <X className="h-4 w-4" strokeWidth={2} />
           </button>
@@ -147,11 +187,14 @@ export function ProfileSwitcher({ open, onClose }: ProfileSwitcherProps) {
             const isActive = profile.id === activeProfileId;
             const stats = computeObtainablesStats(profile.obtainedItems);
             const isEditing = editingId === profile.id;
+            const lockState: ProfileLockState = profile.lockState ?? 'unlocked';
+            const lockInfo = LOCK_META[lockState];
+            const isProtectedOrLocked = lockState !== 'unlocked';
+            const isFullyLocked = lockState === 'locked';
             const isConfirmReset =
               confirmAction?.type === 'reset' && confirmAction.profileId === profile.id;
             const isConfirmDelete =
               confirmAction?.type === 'delete' && confirmAction.profileId === profile.id;
-
             const isInteractive = !isActive && !isEditing;
 
             return (
@@ -201,9 +244,9 @@ export function ProfileSwitcher({ open, onClose }: ProfileSwitcherProps) {
                     onKeyDown={(e) => e.stopPropagation()}
                     className="space-y-3"
                   >
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      <label className="space-y-1 text-xs">
-                        <span className="font-medium text-[var(--text-secondary)]">
+                    <div className="grid items-start gap-3 sm:grid-cols-2">
+                      <label className="flex flex-col gap-1.5 text-xs">
+                        <span className="font-medium leading-4 text-[var(--text-secondary)]">
                           Profile Name
                         </span>
                         <input
@@ -212,50 +255,45 @@ export function ProfileSwitcher({ open, onClose }: ProfileSwitcherProps) {
                           onChange={(e) => setEditName(e.target.value)}
                           required
                           autoFocus
-                          className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-chrome)] px-3 text-xs text-[var(--text-primary)] focus:border-[var(--accent-nixie)] focus:outline-none"
+                          className="input-glow-hover h-10 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-chrome)] px-3 text-xs leading-none text-[var(--text-primary)] focus:outline-none"
                         />
                       </label>
-                      <label className="space-y-1 text-xs">
-                        <span className="font-medium text-[var(--text-secondary)]">
+                      <div className="flex flex-col gap-1.5 text-xs">
+                        <span className="font-medium leading-4 text-[var(--text-secondary)]">
                           Difficulty
                         </span>
-                        <select
+                        <DifficultySelect
                           value={editDifficulty}
-                          onChange={(e) => setEditDifficulty(e.target.value)}
-                          className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-chrome)] px-3 text-xs text-[var(--text-primary)] focus:border-[var(--accent-nixie)] focus:outline-none"
-                        >
-                          <option value="">Unspecified</option>
-                          {DIFFICULTY_OPTIONS.map((d) => (
-                            <option key={d} value={d}>
-                              {d}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
+                          options={DIFFICULTY_OPTIONS}
+                          includeUnspecified
+                          onChange={setEditDifficulty}
+                          ariaLabel="Edit profile difficulty"
+                        />
+                      </div>
                     </div>
 
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-[var(--text-secondary)]">
+                      <label className="group inline-flex cursor-pointer items-center gap-2 text-xs text-[var(--text-secondary)]">
                         <input
                           type="checkbox"
                           checked={editNgPlus}
                           onChange={(e) => setEditNgPlus(e.target.checked)}
                           className="h-4 w-4 accent-[var(--accent-nixie)]"
                         />
-                        New Game+ playthrough
+                        <span className="interactive-label-hover">New Game+ playthrough</span>
                       </label>
 
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
                           onClick={() => setEditingId(null)}
-                          className="launcher-control h-8 rounded-lg border border-[var(--border-hairline)] px-3 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]"
+                          className="launcher-control h-8 cursor-pointer rounded-lg border border-[var(--border-hairline)] px-3 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]"
                         >
                           Cancel
                         </button>
                         <button
                           type="submit"
-                          className="launcher-control h-8 rounded-lg bg-[var(--accent-nixie)] px-3 text-xs font-semibold text-[#0E0F12] hover:brightness-110"
+                          className="launcher-control h-8 cursor-pointer rounded-lg bg-[var(--accent-nixie)] px-3 text-xs font-semibold text-[#0E0F12] hover:brightness-110"
                         >
                           Save Changes
                         </button>
@@ -276,6 +314,18 @@ export function ProfileSwitcher({ open, onClose }: ProfileSwitcherProps) {
                               Active
                             </span>
                           )}
+                          {lockState === 'protected' && (
+                            <span className="inline-flex items-center gap-1 rounded-full border border-[var(--pill-diary-border)] bg-[var(--pill-diary-bg)] px-2 py-0.5 text-[0.6875rem] font-medium text-[#E59A3C]">
+                              <ProfileLockGlyph lockState="protected" className="h-3 w-3" />
+                              Protected
+                            </span>
+                          )}
+                          {lockState === 'locked' && (
+                            <span className="inline-flex items-center gap-1 rounded-full border border-[var(--pill-missable-border)] bg-[var(--pill-missable-bg)] px-2 py-0.5 text-[0.6875rem] font-medium text-[#E05252]">
+                              <ProfileLockGlyph lockState="locked" className="h-3 w-3" />
+                              Read-Only
+                            </span>
+                          )}
                           {profile.difficulty && (
                             <span className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2 py-0.5 text-[0.6875rem] text-[var(--text-secondary)]">
                               {profile.difficulty}
@@ -291,6 +341,23 @@ export function ProfileSwitcher({ open, onClose }: ProfileSwitcherProps) {
                           Created {new Date(profile.createdAt).toLocaleDateString()}
                         </p>
                       </div>
+
+                      {/* Singular Canva-style 3-state Lock Toggle Button */}
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          if (confirmAction?.profileId === profile.id) {
+                            setConfirmAction(null);
+                          }
+                          cycleProfileLock(profile.id);
+                        }}
+                        title={lockInfo.tooltip}
+                        aria-label={`Profile lock state: ${lockInfo.label}. ${lockInfo.tooltip}`}
+                        className={`launcher-control flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border ${lockInfo.className}`}
+                      >
+                        <ProfileLockGlyph lockState={lockState} className="h-4 w-4" />
+                      </button>
                     </div>
 
                     <NixieProgressBar
@@ -317,7 +384,7 @@ export function ProfileSwitcher({ open, onClose }: ProfileSwitcherProps) {
                               e.stopPropagation();
                               setConfirmAction(null);
                             }}
-                            className="launcher-control h-7 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                            className="launcher-control h-7 cursor-pointer rounded-md border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                           >
                             Cancel
                           </button>
@@ -328,7 +395,7 @@ export function ProfileSwitcher({ open, onClose }: ProfileSwitcherProps) {
                               resetProfile(profile.id);
                               setConfirmAction(null);
                             }}
-                            className="launcher-control h-7 rounded-md bg-[var(--accent-rust)] px-2.5 text-xs font-semibold text-white hover:brightness-110"
+                            className="launcher-control h-7 cursor-pointer rounded-md bg-[var(--accent-rust)] px-2.5 text-xs font-semibold text-white hover:brightness-110"
                           >
                             Confirm Reset
                           </button>
@@ -342,6 +409,8 @@ export function ProfileSwitcher({ open, onClose }: ProfileSwitcherProps) {
                       >
                         <span className="text-xs text-[var(--pill-missable-text)]">
                           Permanently delete &ldquo;{profile.name}&rdquo;?
+                          {profileList.length <= 1 &&
+                            ' You will be prompted to create a fresh profile.'}
                         </span>
                         <div className="flex items-center gap-2">
                           <button
@@ -350,7 +419,7 @@ export function ProfileSwitcher({ open, onClose }: ProfileSwitcherProps) {
                               e.stopPropagation();
                               setConfirmAction(null);
                             }}
-                            className="launcher-control h-7 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                            className="launcher-control h-7 cursor-pointer rounded-md border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                           >
                             Cancel
                           </button>
@@ -358,10 +427,9 @@ export function ProfileSwitcher({ open, onClose }: ProfileSwitcherProps) {
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
-                              deleteProfile(profile.id);
-                              setConfirmAction(null);
+                              handleConfirmDelete(profile.id);
                             }}
-                            className="launcher-control h-7 rounded-md bg-[var(--accent-missable)] px-2.5 text-xs font-semibold text-white hover:brightness-110"
+                            className="launcher-control h-7 cursor-pointer rounded-md bg-[var(--accent-missable)] px-2.5 text-xs font-semibold text-white hover:brightness-110"
                           >
                             Confirm Delete
                           </button>
@@ -371,46 +439,64 @@ export function ProfileSwitcher({ open, onClose }: ProfileSwitcherProps) {
                       <div className="flex flex-wrap items-center gap-1.5 pt-1">
                         <button
                           type="button"
+                          disabled={isFullyLocked}
                           onClick={(e) => {
                             e.stopPropagation();
                             startEditing(profile.id);
                           }}
-                          className="launcher-control inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-chrome)] hover:text-[var(--text-primary)]"
+                          title={isFullyLocked ? 'Unlock profile to rename/edit' : 'Rename or edit profile'}
+                          className="launcher-control inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-chrome)] hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           <Pencil className="h-3 w-3" />
                           Rename
                         </button>
                         <button
                           type="button"
+                          disabled={isFullyLocked}
                           onClick={(e) => {
                             e.stopPropagation();
                             duplicateProfile(profile.id);
                           }}
-                          className="launcher-control inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-chrome)] hover:text-[var(--text-primary)]"
+                          title={
+                            isFullyLocked
+                              ? 'Unlock profile to duplicate'
+                              : 'Create an unlocked duplicate of this run'
+                          }
+                          className="launcher-control inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-chrome)] hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           <Copy className="h-3 w-3" />
                           Duplicate
                         </button>
                         <button
                           type="button"
+                          disabled={isProtectedOrLocked}
                           onClick={(e) => {
                             e.stopPropagation();
                             setConfirmAction({ type: 'reset', profileId: profile.id });
                           }}
-                          className="launcher-control inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 text-xs text-[var(--text-secondary)] hover:border-[var(--pill-diary-border)] hover:text-[var(--pill-diary-text)]"
+                          title={
+                            isProtectedOrLocked
+                              ? 'Unlock profile to reset progress'
+                              : 'Reset profile progress'
+                          }
+                          className="launcher-control inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 text-xs text-[var(--text-secondary)] hover:border-[var(--pill-diary-border)] hover:text-[var(--pill-diary-text)] disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           <RotateCcw className="h-3 w-3" />
                           Reset
                         </button>
                         <button
                           type="button"
-                          disabled={!canDelete}
+                          disabled={isProtectedOrLocked}
                           onClick={(e) => {
                             e.stopPropagation();
                             setConfirmAction({ type: 'delete', profileId: profile.id });
                           }}
-                          title={canDelete ? 'Delete profile' : 'At least one profile must exist'}
-                          className="launcher-control inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 text-xs text-[var(--text-secondary)] hover:border-[var(--pill-missable-border)] hover:text-[var(--pill-missable-text)] disabled:cursor-not-allowed disabled:opacity-40"
+                          title={
+                            isProtectedOrLocked
+                              ? 'Unlock profile to delete'
+                              : 'Delete profile'
+                          }
+                          className="launcher-control inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 text-xs text-[var(--text-secondary)] hover:border-[var(--pill-missable-border)] hover:text-[var(--pill-missable-text)] disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           <Trash2 className="h-3 w-3" />
                           Delete
@@ -432,9 +518,9 @@ export function ProfileSwitcher({ open, onClose }: ProfileSwitcherProps) {
               <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--accent-nixie)]">
                 New Playthrough Profile
               </h3>
-              <div className="grid gap-3 sm:grid-cols-2">
-                <label className="space-y-1 text-xs">
-                  <span className="font-medium text-[var(--text-secondary)]">Name</span>
+              <div className="grid items-start gap-3 sm:grid-cols-2">
+                <label className="flex flex-col gap-1.5 text-xs">
+                  <span className="font-medium leading-4 text-[var(--text-secondary)]">Name</span>
                   <input
                     type="text"
                     value={newName}
@@ -442,45 +528,42 @@ export function ProfileSwitcher({ open, onClose }: ProfileSwitcherProps) {
                     placeholder="e.g. Run 2 — Full Stealth NG+"
                     required
                     autoFocus
-                    className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-chrome)] px-3 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-nixie)] focus:outline-none"
+                    className="input-glow-hover h-10 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-chrome)] px-3 text-xs leading-none text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
                   />
                 </label>
-                <label className="space-y-1 text-xs">
-                  <span className="font-medium text-[var(--text-secondary)]">Difficulty</span>
-                  <select
+                <div className="flex flex-col gap-1.5 text-xs">
+                  <span className="font-medium leading-4 text-[var(--text-secondary)]">
+                    Difficulty
+                  </span>
+                  <DifficultySelect
                     value={newDifficulty}
-                    onChange={(e) => setNewDifficulty(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-chrome)] px-3 text-xs text-[var(--text-primary)] focus:border-[var(--accent-nixie)] focus:outline-none"
-                  >
-                    {DIFFICULTY_OPTIONS.map((d) => (
-                      <option key={d} value={d}>
-                        {d}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                    options={DIFFICULTY_OPTIONS}
+                    onChange={setNewDifficulty}
+                    ariaLabel="New profile difficulty"
+                  />
+                </div>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-[var(--text-secondary)]">
+                <label className="group inline-flex cursor-pointer items-center gap-2 text-xs text-[var(--text-secondary)]">
                   <input
                     type="checkbox"
                     checked={newNgPlus}
                     onChange={(e) => setNewNgPlus(e.target.checked)}
                     className="h-4 w-4 accent-[var(--accent-nixie)]"
                   />
-                  New Game+ playthrough
+                  <span className="interactive-label-hover">New Game+ playthrough</span>
                 </label>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setShowCreateForm(false)}
-                    className="launcher-control h-8 rounded-lg border border-[var(--border-hairline)] px-3 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    className="launcher-control h-8 cursor-pointer rounded-lg border border-[var(--border-hairline)] px-3 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="launcher-control h-8 rounded-lg bg-[var(--accent-nixie)] px-3.5 text-xs font-semibold text-[#0E0F12] hover:brightness-110"
+                    className="launcher-control h-8 cursor-pointer rounded-lg bg-[var(--accent-nixie)] px-3 text-xs font-semibold text-[#0E0F12] hover:brightness-110"
                   >
                     Create Profile
                   </button>
@@ -491,26 +574,130 @@ export function ProfileSwitcher({ open, onClose }: ProfileSwitcherProps) {
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between border-t border-[var(--border-hairline)] bg-[var(--bg-sidebar)] px-6 py-3.5">
-          <span className="font-mono text-xs text-[var(--text-muted)]">
-            {profileList.length} {profileList.length === 1 ? 'profile' : 'profiles'} saved locally
-          </span>
+        <div className="flex items-center justify-between gap-3 border-t border-[var(--border-hairline)] bg-[var(--bg-sidebar)] px-6 py-3.5">
+          <button
+            type="button"
+            onClick={() => {
+              setEditingId(null);
+              setConfirmAction(null);
+              setShowCreateForm(true);
+            }}
+            className="launcher-control inline-flex min-h-[38px] cursor-pointer items-center gap-2 rounded-lg border border-[var(--pill-diary-border)] bg-[var(--pill-diary-bg)] px-4 text-xs font-semibold text-[var(--pill-diary-text)] hover:bg-[var(--accent-nixie)] hover:text-[#0E0F12]"
+          >
+            <Plus className="h-3.5 w-3.5" strokeWidth={2.5} />
+            New Playthrough
+          </button>
 
-          {!showCreateForm && (
-            <button
-              type="button"
-              onClick={() => {
-                setEditingId(null);
-                setConfirmAction(null);
-                setShowCreateForm(true);
-              }}
-              className="launcher-control inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[var(--accent-nixie)] px-4 text-xs font-semibold text-[#0E0F12] hover:brightness-110"
-            >
-              <Plus className="h-4 w-4" strokeWidth={2.25} />
-              New Playthrough
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={onClose}
+            className="launcher-control min-h-[38px] cursor-pointer rounded-lg border border-[var(--border-hairline)] px-4 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
+          >
+            Done
+          </button>
         </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Non-dismissible fresh profile onboarding modal shown on first run,
+ * after Reset All Aurora Data, or after deleting the final remaining profile.
+ */
+export function OnboardingProfileModal({ open }: { open: boolean }) {
+  const createProfile = useProgressStore((s) => s.createProfile);
+  const [name, setName] = useState('');
+  const [difficulty, setDifficulty] = useState<string>('Ranger Hardcore');
+  const [isNgPlus, setIsNgPlus] = useState(false);
+
+  if (!open) return null;
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = name.trim();
+    if (!trimmed) return;
+    createProfile({
+      name: trimmed,
+      difficulty,
+      isNewGamePlus: isNgPlus,
+    });
+    setName('');
+    setDifficulty('Ranger Hardcore');
+    setIsNgPlus(false);
+  };
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="New Playthrough Profile"
+      className="launcher-modal-backdrop fixed inset-0 z-[55] flex items-center justify-center p-4"
+    >
+      <div className="launcher-modal-panel w-full max-w-lg overflow-hidden p-6">
+        <div className="mb-5 flex items-center gap-3">
+          <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--pill-diary-border)] bg-[var(--pill-diary-bg)] text-[var(--accent-nixie)]">
+            <UserRound className="h-5 w-5" strokeWidth={2} />
+          </span>
+          <div>
+            <h2 className="text-sm font-bold uppercase tracking-[0.1em] text-[var(--accent-nixie)]">
+              NEW PLAYTHROUGH PROFILE
+            </h2>
+            <p className="text-xs text-[var(--text-secondary)]">
+              Create your first Spartan playthrough dossier to begin tracking obtainables &amp; maps.
+            </p>
+          </div>
+        </div>
+
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-4 rounded-xl border border-[var(--pill-diary-border)] bg-[var(--bg-sidebar)] p-4"
+        >
+          <div className="grid items-start gap-3 sm:grid-cols-2">
+            <label className="flex flex-col gap-1.5 text-xs">
+              <span className="font-medium leading-4 text-[var(--text-secondary)]">Name</span>
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="e.g. Run 1 — Ranger Hardcore"
+                required
+                autoFocus
+                className="input-glow-hover h-10 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-chrome)] px-3 text-xs leading-none text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
+              />
+            </label>
+            <div className="flex flex-col gap-1.5 text-xs">
+              <span className="font-medium leading-4 text-[var(--text-secondary)]">
+                Difficulty
+              </span>
+              <DifficultySelect
+                value={difficulty}
+                options={DIFFICULTY_OPTIONS}
+                onChange={setDifficulty}
+                ariaLabel="Initial profile difficulty"
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <label className="group inline-flex cursor-pointer items-center gap-2 text-xs text-[var(--text-secondary)]">
+              <input
+                type="checkbox"
+                checked={isNgPlus}
+                onChange={(e) => setIsNgPlus(e.target.checked)}
+                className="h-4 w-4 accent-[var(--accent-nixie)]"
+              />
+              <span className="interactive-label-hover">New Game+ playthrough</span>
+            </label>
+
+            <button
+              type="submit"
+              className="launcher-control h-9 cursor-pointer rounded-lg bg-[var(--accent-nixie)] px-4 text-xs font-semibold text-[#0E0F12] hover:brightness-110"
+            >
+              Create Profile
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   );
