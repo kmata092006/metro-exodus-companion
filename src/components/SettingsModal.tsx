@@ -215,10 +215,10 @@ export function SettingsModal({
       <div
         data-flashlight-modal="true"
         onClick={(e) => e.stopPropagation()}
-        className="launcher-modal-panel flex max-h-[86vh] w-full max-w-3xl flex-col overflow-hidden"
+        className="launcher-modal-panel flex h-[min(85vh,720px)] w-[min(92vw,960px)] flex-col overflow-hidden"
       >
         {/* Header */}
-        <div className="flex items-center justify-between gap-4 border-b border-[var(--border-hairline)] px-6 py-4">
+        <div className="flex shrink-0 items-center justify-between gap-4 border-b border-[var(--border-hairline)] px-6 py-4">
           <div className="flex items-center gap-3">
             <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--pill-diary-border)] bg-[var(--pill-diary-bg)] text-[var(--accent-nixie)]">
               <Settings className="h-4 w-4" strokeWidth={2} />
@@ -308,6 +308,27 @@ export function SettingsModal({
                       </span>
                     </span>
                   </label>
+
+                  <div className="border-t border-[var(--border-hairline)] pt-3">
+                    <label className="group flex cursor-pointer items-start gap-3">
+                      <input
+                        type="checkbox"
+                        checked={appSettings.preserveFilters}
+                        onChange={(e) =>
+                          updateAppSettings({ preserveFilters: e.target.checked })
+                        }
+                        className="mt-0.5 h-4 w-4 rounded accent-[var(--accent-nixie)]"
+                      />
+                      <span className="space-y-0.5">
+                        <span className="interactive-label-hover block text-xs font-semibold text-[var(--text-primary)]">
+                          Preserve selected filters
+                        </span>
+                        <span className="block text-[0.6875rem] leading-relaxed text-[var(--text-muted)]">
+                          Remember the last selected filters for Obtainables and Map pins across app restarts and map switches. When disabled, Obtainables and Map pins reset to show all items on launch and when switching maps.
+                        </span>
+                      </span>
+                    </label>
+                  </div>
 
                   <div className="border-t border-[var(--border-hairline)] pt-3">
                     <label
@@ -767,7 +788,7 @@ export function SettingsModal({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between gap-3 border-t border-[var(--border-hairline)] bg-[var(--bg-sidebar)] px-6 py-3">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-t border-[var(--border-hairline)] bg-[var(--bg-sidebar)] px-6 py-3">
           <span className="font-mono text-[0.6875rem] text-[var(--text-muted)]">
             {returnToBackup ? 'Returning to Portable Save Backups on close' : 'All changes auto-save locally'}
           </span>

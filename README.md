@@ -81,7 +81,7 @@
 
 ## 📥 Download & Installation
 
-1. Visit the [**Latest Release**](https://github.com/kmata092006/metro-exodus-companion/releases/latest) page and download **`Aurora Field Dossier_1.1.0_x64-setup.exe`**.
+1. Visit the [**Latest Release**](https://github.com/kmata092006/metro-exodus-companion/releases/latest) page and download **`Aurora Field Dossier_1.1.1_x64-setup.exe`**.
 2. Run the Windows NSIS Setup Wizard:
    - Choose **Current User** or **All Users**.
    - Click **Browse...** to install into any custom directory.
@@ -174,7 +174,7 @@ npm run tauri build
 ```
 
 The compiled installer is output to:
-`src-tauri\target\release\bundle\nsis\Aurora Field Dossier_1.1.0_x64-setup.exe`
+`src-tauri\target\release\bundle\nsis\Aurora Field Dossier_1.1.1_x64-setup.exe`
 
 ---
 

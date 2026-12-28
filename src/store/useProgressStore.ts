@@ -12,6 +12,7 @@ import { progressJsonStorage, STORAGE_KEY } from '../services/storageService';
 import type {
   AppSettings,
   ExportPrefs,
+  ObtainablesSavedFilters,
   PlaythroughProfile,
   ProfileLockState,
   UserProgressSave,
@@ -45,6 +46,32 @@ export interface CreateProfileInput {
   isNewGamePlus?: boolean;
 }
 
+export function createDefaultObtainablesFilters(): ObtainablesSavedFilters {
+  return {
+    all: {
+      groupFilter: 'all',
+      collectibleTypeFilter: 'all',
+      gearTypeFilter: 'all',
+      weaponFilter: 'all',
+      chapterFilter: 'all',
+      statusFilter: 'all',
+      searchQuery: '',
+    },
+    collectibles: {
+      statusFilter: 'all',
+      chapterFilter: 'all',
+      typeFilter: 'all',
+      searchQuery: '',
+    },
+    gearMods: {
+      statusFilter: 'all',
+      typeFilter: 'all',
+      chapterFilter: 'all',
+      searchQuery: '',
+    },
+  };
+}
+
 function createInitialSave(): UserProgressSave {
   const now = new Date().toISOString();
   return {
@@ -57,6 +84,7 @@ function createInitialSave(): UserProgressSave {
     achievementNotes: {},
     exportPrefs: { ...DEFAULT_EXPORT_PREFS },
     appSettings: { ...DEFAULT_APP_SETTINGS },
+    obtainablesFilters: createDefaultObtainablesFilters(),
     mapPrefs: {
       activeMapId: 'the-volga',
       hideCompletedPins: false,
@@ -92,6 +120,7 @@ const toastTimers = new Map<string, ReturnType<typeof setTimeout>>();
 
 export interface ProgressStoreState extends UserProgressSave {
   appSettings: AppSettings;
+  obtainablesFilters: ObtainablesSavedFilters;
   // Ephemeral UI navigation & feedback state
   activeTab: ActiveTab;
   obtainablesSubtab: ObtainablesSubtab;
@@ -137,6 +166,10 @@ export interface ProgressStoreState extends UserProgressSave {
   // Settings / Export preferences / Danger Zone
   updateExportPrefs: (patch: Partial<ExportPrefs>) => void;
   updateAppSettings: (patch: Partial<AppSettings>) => void;
+  updateObtainablesFilters: <K extends keyof ObtainablesSavedFilters>(
+    scope: K,
+    patch: Partial<ObtainablesSavedFilters[K]>,
+  ) => void;
   resetAllData: () => void;
 
   // Map preferences & cross-tab navigation
@@ -174,6 +207,7 @@ export const useProgressStore = create<ProgressStoreState>()(
       achievementLastManualProgress: {},
       achievementNotes: {},
       appSettings: { ...DEFAULT_APP_SETTINGS },
+      obtainablesFilters: createDefaultObtainablesFilters(),
 
       activeTab: 'home',
       obtainablesSubtab: 'all',
@@ -770,19 +804,50 @@ export const useProgressStore = create<ProgressStoreState>()(
           ...state.appSettings,
           ...patch,
         };
-        const nextMapPrefs =
+        const defaultMode = nextSettings.defaultObtainedPinsMode ?? 'dim';
+        let nextMapPrefs =
           patch.defaultObtainedPinsMode !== undefined
             ? {
                 ...state.mapPrefs,
-                obtainedPinsMode: patch.defaultObtainedPinsMode,
-                hideCompletedPins: patch.defaultObtainedPinsMode === 'hide',
+                obtainedPinsMode: defaultMode,
+                hideCompletedPins: defaultMode === 'hide',
               }
             : state.mapPrefs;
+        if (patch.preserveFilters === false) {
+          nextMapPrefs = {
+            ...nextMapPrefs,
+            visibleItemCategories: [...ALL_ITEM_CATEGORIES],
+            obtainedPinsMode: defaultMode,
+            hideCompletedPins: defaultMode === 'hide',
+            showPois: true,
+            visiblePoiCategories: [...ALL_POI_CATEGORIES],
+          };
+        }
         set({
           updatedAt: now,
           lastSavedAt: now,
           appSettings: nextSettings,
           mapPrefs: nextMapPrefs,
+          ...(patch.preserveFilters === false
+            ? { obtainablesFilters: createDefaultObtainablesFilters() }
+            : {}),
+        });
+      },
+
+      updateObtainablesFilters: (scope, patch) => {
+        const state = get();
+        if (!state.appSettings.preserveFilters) return;
+        const now = new Date().toISOString();
+        set({
+          updatedAt: now,
+          lastSavedAt: now,
+          obtainablesFilters: {
+            ...state.obtainablesFilters,
+            [scope]: {
+              ...state.obtainablesFilters[scope],
+              ...patch,
+            },
+          },
         });
       },
 
@@ -791,6 +856,7 @@ export const useProgressStore = create<ProgressStoreState>()(
         set({
           ...fresh,
           appSettings: { ...DEFAULT_APP_SETTINGS },
+          obtainablesFilters: createDefaultObtainablesFilters(),
           activeTab: 'home',
           obtainablesSubtab: 'all',
           pendingObtainablesChapter: null,
@@ -807,14 +873,30 @@ export const useProgressStore = create<ProgressStoreState>()(
       updateMapPrefs: (patch) => {
         const state = get();
         const now = new Date().toISOString();
-        const nextMapPrefs = {
-          ...state.mapPrefs,
-          ...patch,
-        };
-        if (patch.obtainedPinsMode !== undefined) {
-          nextMapPrefs.hideCompletedPins = patch.obtainedPinsMode === 'hide';
-        } else if (patch.hideCompletedPins !== undefined) {
-          nextMapPrefs.obtainedPinsMode = patch.hideCompletedPins ? 'hide' : 'dim';
+        const isSwitchingMap =
+          patch.activeMapId !== undefined && patch.activeMapId !== state.mapPrefs.activeMapId;
+        const shouldResetOnSwitch = isSwitchingMap && !state.appSettings.preserveFilters;
+        const defaultMode = state.appSettings.defaultObtainedPinsMode ?? 'dim';
+        const nextMapPrefs = shouldResetOnSwitch
+          ? {
+              ...state.mapPrefs,
+              activeMapId: patch.activeMapId!,
+              visibleItemCategories: [...ALL_ITEM_CATEGORIES],
+              obtainedPinsMode: defaultMode,
+              hideCompletedPins: defaultMode === 'hide',
+              showPois: true,
+              visiblePoiCategories: [...ALL_POI_CATEGORIES],
+            }
+          : {
+              ...state.mapPrefs,
+              ...patch,
+            };
+        if (!shouldResetOnSwitch) {
+          if (patch.obtainedPinsMode !== undefined) {
+            nextMapPrefs.hideCompletedPins = patch.obtainedPinsMode === 'hide';
+          } else if (patch.hideCompletedPins !== undefined) {
+            nextMapPrefs.obtainedPinsMode = patch.hideCompletedPins ? 'hide' : 'dim';
+          }
         }
         set({
           updatedAt: now,
@@ -892,32 +974,58 @@ export const useProgressStore = create<ProgressStoreState>()(
       focusMapPin: (mapId, pinId) => {
         const state = get();
         const now = new Date().toISOString();
+        const shouldResetOnSwitch =
+          mapId !== state.mapPrefs.activeMapId && !state.appSettings.preserveFilters;
+        const defaultMode = state.appSettings.defaultObtainedPinsMode ?? 'dim';
         set({
           activeTab: 'map',
           mapFocusTarget: { mapId, pinId },
           updatedAt: now,
           lastSavedAt: now,
           appSettings: { ...state.appSettings, lastActiveTab: 'map' },
-          mapPrefs: {
-            ...state.mapPrefs,
-            activeMapId: mapId,
-          },
+          mapPrefs: shouldResetOnSwitch
+            ? {
+                ...state.mapPrefs,
+                activeMapId: mapId,
+                visibleItemCategories: [...ALL_ITEM_CATEGORIES],
+                obtainedPinsMode: defaultMode,
+                hideCompletedPins: defaultMode === 'hide',
+                showPois: true,
+                visiblePoiCategories: [...ALL_POI_CATEGORIES],
+              }
+            : {
+                ...state.mapPrefs,
+                activeMapId: mapId,
+              },
         });
       },
 
       jumpToRegionMap: (mapId) => {
         const state = get();
         const now = new Date().toISOString();
+        const shouldResetOnSwitch =
+          mapId !== state.mapPrefs.activeMapId && !state.appSettings.preserveFilters;
+        const defaultMode = state.appSettings.defaultObtainedPinsMode ?? 'dim';
         set({
           activeTab: 'map',
           mapFocusTarget: null,
           updatedAt: now,
           lastSavedAt: now,
           appSettings: { ...state.appSettings, lastActiveTab: 'map' },
-          mapPrefs: {
-            ...state.mapPrefs,
-            activeMapId: mapId,
-          },
+          mapPrefs: shouldResetOnSwitch
+            ? {
+                ...state.mapPrefs,
+                activeMapId: mapId,
+                visibleItemCategories: [...ALL_ITEM_CATEGORIES],
+                obtainedPinsMode: defaultMode,
+                hideCompletedPins: defaultMode === 'hide',
+                showPois: true,
+                visiblePoiCategories: [...ALL_POI_CATEGORIES],
+              }
+            : {
+                ...state.mapPrefs,
+                activeMapId: mapId,
+              },
         });
       },
 
@@ -939,7 +1047,15 @@ export const useProgressStore = create<ProgressStoreState>()(
           achievementNotes: save.achievementNotes ?? {},
           exportPrefs: save.exportPrefs ?? { ...DEFAULT_EXPORT_PREFS },
           appSettings: nextAppSettings,
-          mapPrefs: save.mapPrefs,
+          obtainablesFilters: nextAppSettings.preserveFilters
+            ? (save.obtainablesFilters ?? createDefaultObtainablesFilters())
+            : createDefaultObtainablesFilters(),
+          mapPrefs: nextAppSettings.preserveFilters
+            ? save.mapPrefs
+            : {
+                ...save.mapPrefs,
+                visibleItemCategories: [...ALL_ITEM_CATEGORIES],
+              },
           mapFocusTarget: null,
         });
         const activeName = save.profiles[save.activeProfileId]?.name ?? 'No Profile';
@@ -961,6 +1077,9 @@ export const useProgressStore = create<ProgressStoreState>()(
           achievementNotes: state.achievementNotes,
           exportPrefs: state.exportPrefs,
           appSettings: state.appSettings,
+          obtainablesFilters: state.appSettings.preserveFilters
+            ? state.obtainablesFilters
+            : undefined,
           mapPrefs: state.mapPrefs,
         };
       },
@@ -1002,6 +1121,9 @@ export const useProgressStore = create<ProgressStoreState>()(
         achievementNotes: state.achievementNotes,
         exportPrefs: state.exportPrefs,
         appSettings: state.appSettings,
+        obtainablesFilters: state.appSettings.preserveFilters
+          ? state.obtainablesFilters
+          : undefined,
         mapPrefs: state.mapPrefs,
       }),
       merge: (persistedState, currentState) => {
@@ -1040,12 +1162,38 @@ export const useProgressStore = create<ProgressStoreState>()(
 
         const existingVisible =
           persisted.mapPrefs?.visibleItemCategories ?? currentState.mapPrefs.visibleItemCategories;
-        const mergedVisible = Array.from(
-          new Set([...existingVisible, 'night_hunter_stash', 'base_weapon']),
-        ) as UserProgressSave['mapPrefs']['visibleItemCategories'];
+        const mergedVisible = mergedAppSettings.preserveFilters
+          ? (Array.from(
+              new Set([...existingVisible, 'night_hunter_stash', 'base_weapon']),
+            ) as UserProgressSave['mapPrefs']['visibleItemCategories'])
+          : [...ALL_ITEM_CATEGORIES];
+
+        const defaultFilters = createDefaultObtainablesFilters();
+        const restoredObtainablesFilters: ObtainablesSavedFilters =
+          mergedAppSettings.preserveFilters && persisted.obtainablesFilters
+            ? {
+                all: { ...defaultFilters.all, ...persisted.obtainablesFilters.all },
+                collectibles: {
+                  ...defaultFilters.collectibles,
+                  ...persisted.obtainablesFilters.collectibles,
+                },
+                gearMods: {
+                  ...defaultFilters.gearMods,
+                  ...persisted.obtainablesFilters.gearMods,
+                },
+              }
+            : defaultFilters;
 
         const defaultMode = mergedAppSettings.defaultObtainedPinsMode ?? 'dim';
-        const normalizedShowPois = persisted.mapPrefs?.showPois ?? true;
+        const effectiveObtainedPinsMode = mergedAppSettings.preserveFilters
+          ? (persisted.mapPrefs?.obtainedPinsMode ?? defaultMode)
+          : defaultMode;
+        const normalizedShowPois = mergedAppSettings.preserveFilters
+          ? (persisted.mapPrefs?.showPois ?? true)
+          : true;
+        const restoredPoiCategories = mergedAppSettings.preserveFilters
+          ? (persisted.mapPrefs?.visiblePoiCategories ?? [...ALL_POI_CATEGORIES])
+          : [...ALL_POI_CATEGORIES];
 
         const restoredTab: ActiveTab =
           mergedAppSettings.preserveOpenedTab && mergedAppSettings.lastActiveTab
@@ -1071,6 +1219,7 @@ export const useProgressStore = create<ProgressStoreState>()(
           achievementProgress: persisted.achievementProgress ?? {},
           achievementNotes: persisted.achievementNotes ?? {},
           appSettings: mergedAppSettings,
+          obtainablesFilters: restoredObtainablesFilters,
           activeTab: restoredTab,
           obtainablesSubtab: restoredSubtab,
           exportPrefs: {
@@ -1080,10 +1229,11 @@ export const useProgressStore = create<ProgressStoreState>()(
           mapPrefs: {
             ...currentState.mapPrefs,
             ...(persisted.mapPrefs ?? {}),
-            obtainedPinsMode: defaultMode,
-            hideCompletedPins: defaultMode === 'hide',
+            obtainedPinsMode: effectiveObtainedPinsMode,
+            hideCompletedPins: effectiveObtainedPinsMode === 'hide',
             showPois: normalizedShowPois,
             visibleItemCategories: mergedVisible,
+            visiblePoiCategories: restoredPoiCategories,
           },
         };
       },

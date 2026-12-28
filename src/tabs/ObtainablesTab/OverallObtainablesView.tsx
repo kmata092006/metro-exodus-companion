@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ClipboardCheck, Copy, RotateCcw, Search, X } from 'lucide-react';
 import { NixieProgressBar } from '../../components/NixieProgressBar';
 import { CHAPTERS, ITEMS } from '../../data';
@@ -52,16 +52,55 @@ export function OverallObtainablesView() {
   const activeProfile = profiles[activeProfileId];
   const obtainedItems = activeProfile?.obtainedItems ?? {};
   const itemNotes = activeProfile?.itemNotes ?? {};
+  const preserveFilters = useProgressStore((s) => s.appSettings.preserveFilters);
+  const updateObtainablesFilters = useProgressStore((s) => s.updateObtainablesFilters);
+  const initialFilters = useRef(useProgressStore.getState().obtainablesFilters.all);
 
   // Strictly local state: All | Collectibles | Gear & Mods filters IN PLACE (never switches subtabs).
-  const [groupFilter, setGroupFilter] = useState<GroupFilter>('all');
-  const [collectibleTypeFilter, setCollectibleTypeFilter] = useState<'all' | ItemCategory>('all');
-  const [gearTypeFilter, setGearTypeFilter] = useState<GearTypeFilter>('all');
-  const [weaponFilter, setWeaponFilter] = useState<string>('all');
-  const [chapterFilter, setChapterFilter] = useState<string>('all');
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [groupFilter, setGroupFilter] = useState<GroupFilter>(
+    initialFilters.current.groupFilter,
+  );
+  const [collectibleTypeFilter, setCollectibleTypeFilter] = useState<'all' | ItemCategory>(
+    initialFilters.current.collectibleTypeFilter,
+  );
+  const [gearTypeFilter, setGearTypeFilter] = useState<GearTypeFilter>(
+    initialFilters.current.gearTypeFilter,
+  );
+  const [weaponFilter, setWeaponFilter] = useState<string>(initialFilters.current.weaponFilter);
+  const [chapterFilter, setChapterFilter] = useState<string>(initialFilters.current.chapterFilter);
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>(
+    initialFilters.current.statusFilter,
+  );
+  const [searchQuery, setSearchQuery] = useState(initialFilters.current.searchQuery);
   const [resetModalOpen, setResetModalOpen] = useState(false);
+
+  const didMountFiltersRef = useRef(false);
+  useEffect(() => {
+    if (!didMountFiltersRef.current) {
+      didMountFiltersRef.current = true;
+      return;
+    }
+    if (!preserveFilters) return;
+    updateObtainablesFilters('all', {
+      groupFilter,
+      collectibleTypeFilter,
+      gearTypeFilter,
+      weaponFilter,
+      chapterFilter,
+      statusFilter,
+      searchQuery,
+    });
+  }, [
+    preserveFilters,
+    groupFilter,
+    collectibleTypeFilter,
+    gearTypeFilter,
+    weaponFilter,
+    chapterFilter,
+    statusFilter,
+    searchQuery,
+    updateObtainablesFilters,
+  ]);
 
   useEffect(() => {
     if (!pendingObtainablesChapter && pendingObtainablesSearch === null) return;

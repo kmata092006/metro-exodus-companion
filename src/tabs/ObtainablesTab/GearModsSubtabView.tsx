@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Copy, RotateCcw, Search, Wrench, X } from 'lucide-react';
 import { NixieProgressBar } from '../../components/NixieProgressBar';
 import { CHAPTERS, ITEMS } from '../../data';
@@ -29,12 +29,39 @@ export function GearModsSubtabView() {
   const activeProfile = profiles[activeProfileId];
   const obtainedItems = activeProfile?.obtainedItems ?? {};
   const itemNotes = activeProfile?.itemNotes ?? {};
+  const preserveFilters = useProgressStore((s) => s.appSettings.preserveFilters);
+  const updateObtainablesFilters = useProgressStore((s) => s.updateObtainablesFilters);
+  const initialFilters = useRef(useProgressStore.getState().obtainablesFilters.gearMods);
 
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
-  const [typeFilter, setTypeFilter] = useState<GearTypeFilter>('all');
-  const [chapterFilter, setChapterFilter] = useState<string>('all');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>(
+    initialFilters.current.statusFilter,
+  );
+  const [typeFilter, setTypeFilter] = useState<GearTypeFilter>(initialFilters.current.typeFilter);
+  const [chapterFilter, setChapterFilter] = useState<string>(initialFilters.current.chapterFilter);
+  const [searchQuery, setSearchQuery] = useState(initialFilters.current.searchQuery);
   const [resetModalOpen, setResetModalOpen] = useState(false);
+
+  const didMountFiltersRef = useRef(false);
+  useEffect(() => {
+    if (!didMountFiltersRef.current) {
+      didMountFiltersRef.current = true;
+      return;
+    }
+    if (!preserveFilters) return;
+    updateObtainablesFilters('gearMods', {
+      statusFilter,
+      typeFilter,
+      chapterFilter,
+      searchQuery,
+    });
+  }, [
+    preserveFilters,
+    statusFilter,
+    typeFilter,
+    chapterFilter,
+    searchQuery,
+    updateObtainablesFilters,
+  ]);
 
   const gearItems = useMemo(
     () => ITEMS.filter((it) => it.checklistGroup === 'gear-mods'),

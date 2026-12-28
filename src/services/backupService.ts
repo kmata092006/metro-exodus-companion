@@ -25,12 +25,13 @@ export const DEFAULT_EXPORT_PREFS: ExportPrefs = {
 
 export const DEFAULT_APP_SETTINGS: AppSettings = {
   preserveOpenedTab: false,
-  clockFormat: '24h',
+  preserveFilters: true,
+  clockFormat: '12h',
   reduceMotion: 'full',
   defaultMaskHidden: true,
   defaultObtainedPinsMode: 'dim',
   profileSortOrder: 'created',
-  flashlightMode: 'home',
+  flashlightMode: 'all',
   flashlightIncludeModals: true,
 };
 
@@ -396,6 +397,9 @@ export function validateProgressBackup(rawText: string): BackupValidationResult 
     if (as.preserveOpenedTab !== undefined && typeof as.preserveOpenedTab !== 'boolean') {
       return { ok: false, error: 'Invalid "appSettings.preserveOpenedTab".' };
     }
+    if (as.preserveFilters !== undefined && typeof as.preserveFilters !== 'boolean') {
+      return { ok: false, error: 'Invalid "appSettings.preserveFilters".' };
+    }
     if (as.clockFormat !== undefined && as.clockFormat !== '24h' && as.clockFormat !== '12h') {
       return { ok: false, error: 'Invalid "appSettings.clockFormat".' };
     }
@@ -444,6 +448,7 @@ export function validateProgressBackup(rawText: string): BackupValidationResult 
       return { ok: false, error: 'Invalid "appSettings.flashlightMode".' };
     }
     if (as.preserveOpenedTab !== undefined) validatedAppSettings.preserveOpenedTab = as.preserveOpenedTab;
+    if (as.preserveFilters !== undefined) validatedAppSettings.preserveFilters = as.preserveFilters;
     if (as.clockFormat !== undefined) validatedAppSettings.clockFormat = as.clockFormat as ClockFormat;
     if (as.reduceMotion !== undefined) {
       if (as.reduceMotion === 'system') validatedAppSettings.reduceMotion = 'full';

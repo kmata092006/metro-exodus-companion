@@ -30,8 +30,33 @@ export interface ExportPrefs {
 
 export type ObtainedPinsMode = 'show' | 'dim' | 'hide';
 
+export interface ObtainablesSavedFilters {
+  all: {
+    groupFilter: 'all' | 'collectibles' | 'gear-mods';
+    collectibleTypeFilter: 'all' | ItemCategory;
+    gearTypeFilter: 'all' | 'suit_upgrade' | 'base_weapon' | 'weapon_upgrade';
+    weaponFilter: string;
+    chapterFilter: string;
+    statusFilter: 'all' | 'obtained' | 'remaining';
+    searchQuery: string;
+  };
+  collectibles: {
+    statusFilter: 'all' | 'obtained' | 'remaining';
+    chapterFilter: string;
+    typeFilter: 'all' | ItemCategory;
+    searchQuery: string;
+  };
+  gearMods: {
+    statusFilter: 'all' | 'obtained' | 'remaining';
+    typeFilter: 'all' | 'suit_all' | 'weapon' | 'mod';
+    chapterFilter: string;
+    searchQuery: string;
+  };
+}
+
 export interface AppSettings {
   preserveOpenedTab: boolean;
+  preserveFilters: boolean;
   clockFormat: ClockFormat;
   reduceMotion: ReduceMotionPref;
   defaultMaskHidden: boolean;
@@ -53,6 +78,7 @@ export interface UserProgressSave {
   achievementNotes?: Record<string, string>;
   exportPrefs: ExportPrefs;
   appSettings?: AppSettings;
+  obtainablesFilters?: ObtainablesSavedFilters;
   mapPrefs: {
     activeMapId: string;
     hideCompletedPins: boolean;

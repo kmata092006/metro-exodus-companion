@@ -1,6 +1,6 @@
 [package]
 name = "metro-exodus-companion"
-version = "1.1.0"
+version = "1.1.1"
 description = "Metro Exodus Companion App — Aurora Field Dossier"
 edition = "2021"
 
