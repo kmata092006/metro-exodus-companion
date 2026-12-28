@@ -178,6 +178,17 @@ The compiled installer is output to:
 
 ---
 
+## 🤖 Development & AI Transparency
+
+**Aurora Field Dossier** is an **AI-built, human-directed** project. The source code, directory architecture, documentation, build configuration, and repository setup were all generated through an AI-assisted workflow—while the product vision, UX decisions, visual polish, bug hunting, and hands-on QA testing were human-driven all the way to the packaged `v1.0.0` Windows installer.
+
+- **Product Vision, UX Iteration & QA:** Human-directed
+- **Planning, Architecture & Documentation:** Gemini Pro
+- **Implementation & Build Workflow:** Antigravity IDE
+- **Models Used:** Orchestrator Gemini Neon High, Gemini Hydrogen Medium, and occasionally Claude Sonnet 5.5 Medium
+
+---
+
 <div align="center">
   <sub>Built for Spartans exploring the surface. <em>"If not us, then who?"</em></sub>
 </div>
