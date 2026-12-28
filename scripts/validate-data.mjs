@@ -59,6 +59,21 @@ function fail(msg) {
   errors.push(msg);
 }
 
+function assertValidWebp(absPath, label) {
+  if (!existsSync(absPath)) {
+    fail(`Missing asset file: ${label} (${absPath})`);
+    return;
+  }
+  const buf = readFileSync(absPath);
+  if (
+    buf.length < 12 ||
+    buf.subarray(0, 4).toString('ascii') !== 'RIFF' ||
+    buf.subarray(8, 12).toString('ascii') !== 'WEBP'
+  ) {
+    fail(`Invalid WebP header: ${label} (${absPath})`);
+  }
+}
+
 function assertValidPng(absPath, label) {
   if (!existsSync(absPath)) {
     fail(`Missing asset file: ${label} (${absPath})`);
@@ -118,7 +133,10 @@ for (const f of mapFiles) {
     fail(`Map ${m.id} bounds ${JSON.stringify(m.bounds)} != ${JSON.stringify(expectedBounds)}`);
   }
 
-  assertValidPng(join(PUBLIC_DIR, m.imagePath.replace(/^\//, '')), `map ${m.imagePath}`);
+  if (!m.imagePath.endsWith('.webp')) {
+    fail(`Map ${m.id} imagePath must use .webp: ${m.imagePath}`);
+  }
+  assertValidWebp(join(PUBLIC_DIR, m.imagePath.replace(/^\//, '')), `map ${m.imagePath}`);
 
   const localPoiIds = new Set();
   for (const poi of m.pois) {
@@ -263,7 +281,7 @@ console.log(`Pin Links:    ${mappedItems} mapped, ${unpinnedItems} unpinned/line
 console.log(`Map Pins:     ${totalPins} (${bundledPins} bundled multi-item pins)`);
 console.log(`Map POIs:     ${totalPois} (strictly map-only)`);
 console.log(`Achievements: ${achievements.length} (${baseAch} base, ${dlcAch} dlc)`);
-console.log(`Map PNGs:     ${mapFiles.length} valid local PNGs`);
+console.log(`Map WebPs:    ${mapFiles.length} valid local WebPs`);
 console.log(`Icon PNGs:    ${allIconFiles.length} valid local PNGs`);
 
 console.log('\n--- Per-Map Breakdown ---');

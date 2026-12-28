@@ -369,7 +369,7 @@ const volgaMap = {
   name: 'The Volga',
   segment: 'base',
   bounds: [2048, 2048],
-  imagePath: '/assets/maps/volga.png',
+  imagePath: '/assets/maps/volga.webp',
   pins: volgaPins,
   pois: volgaPois,
 };
@@ -409,7 +409,7 @@ const yamantauMap = {
   name: 'Yamantau',
   segment: 'base',
   bounds: [2048, 2048],
-  imagePath: '/assets/maps/yamantau.png',
+  imagePath: '/assets/maps/yamantau.webp',
   pins: yamantauPins,
   pois: [],
 };
@@ -503,7 +503,7 @@ const caspianMap = {
   name: 'The Caspian',
   segment: 'base',
   bounds: [2048, 2048],
-  imagePath: '/assets/maps/caspian.png',
+  imagePath: '/assets/maps/caspian.webp',
   pins: caspianPins,
   pois: caspianPois,
 };
@@ -591,7 +591,7 @@ const taigaMap = {
   name: 'The Taiga',
   segment: 'base',
   bounds: [2048, 2048],
-  imagePath: '/assets/maps/taiga.png',
+  imagePath: '/assets/maps/taiga.webp',
   pins: taigaPins,
   pois: taigaPois,
 };
@@ -661,7 +661,7 @@ const deadCityMap = {
   name: 'The Dead City',
   segment: 'base',
   bounds: [2048, 2048],
-  imagePath: '/assets/maps/dead-city.png',
+  imagePath: '/assets/maps/dead-city.webp',
   pins: deadCityPins,
   pois: deadCityPois,
 };
@@ -756,7 +756,7 @@ const vladivostokMap = {
   name: "Vladivostok (Sam's Story)",
   segment: 'dlc',
   bounds: [1024, 1024],
-  imagePath: '/assets/maps/vladivostok.png',
+  imagePath: '/assets/maps/vladivostok.webp',
   pins: vladPins,
   pois: vladPois,
 };

@@ -5,8 +5,9 @@
 ## Current Status
 - **Completed & Committed:** Phase 0–7 (all changelogs preserved in `docs/phases/phase-0` through `phase-7-v4`)
 - **Completed & Validated (v1.0.0 + v2–v10 Polish):** Phase 8 ([phase-8-search-audit-packaging.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-search-audit-packaging.md) — `Ctrl+K` Global Command Palette, 100% offline/HCI audit, `.gitignore` `docs/temp/`, companion `resources/` folder, Windows NSIS installer) + v2 ([phase-8-v2-ui-and-bulk-delete.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-v2-ui-and-bulk-delete.md)) + v3 ([phase-8-v3-map-spiderfy-and-flashlight.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-v3-map-spiderfy-and-flashlight.md)) + v4 ([phase-8-v4-continuity-motion-and-modal-drag.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-v4-continuity-motion-and-modal-drag.md)) + v5 ([phase-8-v5-settings-tab-motion-and-selection.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-v5-settings-tab-motion-and-selection.md)) + v6 ([phase-8-v6-profile-lock-line-chart-and-motion.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-v6-profile-lock-line-chart-and-motion.md)) + v7 ([phase-8-v7-hover-polish-and-missable-height.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-v7-hover-polish-and-missable-height.md)) + v8 ([phase-8-v8-instant-crisp-hovers.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-v8-instant-crisp-hovers.md)) + v9 ([phase-8-v9-clean-highlight-hovers.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-v9-clean-highlight-hovers.md)) + v10 Smart-Flipping Difficulty Dropdown & `Full Effects` Hover Perf ([phase-8-v10-dropdown-flip-and-full-effects-perf.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-v10-dropdown-flip-and-full-effects-perf.md))
-- **In Progress (`v1.0.1`):** Achievements Overhaul & Version Bump ([v1.0.1-achievements-overhaul.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/v1.0.1-achievements-overhaul.md) — exact `#01`–`#68` Steam order, 58 Standard + 10 Hidden, 7 inline progress counters, inline personal notes, Obtainables-aligned filters/headers, `v1.0.1` bump, dynamic README badge)
-- **Next:** User confirmation on `v1.0.1` in `tauri dev`, then final `v1.0.1` NSIS installer build (`npm.cmd run tauri build`)
+- **Completed & Validated (`v1.0.1`):** Achievements Overhaul & Version Bump ([v1.0.1-achievements-overhaul.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/v1.0.1-achievements-overhaul.md) — exact `#01`–`#68` Steam order, 58 Standard + 10 Hidden, 7 inline progress counters, inline personal notes, Obtainables-aligned filters/headers, `v1.0.1` bump, dynamic README badge)
+- **Completed & Built (`v1.1.0`):** Custom Dark NSIS Installer & Asset Optimization ([v1.1.0-custom-installer-and-assets.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/v1.1.0-custom-installer-and-assets.md) — custom dark `installer.nsi` preserving Tauri v2 updater compatibility, `sidebar.bmp`/`header.bmp` branding, `DwmSetWindowAttribute` dark title bar, WebP map conversion `-86.1%`, DSEG font pruned to single `5.18 kB` `.woff2`, `10.46 MiB` NSIS installer `-81.3%` vs `v1.0.1`)
+- **Next:** Inspect & test the dark `v1.1.0` NSIS installer visually, then commit & tag `v1.1.0` (planned `v1.2.0`: built-in Tauri auto-updater)
 
 **Standing Rules for All Future Phases:**
 - At the end of every phase, always create/update `docs/phases/phase-<N>-<slug>.md` with a detailed changelog and refresh this `docs/HANDOFF.md` before finishing.
@@ -30,15 +31,16 @@
 | Phase 6 | Achievements Tracker (Global 68 achievements + filter pills) | Done & Committed (v1–v2) |
 | Phase 7 | Final Polish Wishlist (Settings, Onboarding/Locks, Home Upgrades) | Done & Committed (v1–v4) |
 | **Phase 8** | **Global Search Command Palette, Offline/HCI Audit & Windows NSIS Packaging** | **Done (v1–v10)** |
-| **v1.0.1** | **Achievements Steam Catalog Sync, Hybrid Layout, Counters/Notes & Version Bump** | **Done; NSIS rebuild paused awaiting user confirmation** |
+| **v1.0.1** | **Achievements Steam Catalog Sync, Hybrid Layout, Counters/Notes & Version Bump** | **Done** |
+| **v1.1.0** | **Custom Dark NSIS Installer, WebP Map Conversion & DSEG Font Pruning** | **Done & Built (`10.46 MiB`)** |
 
 ## Tech Stack Snapshot
 - **Desktop Shell:** Tauri v2 (Rust + Windows WebView2), frameless dark window (`decorations: false`, `dragDropEnabled: false`, `#0E0F12`), plugins: `@tauri-apps/plugin-dialog` + `@tauri-apps/plugin-fs`
 - **Frontend:** React 19, TypeScript (strict + `resolveJsonModule`), Vite 8, Tailwind CSS v4 (`@tailwindcss/vite`)
 - **State & Persistence:** Zustand v5 (`persist` middleware backed by `localStorage` in `src/services/storageService.ts`), native Windows Save As / remembered folder export & drag-and-drop JSON import (`src/services/backupService.ts`), per-profile `obtainedItems` + `itemNotes`
 - **Map:** Leaflet + React-Leaflet v5 (installed, `src/services/mapCoords.ts` ready; canvas built in Phase 5)
-- **Icons & Fonts:** Lucide React + 20 local wiki PNG icons; offline `@fontsource/inter` & `@fontsource/jetbrains-mono`
-- **Catalogs:** 100% static offline JSON (`14` chapters, **`195` items** = `132` Collectibles + `63` Gear & Mods, `150` mapped pin links, `145` map pins incl. `4` bundled, `81` map-only POIs, `68` achievements, `6` map PNGs, `20` icon PNGs)
+- **Icons & Fonts:** Lucide React + 20 local wiki PNG icons; offline `@fontsource/inter`, `@fontsource/jetbrains-mono`, and single `DSEG7Classic-Regular.woff2` (`5.18 kB`)
+- **Catalogs:** 100% static offline JSON (`14` chapters, **`195` items** = `132` Collectibles + `63` Gear & Mods, `150` mapped pin links, `145` map pins incl. `4` bundled, `81` map-only POIs, `68` achievements, `6` map WebPs, `20` icon PNGs)
 
 ## Windows Environment & Commands
 > **Note:** PowerShell ExecutionPolicy blocks `npm.ps1` / `npx.ps1`. Always use `npm.cmd` and `npx.cmd` in PowerShell.
@@ -58,7 +60,7 @@
 - `docs/` — Blueprint, `project-architecture-v2.md` (active), `project-architecture.md` (superseded v1), `checklists/`, `HANDOFF.md`, and `phases/phase-*.md`
 - `raw-wiki-maps/` — 6 saved Fandom wiki HTML sources (keep untouched)
 - `scripts/` — `extract-wiki-maps.mjs`, `generate-catalogs.mjs`, `validate-data.mjs`
-- `public/assets/` — `maps/` (6 valid PNGs), `icons/` (20 valid PNGs), `guides/` (reserved)
+- `public/assets/` — `maps/` (6 valid WebPs, `7.19 MiB`), `icons/` (20 valid PNGs), `guides/` (reserved)
 - `src/types/` — TypeScript contracts (`catalog.ts`, `map.ts`, `save.ts` incl. `ExportPrefs` & `itemNotes`, `index.ts`)
 - `src/data/` — `chapters.json`, `items.json` (195 aligned items), `achievements.json`, `maps/*.json`, typed barrel `index.ts`
 - `src/services/` — `storageService.ts`, `backupService.ts` (native dialog/fs export + drag-drop validated import), `autostartService.ts` (Tauri autostart wrapper), `mapCoords.ts`, `storefrontSync.ts` (Steam / Epic placeholder interface)
@@ -71,7 +73,7 @@
 - `src/tabs/InteractiveMapTab/` — `index.tsx`, `MapCanvas.tsx`, `MapRegionHeader.tsx`, `MapControlsDrawer.tsx`, `PinPopupContent.tsx`, `PoiPopupContent.tsx`, `mapIcons.ts`
 - `src/tabs/ObtainablesTab/` — `index.tsx`, `OverallObtainablesView.tsx`, `CollectiblesSubtabView.tsx`, `GearModsSubtabView.tsx`, `ObtainableRow.tsx`, `ScopedResetModal.tsx`, `copySummary.ts`
 - `src/styles/theme.css` — Tailwind v4 `@theme`, calm `.dossier-panel` vs. `.dossier-card-interactive`, `.sidebar-subnav`, Nixie-glow & pill tokens
-- `src-tauri/` — Tauri v2 Rust shell, `tauri.conf.json` (`dragDropEnabled: false`), `capabilities/default.json` (`dialog` + scoped `fs`), `dialog`/`fs` plugin registration, generated icons
+- `src-tauri/` — Tauri v2 Rust shell, `tauri.conf.json` (`dragDropEnabled: false`, custom NSIS branding/template), `nsis/` (`installer.nsi`, `sidebar.bmp`, `header.bmp`), `capabilities/default.json` (`dialog` + scoped `fs`), `dialog`/`fs` plugin registration, generated icons
 
 ## Active Caveats & Review Items
 - **Top-Bar Search Hidden Until Phase 7:** `TitleBar.tsx` no longer renders the global search input so it doesn't clash with in-page search bars inside `ObtainablesTab`; redesign deferred to Phase 7.
@@ -84,10 +86,10 @@
 - **Omitted Non-`PoiCategory` Landmarks (5):** `Radiation Zone` & `Krest's Railcar` (Volga), `Saul's Van`, `The False Baron`, & `Anna Meeting Spot` (Caspian) are excluded from `pois[]`.
 - **Map Focus Handoff Tested in Placeholder:** Clicking `"Locate on Map"` on any pinned Obtainable jumps to `activeTab: 'map'` and displays the received target banner inside the Phase 5 placeholder.
 
-## v1.0.0 Release Artifacts & Post-v1.0 Roadmap
-- **Windows NSIS Installer:** `src-tauri/target/release/bundle/nsis/Aurora Field Dossier_1.0.0_x64-setup.exe` (`56.02 MiB`)
-- **Release Executable:** `src-tauri/target/release/metro-exodus-companion.exe` (`64.06 MiB`)
-- **Post-v1.0 Ideas (Optional Future Work):**
+## v1.1.0 Release Artifacts & Post-v1.1 Roadmap
+- **Windows NSIS Installer:** `src-tauri/target/release/bundle/nsis/Aurora Field Dossier_1.1.0_x64-setup.exe` (`10.46 MiB`, down from `56.02 MiB` in `v1.0.1` — `-81.3%`)
+- **Release Executable:** `src-tauri/target/release/metro-exodus-companion.exe` (`18.44 MiB`, down from `64.06 MiB` in `v1.0.0` — `-71.2%`)
+- **Post-v1.1 Ideas (Optional Future Work):**
   - Populate local offline item & map pin screenshot guides under `resources/guides/`.
   - Wire Steamworks / Epic Games Store connectors into `src/services/storefrontSync.ts`.
   - Optional fine-tuning of estimated coordinates on Yamantau, Taiga, Vladivostok, Caspian, and Dead City.

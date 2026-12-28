@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "DSEG7-Classic";
+  src: url("dseg/fonts/DSEG7-Classic/DSEG7Classic-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
 @theme {
   --color-chrome: #0e0f12;
   --color-sidebar: #14161b;

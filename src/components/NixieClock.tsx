@@ -1,4 +1,3 @@
-import 'dseg/css/dseg.css';
 import { useEffect, useState } from 'react';
 import { useProgressStore } from '../store/useProgressStore';
 

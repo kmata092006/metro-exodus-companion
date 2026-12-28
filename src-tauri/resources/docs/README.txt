@@ -1,4 +1,4 @@
-AURORA FIELD DOSSIER — METRO EXODUS COMPANION (v1.0.1)
+AURORA FIELD DOSSIER — METRO EXODUS COMPANION (v1.1.0)
 =======================================================
 
 OVERVIEW
