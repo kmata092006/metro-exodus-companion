@@ -74,10 +74,10 @@ export function ReadinessInsightsCard({
         </div>
 
         <div className="grid gap-4 lg:grid-cols-12">
-          {/* Segment Remaining Summary (Horizontally centered cards, left-aligned inner text) */}
-          <div className="grid gap-3 sm:grid-cols-3 lg:col-span-5">
-            <div className="flex items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-3.5">
-              <div className="inline-flex flex-col text-left">
+          {/* Segment Remaining Summary — 3-col row above on < lg, vertical strips beside Missables on lg+ */}
+          <div className="grid gap-3 sm:grid-cols-3 lg:col-span-4 lg:grid-cols-1">
+            <div className="metric-tile metric-tile--amber flex items-center justify-start rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] px-4 py-3">
+              <div className="flex flex-col text-left">
                 <div className="flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
                   <Layers className="h-3.5 w-3.5 text-[var(--accent-nixie)]" aria-hidden="true" />
                   <span>Base Left</span>
@@ -91,8 +91,8 @@ export function ReadinessInsightsCard({
               </div>
             </div>
 
-            <div className="flex items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-3.5">
-              <div className="inline-flex flex-col text-left">
+            <div className="metric-tile metric-tile--cyan flex items-center justify-start rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] px-4 py-3">
+              <div className="flex flex-col text-left">
                 <div className="flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
                   <Layers className="h-3.5 w-3.5 text-[var(--pill-dlc-text)]" aria-hidden="true" />
                   <span>DLC Left</span>
@@ -106,8 +106,8 @@ export function ReadinessInsightsCard({
               </div>
             </div>
 
-            <div className="flex items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-3.5">
-              <div className="inline-flex flex-col text-left">
+            <div className="metric-tile metric-tile--olive flex items-center justify-start rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] px-4 py-3">
+              <div className="flex flex-col text-left">
                 <div className="flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
                   <StickyNote className="h-3.5 w-3.5 text-[var(--pill-diary-text)]" aria-hidden="true" />
                   <span>Field Notes</span>
@@ -123,7 +123,7 @@ export function ReadinessInsightsCard({
           </div>
 
           {/* Scrollable Missables Watchlist (All remaining missable items) */}
-          <div className="flex flex-col rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-3.5 lg:col-span-7">
+          <div className="flex flex-col rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-3.5 lg:col-span-8">
             <div className="mb-2.5 flex items-center justify-between gap-2">
               <span className="text-xs font-medium text-[var(--text-secondary)]">
                 Missable Items Tracker
@@ -141,27 +141,29 @@ export function ReadinessInsightsCard({
                 </span>
               </div>
             ) : (
-              <ul className="grid max-h-[196px] gap-1.5 overflow-y-auto pr-1 sm:grid-cols-2">
-                {missables.remainingItems.map(({ item, chapterName }) => (
-                  <li key={item.id}>
-                    <button
-                      type="button"
-                      onClick={() => onOpenChapter(item.chapterId)}
-                      className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 py-2 text-left transition-colors hover:border-[var(--pill-missable-border)] hover:bg-[var(--bg-card-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-nixie)]"
-                    >
-                      <span className="min-w-0">
-                        <span className="block truncate text-xs font-medium text-[var(--text-primary)]">
-                          {item.name}
+              <div className="lg:relative lg:min-h-0 lg:flex-1">
+                <ul className="grid max-h-[196px] gap-1.5 overflow-y-auto pr-1 sm:grid-cols-2 lg:absolute lg:inset-0 lg:max-h-none lg:content-start">
+                  {missables.remainingItems.map(({ item, chapterName }) => (
+                    <li key={item.id}>
+                      <button
+                        type="button"
+                        onClick={() => onOpenChapter(item.chapterId)}
+                        className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 py-2 text-left hover:border-[var(--pill-missable-border)] hover:bg-[var(--bg-card-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-nixie)]"
+                      >
+                        <span className="min-w-0">
+                          <span className="block truncate text-xs font-medium text-[var(--text-primary)]">
+                            {item.name}
+                          </span>
+                          <span className="block truncate font-mono text-[0.625rem] text-[var(--text-muted)]">
+                            {chapterName}
+                          </span>
                         </span>
-                        <span className="block truncate font-mono text-[0.625rem] text-[var(--text-muted)]">
-                          {chapterName}
-                        </span>
-                      </span>
-                      <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[var(--pill-missable-text)]" />
-                    </button>
-                  </li>
-                ))}
-              </ul>
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[var(--pill-missable-text)]" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
           </div>
         </div>
@@ -183,7 +185,7 @@ export function ReadinessInsightsCard({
           >
             <div className="flex items-center justify-between">
               <ClipboardList className="h-4 w-4 text-[var(--accent-nixie)]" strokeWidth={2} />
-              <ArrowRight className="h-3.5 w-3.5 text-[var(--text-muted)]" />
+              <ArrowRight className="action-icon-nudge h-3.5 w-3.5 text-[var(--text-muted)]" />
             </div>
             <div>
               <p className="text-sm font-semibold text-[var(--text-primary)]">Overall Obtainables</p>
@@ -200,7 +202,7 @@ export function ReadinessInsightsCard({
           >
             <div className="flex items-center justify-between">
               <BookOpen className="h-4 w-4 text-[var(--pill-diary-text)]" strokeWidth={2} />
-              <ArrowRight className="h-3.5 w-3.5 text-[var(--text-muted)]" />
+              <ArrowRight className="action-icon-nudge h-3.5 w-3.5 text-[var(--text-muted)]" />
             </div>
             <div>
               <p className="text-sm font-semibold text-[var(--text-primary)]">Collectibles</p>
@@ -217,7 +219,7 @@ export function ReadinessInsightsCard({
           >
             <div className="flex items-center justify-between">
               <Wrench className="h-4 w-4 text-[var(--pill-weapon-text)]" strokeWidth={2} />
-              <ArrowRight className="h-3.5 w-3.5 text-[var(--text-muted)]" />
+              <ArrowRight className="action-icon-nudge h-3.5 w-3.5 text-[var(--text-muted)]" />
             </div>
             <div>
               <p className="text-sm font-semibold text-[var(--text-primary)]">Gear &amp; Mods</p>
@@ -234,7 +236,7 @@ export function ReadinessInsightsCard({
           >
             <div className="flex items-center justify-between">
               <MapIcon className="h-4 w-4 text-[var(--pill-postcard-text)]" strokeWidth={2} />
-              <ArrowRight className="h-3.5 w-3.5 text-[var(--text-muted)]" />
+              <ArrowRight className="action-icon-nudge h-3.5 w-3.5 text-[var(--text-muted)]" />
             </div>
             <div>
               <p className="text-sm font-semibold text-[var(--text-primary)]">Interactive Map</p>
@@ -251,7 +253,7 @@ export function ReadinessInsightsCard({
           >
             <div className="flex items-center justify-between">
               <Trophy className="h-4 w-4 text-[var(--pill-suit-text)]" strokeWidth={2} />
-              <ArrowRight className="h-3.5 w-3.5 text-[var(--text-muted)]" />
+              <ArrowRight className="action-icon-nudge h-3.5 w-3.5 text-[var(--text-muted)]" />
             </div>
             <div>
               <p className="text-sm font-semibold text-[var(--text-primary)]">Achievements</p>

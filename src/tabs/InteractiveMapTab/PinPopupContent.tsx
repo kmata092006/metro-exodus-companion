@@ -63,7 +63,7 @@ export function PinPopupContent({
             <div
               key={item.id}
               onClick={(e) => e.stopPropagation()}
-              className={`rounded-lg border p-2.5 transition-colors ${
+              className={`rounded-lg border p-2.5 ${
                 isObtained
                   ? 'border-[var(--pill-suit-border)]/45 bg-[var(--pill-suit-bg)]/25'
                   : 'border-[var(--border-hairline)] bg-[var(--bg-sidebar)]'
@@ -81,7 +81,7 @@ export function PinPopupContent({
               >
                 <span
                   aria-hidden="true"
-                  className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
+                  className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
                     isObtained
                       ? 'border-[var(--accent-completed)] bg-[var(--accent-completed)] text-[#0a120b]'
                       : 'border-[var(--border-hover)] bg-[var(--bg-chrome)]'

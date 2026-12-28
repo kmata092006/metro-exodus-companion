@@ -5,11 +5,13 @@ import type {
   AppSettings,
   ClockFormat,
   ExportPrefs,
+  FlashlightMode,
   ItemCategory,
   ObtainedPinsMode,
   PlaythroughProfile,
   PoiCategory,
   ProfileLockState,
+  ProfileSortOrder,
   ReduceMotionPref,
   UserProgressSave,
 } from '../types';
@@ -24,9 +26,12 @@ export const DEFAULT_EXPORT_PREFS: ExportPrefs = {
 export const DEFAULT_APP_SETTINGS: AppSettings = {
   preserveOpenedTab: false,
   clockFormat: '24h',
-  reduceMotion: 'system',
+  reduceMotion: 'full',
   defaultMaskHidden: true,
   defaultObtainedPinsMode: 'dim',
+  profileSortOrder: 'created',
+  flashlightMode: 'home',
+  flashlightIncludeModals: true,
 };
 
 export const ALL_ITEM_CATEGORIES: ItemCategory[] = [
@@ -265,6 +270,9 @@ export function validateProgressBackup(rawText: string): BackupValidationResult 
     if (typeof rawProfile.createdAt !== 'string' || !rawProfile.createdAt.trim()) {
       return { ok: false, error: `Profile "${rawProfile.name}" is missing a valid "createdAt" timestamp.` };
     }
+    if (rawProfile.updatedAt !== undefined && typeof rawProfile.updatedAt !== 'string') {
+      return { ok: false, error: `Profile "${rawProfile.name}" has an invalid "updatedAt" timestamp.` };
+    }
     if (rawProfile.difficulty !== undefined && typeof rawProfile.difficulty !== 'string') {
       return { ok: false, error: `Profile "${rawProfile.name}" has an invalid "difficulty" value.` };
     }
@@ -302,6 +310,10 @@ export function validateProgressBackup(rawText: string): BackupValidationResult 
       isNewGamePlus: rawProfile.isNewGamePlus,
       lockState: validatedLockState,
       createdAt: rawProfile.createdAt,
+      updatedAt:
+        typeof rawProfile.updatedAt === 'string' && rawProfile.updatedAt.trim()
+          ? rawProfile.updatedAt
+          : rawProfile.createdAt,
       obtainedItems: { ...rawProfile.obtainedItems },
       itemNotes: rawProfile.itemNotes ? { ...rawProfile.itemNotes } : {},
     };
@@ -356,8 +368,21 @@ export function validateProgressBackup(rawText: string): BackupValidationResult 
     if (as.clockFormat !== undefined && as.clockFormat !== '24h' && as.clockFormat !== '12h') {
       return { ok: false, error: 'Invalid "appSettings.clockFormat".' };
     }
-    if (as.reduceMotion !== undefined && as.reduceMotion !== 'system' && as.reduceMotion !== 'always') {
+    if (
+      as.reduceMotion !== undefined &&
+      as.reduceMotion !== 'full' &&
+      as.reduceMotion !== 'minimal' &&
+      as.reduceMotion !== 'none' &&
+      as.reduceMotion !== 'system' &&
+      as.reduceMotion !== 'always'
+    ) {
       return { ok: false, error: 'Invalid "appSettings.reduceMotion".' };
+    }
+    if (
+      as.flashlightIncludeModals !== undefined &&
+      typeof as.flashlightIncludeModals !== 'boolean'
+    ) {
+      return { ok: false, error: 'Invalid "appSettings.flashlightIncludeModals".' };
     }
     if (as.defaultMaskHidden !== undefined && typeof as.defaultMaskHidden !== 'boolean') {
       return { ok: false, error: 'Invalid "appSettings.defaultMaskHidden".' };
@@ -370,12 +395,42 @@ export function validateProgressBackup(rawText: string): BackupValidationResult 
     ) {
       return { ok: false, error: 'Invalid "appSettings.defaultObtainedPinsMode".' };
     }
+    if (
+      as.profileSortOrder !== undefined &&
+      as.profileSortOrder !== 'created' &&
+      as.profileSortOrder !== 'updated' &&
+      as.profileSortOrder !== 'alphabetical' &&
+      as.profileSortOrder !== 'progress'
+    ) {
+      return { ok: false, error: 'Invalid "appSettings.profileSortOrder".' };
+    }
+    if (
+      as.flashlightMode !== undefined &&
+      as.flashlightMode !== 'home' &&
+      as.flashlightMode !== 'all' &&
+      as.flashlightMode !== 'off'
+    ) {
+      return { ok: false, error: 'Invalid "appSettings.flashlightMode".' };
+    }
     if (as.preserveOpenedTab !== undefined) validatedAppSettings.preserveOpenedTab = as.preserveOpenedTab;
     if (as.clockFormat !== undefined) validatedAppSettings.clockFormat = as.clockFormat as ClockFormat;
-    if (as.reduceMotion !== undefined) validatedAppSettings.reduceMotion = as.reduceMotion as ReduceMotionPref;
+    if (as.reduceMotion !== undefined) {
+      if (as.reduceMotion === 'system') validatedAppSettings.reduceMotion = 'full';
+      else if (as.reduceMotion === 'always') validatedAppSettings.reduceMotion = 'none';
+      else validatedAppSettings.reduceMotion = as.reduceMotion as ReduceMotionPref;
+    }
+    if (as.flashlightIncludeModals !== undefined) {
+      validatedAppSettings.flashlightIncludeModals = as.flashlightIncludeModals;
+    }
     if (as.defaultMaskHidden !== undefined) validatedAppSettings.defaultMaskHidden = as.defaultMaskHidden;
     if (as.defaultObtainedPinsMode !== undefined) {
       validatedAppSettings.defaultObtainedPinsMode = as.defaultObtainedPinsMode as ObtainedPinsMode;
+    }
+    if (as.profileSortOrder !== undefined) {
+      validatedAppSettings.profileSortOrder = as.profileSortOrder as ProfileSortOrder;
+    }
+    if (as.flashlightMode !== undefined) {
+      validatedAppSettings.flashlightMode = as.flashlightMode as FlashlightMode;
     }
     if (
       as.lastActiveTab === 'home' ||

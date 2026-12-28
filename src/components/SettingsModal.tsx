@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   DatabaseBackup,
@@ -13,7 +13,13 @@ import {
 import { getAutostartEnabled, setAutostartEnabled } from '../services/autostartService';
 import { isTauriRuntime, pickExportFolder } from '../services/backupService';
 import { useProgressStore } from '../store/useProgressStore';
-import type { ClockFormat, ObtainedPinsMode, ReduceMotionPref } from '../types';
+import type {
+  ClockFormat,
+  FlashlightMode,
+  ObtainedPinsMode,
+  ProfileSortOrder,
+  ReduceMotionPref,
+} from '../types';
 
 type SettingsSectionId = 'general' | 'appearance' | 'defaults' | 'backups' | 'danger';
 
@@ -60,18 +66,28 @@ export function SettingsModal({
 
   const isNative = isTauriRuntime();
 
+  const wasOpenRef = useRef(false);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
   useEffect(() => {
-    if (!open) {
+    if (open && !wasOpenRef.current) {
+      setActiveSection(returnToBackup ? 'backups' : 'general');
       setConfirmResetAll(false);
-      return;
+    } else if (!open && wasOpenRef.current) {
+      setConfirmResetAll(false);
     }
-    setActiveSection(returnToBackup ? 'backups' : 'general');
+    wasOpenRef.current = open;
+  }, [open, returnToBackup]);
+
+  useEffect(() => {
+    if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') onCloseRef.current();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [open, returnToBackup, onClose]);
+  }, [open]);
 
   useEffect(() => {
     if (!open || !isNative) return;
@@ -197,6 +213,7 @@ export function SettingsModal({
       className="launcher-modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4"
     >
       <div
+        data-flashlight-modal="true"
         onClick={(e) => e.stopPropagation()}
         className="launcher-modal-panel flex max-h-[86vh] w-full max-w-3xl flex-col overflow-hidden"
       >
@@ -222,7 +239,7 @@ export function SettingsModal({
             type="button"
             onClick={onClose}
             aria-label="Close settings modal"
-            className="launcher-control flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
+            className="crisp-control flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
           >
             <X className="h-4 w-4" strokeWidth={2} />
           </button>
@@ -242,14 +259,14 @@ export function SettingsModal({
                   key={sec.id}
                   type="button"
                   onClick={() => setActiveSection(sec.id)}
-                  className={`launcher-control flex min-h-[38px] shrink-0 cursor-pointer items-center gap-2.5 rounded-lg border px-3 text-left text-xs font-medium ${
+                  className={`crisp-control flex min-h-[38px] shrink-0 cursor-pointer items-center gap-2.5 rounded-lg border px-3 text-left text-xs font-medium ${
                     isActive
                       ? sec.danger
                         ? 'border-[var(--pill-missable-border)] bg-[var(--pill-missable-bg)] text-[var(--pill-missable-text)]'
                         : 'border-[var(--pill-diary-border)] bg-[var(--bg-card-hover)] text-[var(--pill-diary-text)]'
                       : sec.danger
                         ? 'border-transparent text-[var(--pill-missable-text)]/80 hover:border-[var(--pill-missable-border)]/50 hover:bg-[var(--pill-missable-bg)]/50 hover:text-[var(--pill-missable-text)]'
-                        : 'border-transparent text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]'
+                        : 'border-transparent text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-card-hover)]/80 hover:text-[var(--text-primary)]'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
@@ -364,10 +381,10 @@ export function SettingsModal({
                             role="radio"
                             aria-checked={active}
                             onClick={() => updateAppSettings({ clockFormat: opt.id })}
-                            className={`launcher-control min-h-[34px] cursor-pointer rounded-md border px-3 text-xs font-medium ${
+                            className={`crisp-control min-h-[34px] cursor-pointer rounded-md border px-3 text-xs font-medium ${
                               active
                                 ? 'border-[var(--pill-diary-border)] bg-[var(--bg-card-hover)] text-[var(--pill-diary-text)]'
-                                : 'border-transparent text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]'
+                                : 'border-transparent text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-card-hover)]/80 hover:text-[var(--text-primary)]'
                             }`}
                           >
                             {opt.label}
@@ -377,23 +394,24 @@ export function SettingsModal({
                     </div>
                   </div>
 
-                  {/* Reduce Motion Override */}
+                  {/* Visual Effects & Motion (3-Tier) */}
                   <div className="space-y-2 border-t border-[var(--border-hairline)] pt-4">
                     <p className="text-xs font-semibold text-[var(--text-primary)]">
-                      Reduce Motion Override
+                      Visual Effects &amp; Motion
                     </p>
                     <p className="text-[0.6875rem] text-[var(--text-muted)]">
-                      Disable cursor spotlight, reactive LED boost, bouncy chart hover, radar pulses, and colon animations directly inside the app.
+                      Full keeps all animations and glows; Minimal removes kinetic motion while keeping Flashlight and subtle hover glows; No Effects forces instant UI and disables Flashlight.
                     </p>
                     <div
                       role="radiogroup"
-                      aria-label="Reduce motion preference"
-                      className="grid grid-cols-2 gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-chrome)] p-1"
+                      aria-label="Visual effects and motion tier"
+                      className="grid grid-cols-3 gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-chrome)] p-1"
                     >
                       {(
                         [
-                          { id: 'system', label: 'Follow System' },
-                          { id: 'always', label: 'Always Reduce' },
+                          { id: 'full', label: 'Full Effects' },
+                          { id: 'minimal', label: 'Minimal Effects' },
+                          { id: 'none', label: 'No Effects (Instant)' },
                         ] as Array<{ id: ReduceMotionPref; label: string }>
                       ).map((opt) => {
                         const active = appSettings.reduceMotion === opt.id;
@@ -404,10 +422,10 @@ export function SettingsModal({
                             role="radio"
                             aria-checked={active}
                             onClick={() => updateAppSettings({ reduceMotion: opt.id })}
-                            className={`launcher-control min-h-[34px] cursor-pointer rounded-md border px-3 text-xs font-medium ${
+                            className={`crisp-control min-h-[34px] cursor-pointer rounded-md border px-2 text-xs font-medium ${
                               active
                                 ? 'border-[var(--pill-diary-border)] bg-[var(--bg-card-hover)] text-[var(--pill-diary-text)]'
-                                : 'border-transparent text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]'
+                                : 'border-transparent text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-card-hover)]/80 hover:text-[var(--text-primary)]'
                             }`}
                           >
                             {opt.label}
@@ -415,6 +433,86 @@ export function SettingsModal({
                         );
                       })}
                     </div>
+                  </div>
+
+                  {/* Cursor Flashlight Effect */}
+                  <div className="space-y-2.5 border-t border-[var(--border-hairline)] pt-4">
+                    <p className="text-xs font-semibold text-[var(--text-primary)]">
+                      Cursor Flashlight Effect
+                    </p>
+                    <p className="text-[0.6875rem] text-[var(--text-muted)]">
+                      Choose where the soft white cursor spotlight appears. Darker nested inner wells (chart wells, chapter lists, map canvas) stay excluded.
+                    </p>
+                    <div
+                      role="radiogroup"
+                      aria-label="Cursor flashlight effect"
+                      className={`grid grid-cols-3 gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-chrome)] p-1 ${
+                        appSettings.reduceMotion === 'none' ? 'opacity-55' : ''
+                      }`}
+                    >
+                      {(
+                        [
+                          { id: 'home', label: 'Home Header Only' },
+                          { id: 'all', label: 'All Containers' },
+                          { id: 'off', label: 'Off' },
+                        ] as Array<{ id: FlashlightMode; label: string }>
+                      ).map((opt) => {
+                        const lockedOff = appSettings.reduceMotion === 'none';
+                        const active = lockedOff
+                          ? opt.id === 'off'
+                          : appSettings.flashlightMode === opt.id;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            role="radio"
+                            aria-checked={active}
+                            disabled={lockedOff}
+                            onClick={() => updateAppSettings({ flashlightMode: opt.id })}
+                            className={`crisp-control min-h-[34px] rounded-md border px-2 text-xs font-medium ${
+                              lockedOff ? 'cursor-not-allowed' : 'cursor-pointer'
+                            } ${
+                              active
+                                ? 'border-[var(--pill-diary-border)] bg-[var(--bg-card-hover)] text-[var(--pill-diary-text)]'
+                                : 'border-transparent text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-card-hover)]/80 hover:text-[var(--text-primary)]'
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <label
+                      className={`group flex items-center gap-2.5 pt-1 text-xs ${
+                        appSettings.reduceMotion === 'none' ||
+                        appSettings.flashlightMode === 'off'
+                          ? 'cursor-not-allowed text-[var(--text-muted)] opacity-60'
+                          : 'cursor-pointer text-[var(--text-secondary)]'
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={appSettings.flashlightIncludeModals}
+                        disabled={
+                          appSettings.reduceMotion === 'none' ||
+                          appSettings.flashlightMode === 'off'
+                        }
+                        onChange={(e) =>
+                          updateAppSettings({ flashlightIncludeModals: e.target.checked })
+                        }
+                        className="h-4 w-4 rounded accent-[var(--accent-nixie)]"
+                      />
+                      <span className="interactive-label-hover">
+                        Also illuminate popups &amp; modals
+                      </span>
+                    </label>
+
+                    {appSettings.reduceMotion === 'none' && (
+                      <p className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-2 text-[0.6875rem] text-[var(--text-muted)]">
+                        Cursor Flashlight is locked off while <span className="font-semibold text-[var(--text-secondary)]">No Effects (Instant)</span> is selected. Switch to <span className="font-semibold text-[var(--text-secondary)]">Minimal Effects</span> or <span className="font-semibold text-[var(--text-secondary)]">Full Effects</span> to enable it.
+                      </p>
+                    )}
                   </div>
                 </div>
               </section>
@@ -480,10 +578,52 @@ export function SettingsModal({
                             onClick={() =>
                               updateAppSettings({ defaultObtainedPinsMode: opt.id })
                             }
-                            className={`launcher-control min-h-[34px] cursor-pointer rounded-md border px-3 text-xs font-medium ${
+                            className={`crisp-control min-h-[34px] cursor-pointer rounded-md border px-3 text-xs font-medium ${
                               active
                                 ? 'border-[var(--pill-diary-border)] bg-[var(--bg-card-hover)] text-[var(--pill-diary-text)]'
-                                : 'border-transparent text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]'
+                                : 'border-transparent text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-card-hover)]/80 hover:text-[var(--text-primary)]'
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Default Profile Sort Order */}
+                  <div className="space-y-2 border-t border-[var(--border-hairline)] pt-4">
+                    <p className="text-xs font-semibold text-[var(--text-primary)]">
+                      Default Profile Sort Order
+                    </p>
+                    <p className="text-[0.6875rem] text-[var(--text-muted)]">
+                      Sets how playthrough runs are ordered inside the Profiles modal.
+                    </p>
+                    <div
+                      role="radiogroup"
+                      aria-label="Default profile sort order"
+                      className="grid grid-cols-2 gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-chrome)] p-1 sm:grid-cols-4"
+                    >
+                      {(
+                        [
+                          { id: 'created', label: 'Date Created' },
+                          { id: 'updated', label: 'Date Updated' },
+                          { id: 'alphabetical', label: 'Alphabetical' },
+                          { id: 'progress', label: 'Progress' },
+                        ] as Array<{ id: ProfileSortOrder; label: string }>
+                      ).map((opt) => {
+                        const active = appSettings.profileSortOrder === opt.id;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            role="radio"
+                            aria-checked={active}
+                            onClick={() => updateAppSettings({ profileSortOrder: opt.id })}
+                            className={`crisp-control min-h-[34px] cursor-pointer rounded-md border px-2 text-xs font-medium ${
+                              active
+                                ? 'border-[var(--pill-diary-border)] bg-[var(--bg-card-hover)] text-[var(--pill-diary-text)]'
+                                : 'border-transparent text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-card-hover)]/80 hover:text-[var(--text-primary)]'
                             }`}
                           >
                             {opt.label}
@@ -515,7 +655,7 @@ export function SettingsModal({
                       className="flex h-10 min-w-0 flex-1 items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-chrome)] px-3"
                     >
                       <span
-                        className={`truncate font-mono text-xs ${
+                        className={`select-text truncate font-mono text-xs ${
                           hasFolder ? 'text-[var(--text-primary)]' : 'text-[var(--text-muted)]'
                         }`}
                       >
@@ -634,7 +774,7 @@ export function SettingsModal({
           <button
             type="button"
             onClick={onClose}
-            className="launcher-control min-h-[36px] cursor-pointer rounded-lg border border-[var(--border-hover)] bg-[var(--bg-card)] px-4 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-nixie)]"
+            className="crisp-control min-h-[36px] cursor-pointer rounded-lg border border-[var(--border-hover)] bg-[var(--bg-card)] px-4 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-nixie)]"
           >
             {returnToBackup ? 'Done & Return to Backups' : 'Done'}
           </button>

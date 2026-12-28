@@ -102,12 +102,40 @@
 
   /* Motion Tokens */
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 150ms;
-  --duration-panel: 220ms;
+  --duration-fast: 115ms;
+  --duration-panel: 180ms;
   --duration-progress: 300ms;
 }
 
 @layer base {
+  html,
+  body,
+  #root {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"],
+  .select-text {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="checkbox"],
+  [role="radio"]:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [role="radio"]:disabled {
+    cursor: not-allowed;
+  }
+
   html {
     font-size: 16px;
     font-family: var(--font-sans);
@@ -195,12 +223,101 @@
 @keyframes modal-enter {
   0% {
     opacity: 0;
-    transform: translateY(6px) scale(0.985);
+    transform: translateY(10px) scale(0.96);
   }
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
+}
+
+@keyframes palette-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toast-enter {
+  0% {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes tab-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes check-pop {
+  0% {
+    transform: scale(0.88);
+  }
+  55% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes indicator-pulse {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scaleY(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes progress-shimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.tab-panel-enter {
+  animation: tab-enter 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.check-pop-active {
+  animation: check-pop 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sidebar-nav-item {
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 115ms ease-out,
+    color 115ms ease-out,
+    border-color 115ms ease-out;
+}
+
+.sidebar-nav-item:hover {
+  transform: translateX(3px);
+}
+
+.sidebar-active-indicator {
+  transform-origin: center;
 }
 
 @keyframes nixie-colon-pulse {
@@ -297,7 +414,7 @@
 
 /* Interactive Text Underline + Soft Glow Hover ([Phase 7]) */
 .interactive-label-hover {
-  transition: color 150ms ease, text-shadow 150ms ease, text-decoration-color 150ms ease;
+  transition: color 115ms ease-out, text-shadow 115ms ease-out, text-decoration-color 115ms ease-out;
   text-decoration: underline;
   text-decoration-color: transparent;
   text-underline-offset: 3px;
@@ -440,13 +557,36 @@ label:hover .interactive-label-hover,
 }
 
 .nixie-progress-fill {
+  position: relative;
+  overflow: hidden;
   height: 100%;
   border-radius: 9999px;
   background: var(--gradient-nixie);
   box-shadow: var(--glow-nixie);
-  transition: width var(--duration-progress) var(--ease-out-expo),
+  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1),
     background var(--duration-panel) ease,
     box-shadow var(--duration-panel) ease;
+}
+
+.nixie-progress-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: translateX(-120%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nixie-progress-fill--sheen::after {
+  opacity: 1;
+  animation: progress-shimmer 620ms cubic-bezier(0.22, 1, 0.36, 1) 1;
 }
 
 .nixie-progress-fill--complete {
@@ -455,6 +595,12 @@ label:hover .interactive-label-hover,
 }
 
 /* Static Non-Clickable Major Layout Panels ([ARC-06] v2) */
+@property --panel-spot-opacity {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
 .dossier-panel {
   background-color: var(--bg-card);
   border: 1px solid var(--border-hairline);
@@ -462,27 +608,58 @@ label:hover .interactive-label-hover,
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.03);
 }
 
-/* Genuinely Clickable Cards / Rows ([ARC-06] v2) */
+/* App-wide white flashlight glow on outer .dossier-panel surfaces when enabled */
+:root[data-flashlight="all"]:not([data-effects="none"]) .dossier-panel:not([data-home-header]) {
+  background-image: radial-gradient(
+    320px circle at var(--panel-spot-x, 50%) var(--panel-spot-y, 50%),
+    rgba(255, 255, 255, calc(0.11 * var(--panel-spot-opacity, 0))) 0%,
+    rgba(235, 245, 255, calc(0.045 * var(--panel-spot-opacity, 0))) 42%,
+    transparent 72%
+  );
+  transition: --panel-spot-opacity 200ms ease;
+}
+
+/* Modal white flashlight glow when enabled */
+:root[data-flashlight-modals="true"]:not([data-flashlight="off"]):not([data-effects="none"]) [data-flashlight-modal="true"] {
+  background-image: radial-gradient(
+    320px circle at var(--panel-spot-x, 50%) var(--panel-spot-y, 50%),
+    rgba(255, 255, 255, calc(0.1 * var(--panel-spot-opacity, 0))) 0%,
+    rgba(235, 245, 255, calc(0.04 * var(--panel-spot-opacity, 0))) 42%,
+    transparent 72%
+  );
+  transition: --panel-spot-opacity 200ms ease;
+}
+
+:root[data-flashlight="off"] .home-header-spotlight {
+  display: none !important;
+}
+
+:root[data-flashlight="off"] .nixie-blue-led-active {
+  opacity: 0.55 !important;
+}
+
+:root[data-flashlight="off"] .nixie-led-halo {
+  opacity: 0.35 !important;
+}
+
+/* Genuinely Clickable Cards / Rows ([ARC-06] v2 + Clean Highlight-Only Hover) */
 .dossier-card-interactive {
   background-color: var(--bg-card);
   border: 1px solid var(--border-hairline);
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.03);
-  transition: transform var(--duration-fast) var(--ease-out-expo),
-    border-color var(--duration-fast) ease,
-    background-color var(--duration-fast) ease,
-    box-shadow var(--duration-fast) ease;
+  transition: none;
 }
 
 .dossier-card-interactive:hover {
   background-color: var(--bg-card-hover);
   border-color: var(--border-hover);
-  transform: translateY(-1px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
-.dossier-card-interactive:active {
-  transform: scale(0.99);
+/* Zero-trail interactive cards (Profiles, etc.): clean instant highlight-only hover */
+.crisp-card {
+  transition: none;
 }
 
 /* Smooth Sidebar Subtab Collapse ([ARC-07] v2) */
@@ -508,28 +685,72 @@ label:hover .interactive-label-hover,
   border: 1px solid var(--border-hairline);
   border-radius: 12px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
-  transition: transform var(--duration-fast) var(--ease-out-expo),
-    border-color var(--duration-fast) ease,
-    background-color var(--duration-fast) ease,
-    box-shadow var(--duration-fast) ease;
+  transition: none;
 }
 
 .launcher-card:hover {
   background-color: var(--bg-card-hover);
   border-color: var(--border-hover);
-  transform: translateY(-1px);
 }
 
 .launcher-control {
-  transition: background-color var(--duration-fast) ease,
-    border-color var(--duration-fast) ease,
-    color var(--duration-fast) ease,
-    transform var(--duration-fast) var(--ease-out-expo),
-    box-shadow var(--duration-fast) ease;
+  transition: none;
 }
 
-.launcher-control:active {
-  transform: scale(0.98);
+.crisp-control {
+  transition: none;
+}
+
+/* Metric / Stat Tiles (Hover scale + color-matched glow under Full Effects) */
+.metric-tile {
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 115ms ease-out,
+    background-color 115ms ease-out,
+    box-shadow 140ms ease-out;
+}
+
+:root[data-effects="full"] .metric-tile:hover {
+  transform: translateY(-1px) scale(1.02);
+}
+
+:root[data-effects="full"] .metric-tile--amber:hover {
+  border-color: var(--pill-diary-border);
+  box-shadow: 0 6px 20px rgba(229, 154, 60, 0.16);
+}
+
+:root[data-effects="full"] .metric-tile--cyan:hover {
+  border-color: var(--pill-postcard-border);
+  box-shadow: 0 6px 20px rgba(45, 190, 200, 0.16);
+}
+
+:root[data-effects="full"] .metric-tile--olive:hover {
+  border-color: var(--pill-suit-border);
+  box-shadow: 0 6px 20px rgba(78, 159, 88, 0.16);
+}
+
+:root[data-effects="full"] .metric-tile--purple:hover {
+  border-color: var(--pill-dlc-border);
+  box-shadow: 0 6px 20px rgba(129, 140, 248, 0.16);
+}
+
+:root[data-effects="minimal"] .metric-tile--amber:hover {
+  border-color: var(--pill-diary-border);
+}
+
+:root[data-effects="minimal"] .metric-tile--cyan:hover {
+  border-color: var(--pill-postcard-border);
+}
+
+:root[data-effects="minimal"] .metric-tile--olive:hover {
+  border-color: var(--pill-suit-border);
+}
+
+:root[data-effects="minimal"] .metric-tile--purple:hover {
+  border-color: var(--pill-dlc-border);
+}
+
+:root[data-effects="full"] .chart-spring-item:hover {
+  transform: scale(1.035);
 }
 
 .category-pill {
@@ -611,12 +832,22 @@ label:hover .interactive-label-hover,
   backdrop-filter: blur(8px);
 }
 
+/* Pause background infinite animations while a blurred modal is open so WebView2 never re-blurs per frame */
+body[data-modal-open="true"] .nixie-tube-colon,
+body[data-modal-open="true"] .aurora-pin-radar {
+  animation-play-state: paused !important;
+}
+
 .launcher-modal-panel {
   background-color: var(--bg-card);
   border: 1px solid var(--border-hover);
   border-radius: 16px;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  animation: modal-enter var(--duration-panel) var(--ease-out-expo);
+  animation: modal-enter 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.launcher-palette-panel {
+  animation: palette-enter 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .launcher-toast {
@@ -625,7 +856,7 @@ label:hover .interactive-label-hover,
   border-radius: 12px;
   backdrop-filter: blur(8px);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48);
-  animation: modal-enter var(--duration-panel) var(--ease-out-expo);
+  animation: toast-enter 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Interactive Map — Dark Aurora Leaflet Overrides & Custom Markers (Phase 5) */
@@ -809,21 +1040,138 @@ label:hover .interactive-label-hover,
   filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.7));
 }
 
+/* Dark Glassmorphic Hover Tooltips (Phase 8 v3) */
+.aurora-map-canvas .leaflet-tooltip.aurora-map-tooltip {
+  background-color: rgba(20, 22, 27, 0.96);
+  backdrop-filter: blur(10px);
+  border: 1px solid #3e4656;
+  border-radius: 8px;
+  color: var(--text-primary);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  padding: 5px 9px;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.aurora-map-canvas .leaflet-tooltip-top.aurora-map-tooltip::before {
+  border-top-color: #3e4656;
+}
+
+.aurora-map-canvas .leaflet-tooltip-bottom.aurora-map-tooltip::before {
+  border-bottom-color: #3e4656;
+}
+
+.aurora-map-canvas .leaflet-tooltip-left.aurora-map-tooltip::before {
+  border-left-color: #3e4656;
+}
+
+.aurora-map-canvas .leaflet-tooltip-right.aurora-map-tooltip::before {
+  border-right-color: #3e4656;
+}
+
+/* Minimal Effects Tier: disable kinetic/spring animations, keep flashlight & subtle hover glows */
+:root[data-effects="minimal"] *,
+:root[data-effects="minimal"] *::before,
+:root[data-effects="minimal"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+}
+
+:root[data-effects="minimal"] .launcher-modal-panel,
+:root[data-effects="minimal"] .launcher-palette-panel,
+:root[data-effects="minimal"] .launcher-toast,
+:root[data-effects="minimal"] .tab-panel-enter,
+:root[data-effects="minimal"] .check-pop-active,
+:root[data-effects="minimal"] .sidebar-nav-item,
+:root[data-effects="minimal"] .sidebar-active-indicator,
+:root[data-effects="minimal"] .nixie-progress-fill,
+:root[data-effects="minimal"] .sidebar-subnav,
+:root[data-effects="minimal"] .dossier-card-interactive,
+:root[data-effects="minimal"] .crisp-card,
+:root[data-effects="minimal"] .launcher-card,
+:root[data-effects="minimal"] .launcher-control,
+:root[data-effects="minimal"] .crisp-control,
+:root[data-effects="minimal"] .metric-tile,
+:root[data-effects="minimal"] .action-pop,
+:root[data-effects="minimal"] .action-icon-lift,
+:root[data-effects="minimal"] .action-icon-nudge,
+:root[data-effects="minimal"] .chart-spring-item {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+}
+
+:root[data-effects="minimal"] .nixie-progress-fill::after {
+  display: none !important;
+}
+
+:root[data-effects="minimal"] .launcher-card:hover,
+:root[data-effects="minimal"] .dossier-card-interactive:hover,
+:root[data-effects="minimal"] .dossier-card-interactive:active,
+:root[data-effects="minimal"] .crisp-card:hover,
+:root[data-effects="minimal"] .crisp-card:active,
+:root[data-effects="minimal"] .launcher-control:hover,
+:root[data-effects="minimal"] .launcher-control:active,
+:root[data-effects="minimal"] .crisp-control:hover,
+:root[data-effects="minimal"] .crisp-control:active,
+:root[data-effects="minimal"] .metric-tile:hover,
+:root[data-effects="minimal"] .action-pop:hover,
+:root[data-effects="minimal"] .action-pop:active,
+:root[data-effects="minimal"] .action-icon-lift,
+:root[data-effects="minimal"] .action-icon-nudge,
+:root[data-effects="minimal"] .sidebar-nav-item:hover,
+:root[data-effects="minimal"] .sidebar-active-indicator,
+:root[data-effects="minimal"] .chart-spring-item,
+:root[data-effects="minimal"] .chart-spring-item:hover {
+  transform: none !important;
+}
+
+:root[data-effects="minimal"] .nixie-tube-colon {
+  animation: none !important;
+  opacity: 0.9 !important;
+}
+
+:root[data-effects="minimal"] .aurora-pin-radar {
+  animation: none !important;
+  opacity: 0.9 !important;
+}
+
+/* No Effects (Instant) Tier + OS prefers-reduced-motion */
 :root[data-reduce-motion="always"] *,
 :root[data-reduce-motion="always"] *::before,
 :root[data-reduce-motion="always"] *::after {
-  animation-duration: 0.01ms !important;
+  animation-duration: 0ms !important;
   animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
+  transition-duration: 0ms !important;
   scroll-behavior: auto !important;
 }
 
 :root[data-reduce-motion="always"] .launcher-card:hover,
 :root[data-reduce-motion="always"] .dossier-card-interactive:hover,
 :root[data-reduce-motion="always"] .dossier-card-interactive:active,
+:root[data-reduce-motion="always"] .crisp-card:hover,
+:root[data-reduce-motion="always"] .crisp-card:active,
+:root[data-reduce-motion="always"] .launcher-control:hover,
 :root[data-reduce-motion="always"] .launcher-control:active,
-:root[data-reduce-motion="always"] .chart-spring-item {
+:root[data-reduce-motion="always"] .crisp-control:hover,
+:root[data-reduce-motion="always"] .crisp-control:active,
+:root[data-reduce-motion="always"] .metric-tile:hover,
+:root[data-reduce-motion="always"] .action-pop:hover,
+:root[data-reduce-motion="always"] .action-pop:active,
+:root[data-reduce-motion="always"] .action-icon-lift,
+:root[data-reduce-motion="always"] .action-icon-nudge,
+:root[data-reduce-motion="always"] .sidebar-nav-item:hover,
+:root[data-reduce-motion="always"] .sidebar-active-indicator,
+:root[data-reduce-motion="always"] .chart-spring-item,
+:root[data-reduce-motion="always"] .chart-spring-item:hover {
   transform: none !important;
+}
+
+:root[data-reduce-motion="always"] .nixie-progress-fill::after {
+  display: none !important;
 }
 
 :root[data-reduce-motion="always"] .nixie-tube-colon {
@@ -840,8 +1188,25 @@ label:hover .interactive-label-hover,
   display: none !important;
 }
 
+:root[data-reduce-motion="always"][data-flashlight="all"] .dossier-panel:not([data-home-header]),
+:root[data-reduce-motion="always"] [data-flashlight-modal="true"] {
+  background-image: none !important;
+}
+
+:root[data-reduce-motion="always"] .group:hover .interactive-label-hover,
+:root[data-reduce-motion="always"] label:hover .interactive-label-hover,
+:root[data-reduce-motion="always"] .interactive-label-hover:hover {
+  text-shadow: none !important;
+}
+
+:root[data-reduce-motion="always"] .input-glow-hover:hover,
+:root[data-reduce-motion="always"] .input-glow-hover:focus {
+  box-shadow: none !important;
+}
+
 :root[data-reduce-motion="always"] .nixie-blue-led-active {
   opacity: 0.55 !important;
+  box-shadow: 0 0 6px rgba(56, 206, 255, 0.35) !important;
 }
 
 :root[data-reduce-motion="always"] .nixie-led-halo {
@@ -852,18 +1217,35 @@ label:hover .interactive-label-hover,
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
+    animation-duration: 0ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 0ms !important;
     scroll-behavior: auto !important;
   }
 
   .launcher-card:hover,
   .dossier-card-interactive:hover,
   .dossier-card-interactive:active,
+  .crisp-card:hover,
+  .crisp-card:active,
+  .launcher-control:hover,
   .launcher-control:active,
-  .chart-spring-item {
+  .crisp-control:hover,
+  .crisp-control:active,
+  .metric-tile:hover,
+  .action-pop:hover,
+  .action-pop:active,
+  .action-icon-lift,
+  .action-icon-nudge,
+  .sidebar-nav-item:hover,
+  .sidebar-active-indicator,
+  .chart-spring-item,
+  .chart-spring-item:hover {
     transform: none !important;
+  }
+
+  .nixie-progress-fill::after {
+    display: none !important;
   }
 
   .nixie-tube-colon {
@@ -880,8 +1262,25 @@ label:hover .interactive-label-hover,
     display: none !important;
   }
 
+  :root[data-flashlight="all"] .dossier-panel:not([data-home-header]),
+  [data-flashlight-modal="true"] {
+    background-image: none !important;
+  }
+
+  .group:hover .interactive-label-hover,
+  label:hover .interactive-label-hover,
+  .interactive-label-hover:hover {
+    text-shadow: none !important;
+  }
+
+  .input-glow-hover:hover,
+  .input-glow-hover:focus {
+    box-shadow: none !important;
+  }
+
   .nixie-blue-led-active {
     opacity: 0.55 !important;
+    box-shadow: 0 0 6px rgba(56, 206, 255, 0.35) !important;
   }
 
   .nixie-led-halo {

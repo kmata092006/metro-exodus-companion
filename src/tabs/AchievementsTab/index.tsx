@@ -265,7 +265,7 @@ export function AchievementsTab() {
 
         {/* 4-Card Breakdown Row */}
         <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <div className="space-y-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-3.5">
+          <div className="metric-tile metric-tile--amber space-y-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-3.5">
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-xs text-[var(--pill-diary-text)]">
                 Base Campaign
@@ -282,7 +282,7 @@ export function AchievementsTab() {
             />
           </div>
 
-          <div className="space-y-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-3.5">
+          <div className="metric-tile metric-tile--cyan space-y-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-3.5">
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-xs text-[var(--pill-postcard-text)]">
                 New Game+
@@ -299,7 +299,7 @@ export function AchievementsTab() {
             />
           </div>
 
-          <div className="space-y-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-3.5">
+          <div className="metric-tile metric-tile--purple space-y-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-3.5">
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-xs text-[var(--pill-dlc-text)]">
                 The Two Colonels
@@ -316,7 +316,7 @@ export function AchievementsTab() {
             />
           </div>
 
-          <div className="space-y-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-3.5">
+          <div className="metric-tile metric-tile--olive space-y-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] p-3.5">
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-xs text-[var(--pill-suit-text)]">
                 Sam&apos;s Story

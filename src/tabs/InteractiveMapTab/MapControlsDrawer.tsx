@@ -158,7 +158,7 @@ export function MapControlsDrawer({
               <button
                 type="button"
                 onClick={() => onSetAllItemCategories(presentItemCategories)}
-                className="cursor-pointer rounded px-1 py-0.5 text-[var(--pill-diary-text)] transition-colors hover:bg-[var(--pill-diary-bg)]"
+                className="cursor-pointer rounded px-1 py-0.5 text-[var(--pill-diary-text)] hover:bg-[var(--pill-diary-bg)]"
               >
                 All
               </button>
@@ -166,7 +166,7 @@ export function MapControlsDrawer({
               <button
                 type="button"
                 onClick={() => onSetAllItemCategories([])}
-                className="cursor-pointer rounded px-1 py-0.5 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
+                className="cursor-pointer rounded px-1 py-0.5 text-[var(--text-muted)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
               >
                 None
               </button>
@@ -265,7 +265,7 @@ export function MapControlsDrawer({
                 <button
                   type="button"
                   onClick={() => onSetAllPoiCategories(presentPoiCategories)}
-                  className="cursor-pointer rounded px-1 py-0.5 text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
+                  className="cursor-pointer rounded px-1 py-0.5 text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
                 >
                   All POIs
                 </button>
@@ -273,7 +273,7 @@ export function MapControlsDrawer({
                 <button
                   type="button"
                   onClick={() => onSetAllPoiCategories([])}
-                  className="cursor-pointer rounded px-1 py-0.5 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
+                  className="cursor-pointer rounded px-1 py-0.5 text-[var(--text-muted)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
                 >
                   None
                 </button>

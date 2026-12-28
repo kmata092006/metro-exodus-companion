@@ -279,7 +279,7 @@ export function OverallObtainablesView() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search name, location, chapter, slot, weapon, tag, or personal notes…"
+                placeholder="Search all 195 obtainables, chapters, or notes…"
                 aria-label="Search obtainables"
                 className="h-10 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] pl-10 pr-9 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-nixie)] focus:outline-none"
               />

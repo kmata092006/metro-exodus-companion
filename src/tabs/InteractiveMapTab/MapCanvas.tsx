@@ -1,7 +1,16 @@
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
-import { useEffect, useMemo, useRef } from 'react';
-import { ImageOverlay, MapContainer, Marker, Popup, useMap } from 'react-leaflet';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ImageOverlay,
+  MapContainer,
+  Marker,
+  Polyline,
+  Popup,
+  Tooltip,
+  useMap,
+  useMapEvents,
+} from 'react-leaflet';
 import { Layers, Maximize2, Minus, Plus } from 'lucide-react';
 import { getMapBounds, wikiToLeaflet } from '../../services/mapCoords';
 import type {
@@ -17,9 +26,53 @@ import {
   getObtainableIconPath,
   getPoiDivIcon,
   ITEM_CATEGORY_META,
+  POI_CATEGORY_META,
 } from './mapIcons';
 import { PinPopupContent } from './PinPopupContent';
 import { PoiPopupContent } from './PoiPopupContent';
+
+const PIN_CATEGORY_SINGULAR: Record<ItemCategory, string> = {
+  diary: 'Diary',
+  postcard: 'Postcard',
+  sheet_music: 'Sheet Music',
+  night_hunter_stash: 'Night Hunter Stash',
+  side_item: 'Crew Item',
+  suit_upgrade: 'Suit Upgrade',
+  base_weapon: 'Base Weapon',
+  weapon_upgrade: 'Weapon Mod',
+};
+
+const SPIDERFY_PIXEL_THRESHOLD = 26;
+
+interface SpiderfyState {
+  mapId: string;
+  center: [number, number];
+  positions: Record<string, [number, number]>;
+}
+
+function MapSpiderfyBridge({
+  mapRef,
+  onCollapse,
+}: {
+  mapRef: React.MutableRefObject<L.Map | null>;
+  onCollapse: () => void;
+}) {
+  const map = useMapEvents({
+    click: () => onCollapse(),
+    zoomstart: () => onCollapse(),
+  });
+
+  useEffect(() => {
+    mapRef.current = map;
+    return () => {
+      if (mapRef.current === map) {
+        mapRef.current = null;
+      }
+    };
+  }, [map, mapRef]);
+
+  return null;
+}
 
 export interface ActiveFlyTarget {
   mapId: string;
@@ -259,6 +312,18 @@ export function MapCanvas({
   onFlyHandled,
 }: MapCanvasProps) {
   const markerRefs = useRef<Record<string, L.Marker | null>>({});
+  const mapInstanceRef = useRef<L.Map | null>(null);
+  const [spiderfy, setSpiderfy] = useState<SpiderfyState | null>(null);
+
+  const collapseSpiderfy = useCallback(() => {
+    setSpiderfy((prev) => (prev ? null : prev));
+  }, []);
+
+  useEffect(() => {
+    setSpiderfy(null);
+  }, [activeMap.id, flyTarget?.token]);
+
+  const activeSpiderfy = spiderfy && spiderfy.mapId === activeMap.id ? spiderfy : null;
 
   const imageBounds = useMemo(() => getMapBounds(activeMap.bounds), [activeMap.bounds]);
   const maxBounds = useMemo(() => getPaddedBounds(activeMap.bounds), [activeMap.bounds]);
@@ -301,6 +366,59 @@ export function MapCanvas({
     });
   };
 
+  const handleObtainablePinClick = useCallback(
+    (pin: MapPin) => {
+      const map = mapInstanceRef.current;
+      if (!map) return;
+
+      // Clicking a pin that is already spread opens its normal popup.
+      if (activeSpiderfy && pin.id in activeSpiderfy.positions) {
+        return;
+      }
+
+      const clickedPt = map.latLngToContainerPoint(wikiToLeaflet(pin.x, pin.y));
+      const cluster = visiblePins.filter((candidate) => {
+        const pt = map.latLngToContainerPoint(wikiToLeaflet(candidate.x, candidate.y));
+        return Math.hypot(pt.x - clickedPt.x, pt.y - clickedPt.y) <= SPIDERFY_PIXEL_THRESHOLD;
+      });
+
+      if (cluster.length <= 1) {
+        if (activeSpiderfy) setSpiderfy(null);
+        return;
+      }
+
+      // Close popup immediately so the first click expands the cluster instead of hiding pins.
+      const marker = markerRefs.current[pin.id];
+      if (marker) {
+        marker.closePopup();
+        window.setTimeout(() => marker.closePopup(), 0);
+      }
+
+      const pts = cluster.map((c) => map.latLngToContainerPoint(wikiToLeaflet(c.x, c.y)));
+      const cx = pts.reduce((acc, p) => acc + p.x, 0) / pts.length;
+      const cy = pts.reduce((acc, p) => acc + p.y, 0) / pts.length;
+      const centerLatLng = map.containerPointToLatLng(L.point(cx, cy));
+      const radiusPx = Math.max(38, Math.min(76, 22 + cluster.length * 8));
+      const ordered = [...cluster].sort((a, b) => a.title.localeCompare(b.title));
+      const startAngle = ordered.length === 2 ? 0 : -Math.PI / 2;
+
+      const positions: Record<string, [number, number]> = {};
+      ordered.forEach((member, idx) => {
+        const angle = startAngle + (idx * 2 * Math.PI) / ordered.length;
+        const spreadPt = L.point(cx + Math.cos(angle) * radiusPx, cy + Math.sin(angle) * radiusPx);
+        const spreadLatLng = map.containerPointToLatLng(spreadPt);
+        positions[member.id] = [spreadLatLng.lat, spreadLatLng.lng];
+      });
+
+      setSpiderfy({
+        mapId: activeMap.id,
+        center: [centerLatLng.lat, centerLatLng.lng],
+        positions,
+      });
+    },
+    [activeMap.id, activeSpiderfy, visiblePins],
+  );
+
   return (
     <div className="aurora-map-canvas aurora-map-card relative h-full min-h-[360px] min-w-0 flex-1 overflow-hidden rounded-[14px] border border-[var(--border-hairline)] bg-[#0e0f12] shadow-[0_8px_24px_rgba(0,0,0,0.28)]">
       <MapContainer
@@ -319,6 +437,8 @@ export function MapCanvas({
       >
         <ImageOverlay key={activeMap.id} url={activeMap.imagePath} bounds={imageBounds} />
 
+        <MapSpiderfyBridge mapRef={mapInstanceRef} onCollapse={collapseSpiderfy} />
+
         <MapViewportController
           activeMap={activeMap}
           flyTarget={flyTarget}
@@ -332,19 +452,55 @@ export function MapCanvas({
           onOpenDrawer={onOpenDrawer}
         />
 
+        {/* Spiderfy Connector Legs */}
+        {activeSpiderfy &&
+          Object.entries(activeSpiderfy.positions).map(([pinId, pos]) => (
+            <Polyline
+              key={`leg-${pinId}`}
+              positions={[activeSpiderfy.center, pos]}
+              interactive={false}
+              pathOptions={{
+                color: '#e59a3c',
+                weight: 1.5,
+                opacity: 0.65,
+                dashArray: '3 4',
+              }}
+            />
+          ))}
+
         {/* Reference POIs (Map-Only — Rendered slightly below obtainables) */}
-        {visiblePois.map((poi) => (
-          <Marker
-            key={poi.id}
-            position={wikiToLeaflet(poi.x, poi.y)}
-            icon={getPoiDivIcon(poi.category)}
-            zIndexOffset={-100}
-          >
-            <Popup minWidth={230} maxWidth={290} autoPanPadding={[32, 32]}>
-              <PoiPopupContent poi={poi} />
-            </Popup>
-          </Marker>
-        ))}
+        {visiblePois.map((poi) => {
+          const poiMeta = POI_CATEGORY_META[poi.category];
+          return (
+            <Marker
+              key={poi.id}
+              position={wikiToLeaflet(poi.x, poi.y)}
+              icon={getPoiDivIcon(poi.category)}
+              zIndexOffset={-100}
+            >
+              <Tooltip
+                direction="top"
+                offset={[0, -15]}
+                opacity={1}
+                className="aurora-map-tooltip"
+              >
+                <span className="flex items-center gap-1.5">
+                  <span
+                    className="font-mono text-[0.625rem] font-semibold uppercase tracking-wide"
+                    style={{ color: poiMeta.color }}
+                  >
+                    {poiMeta.label}
+                  </span>
+                  <span className="text-[var(--text-muted)]">&middot;</span>
+                  <span className="font-medium text-[var(--text-primary)]">{poi.title}</span>
+                </span>
+              </Tooltip>
+              <Popup minWidth={230} maxWidth={290} autoPanPadding={[32, 32]}>
+                <PoiPopupContent poi={poi} />
+              </Popup>
+            </Marker>
+          );
+        })}
 
         {/* Trackable Obtainable Pins */}
         {visiblePins.map((pin) => {
@@ -352,6 +508,11 @@ export function MapCanvas({
             .map((id) => itemsById.get(id))
             .filter((item): item is ObtainableItem => Boolean(item));
           const isPulsing = pulsingPinId === pin.id;
+          const isSpiderfied = Boolean(activeSpiderfy && pin.id in activeSpiderfy.positions);
+          const position = activeSpiderfy?.positions[pin.id] ?? wikiToLeaflet(pin.x, pin.y);
+          const catMeta = ITEM_CATEGORY_META[pin.category];
+          const doneCount = pin.itemIds.filter((id) => Boolean(obtainedItems[id])).length;
+          const totalCount = pin.itemIds.length;
 
           return (
             <Marker
@@ -359,10 +520,35 @@ export function MapCanvas({
               ref={(ref) => {
                 markerRefs.current[pin.id] = ref;
               }}
-              position={wikiToLeaflet(pin.x, pin.y)}
+              position={position}
               icon={buildPinIcon(pin)}
-              zIndexOffset={isPulsing ? 400 : 100}
+              zIndexOffset={isPulsing ? 500 : isSpiderfied ? 350 : 100}
+              eventHandlers={{
+                click: () => handleObtainablePinClick(pin),
+              }}
             >
+              <Tooltip
+                direction="top"
+                offset={[0, -18]}
+                opacity={1}
+                className="aurora-map-tooltip"
+              >
+                <span className="flex items-center gap-1.5">
+                  <span
+                    className="font-mono text-[0.625rem] font-semibold uppercase tracking-wide"
+                    style={{ color: catMeta.color }}
+                  >
+                    {PIN_CATEGORY_SINGULAR[pin.category]}
+                  </span>
+                  <span className="text-[var(--text-muted)]">&middot;</span>
+                  <span className="font-medium text-[var(--text-primary)]">{pin.title}</span>
+                  {totalCount > 1 && (
+                    <span className="nixie-counter ml-0.5 text-[0.625rem] font-semibold text-[var(--text-secondary)]">
+                      ({doneCount}/{totalCount})
+                    </span>
+                  )}
+                </span>
+              </Tooltip>
               <Popup minWidth={280} maxWidth={330} autoPanPadding={[40, 40]}>
                 <PinPopupContent
                   pin={pin}

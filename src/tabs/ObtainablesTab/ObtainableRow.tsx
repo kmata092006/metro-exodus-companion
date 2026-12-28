@@ -72,7 +72,19 @@ export function ObtainableRow({
   const activeProfileId = useProgressStore((s) => s.activeProfileId);
   const [isEditing, setIsEditing] = useState(false);
   const [draftNote, setDraftNote] = useState('');
+  const [justChecked, setJustChecked] = useState(false);
+  const prevObtainedRef = useRef(obtained);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!prevObtainedRef.current && obtained) {
+      setJustChecked(true);
+      const timer = window.setTimeout(() => setJustChecked(false), 240);
+      prevObtainedRef.current = obtained;
+      return () => window.clearTimeout(timer);
+    }
+    prevObtainedRef.current = obtained;
+  }, [obtained]);
 
   // Profile switch: discard unapplied draft and close the textbox.
   useEffect(() => {
@@ -144,7 +156,7 @@ export function ObtainableRow({
       tabIndex={0}
       onClick={() => onToggle(item.id)}
       onKeyDown={handleRowKeyDown}
-      className={`group cursor-pointer px-4 py-3.5 transition-colors duration-150 sm:px-5 ${
+      className={`group cursor-pointer px-4 py-3.5 sm:px-5 ${
         obtained
           ? 'bg-[#101216]/75 hover:bg-[#15181e]'
           : 'hover:bg-[var(--bg-card-hover)]/70'
@@ -154,11 +166,11 @@ export function ObtainableRow({
         {/* Custom Animated Checkbox */}
         <span
           aria-hidden="true"
-          className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-all duration-150 ${
+          className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
             obtained
               ? 'border-[var(--accent-completed)] bg-[var(--accent-completed)] text-white shadow-[0_0_8px_rgba(78,159,88,0.35)]'
               : 'border-[var(--border-hover)] bg-[var(--bg-chrome)] group-hover:border-[var(--accent-nixie)]'
-          }`}
+          } ${justChecked ? 'check-pop-active' : ''}`}
         >
           {obtained && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
         </span>
@@ -173,7 +185,7 @@ export function ObtainableRow({
             )}
 
             <span
-              className={`text-sm font-medium transition-colors sm:text-[0.9375rem] ${
+              className={`text-sm font-medium sm:text-[0.9375rem] ${
                 obtained
                   ? 'text-[var(--text-muted)] line-through'
                   : 'interactive-label-hover text-[var(--text-primary)]'
@@ -255,9 +267,9 @@ export function ObtainableRow({
                 type="button"
                 onClick={handleLocate}
                 aria-label={`Locate ${item.name} on map`}
-                className="launcher-control inline-flex min-h-[28px] items-center gap-1 rounded-md border border-[var(--pill-postcard-border)] bg-[var(--pill-postcard-bg)] px-2 py-1 font-mono text-[0.6875rem] font-medium text-[var(--pill-postcard-text)] hover:brightness-110"
+                className="launcher-control action-pop inline-flex min-h-[28px] cursor-pointer items-center gap-1 rounded-md border border-[var(--pill-postcard-border)] bg-[var(--pill-postcard-bg)] px-2 py-1 font-mono text-[0.6875rem] font-medium text-[var(--pill-postcard-text)] hover:brightness-110"
               >
-                <MapPin className="h-3 w-3 shrink-0" strokeWidth={2.25} />
+                <MapPin className="action-icon-lift h-3 w-3 shrink-0" strokeWidth={2.25} />
                 <span>Locate on Map</span>
               </button>
             )}
@@ -265,7 +277,7 @@ export function ObtainableRow({
             <button
               type="button"
               onClick={handleToggleNote}
-              className={`launcher-control inline-flex min-h-[28px] items-center gap-1 rounded-md border px-2 py-1 font-mono text-[0.6875rem] transition-colors ${
+              className={`launcher-control inline-flex min-h-[28px] items-center gap-1 rounded-md border px-2 py-1 font-mono text-[0.6875rem] ${
                 hasNote
                   ? 'border-[var(--pill-diary-border)] bg-[var(--pill-diary-bg)] text-[var(--pill-diary-text)]'
                   : 'border-transparent text-[var(--text-muted)] hover:border-[var(--border-hairline)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]'
@@ -290,7 +302,7 @@ export function ObtainableRow({
                 setIsEditing(false);
               }}
               aria-label={`Delete note for ${item.name}`}
-              className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[0.6875rem] text-[var(--pill-missable-text)] transition-colors hover:bg-[var(--pill-missable-bg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-nixie)]"
+              className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[0.6875rem] text-[var(--pill-missable-text)] hover:bg-[var(--pill-missable-bg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-nixie)]"
             >
               <X className="h-3 w-3 shrink-0" strokeWidth={2.25} />
               <span>Delete Note</span>

@@ -216,7 +216,7 @@ export function CollectiblesSubtabView() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search item name, location, chapter, type, tag, or notes…"
+                placeholder="Search 132 collectibles (diaries, postcards, music, stashes)…"
                 aria-label="Search collectibles"
                 className="h-10 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-sidebar)] pl-10 pr-9 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-nixie)] focus:outline-none"
               />

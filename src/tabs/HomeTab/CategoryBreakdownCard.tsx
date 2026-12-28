@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { BarChart3, PieChart, Target } from 'lucide-react';
+import { BarChart3, PieChart, TrendingUp } from 'lucide-react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import type { CategoryBreakdownEntry } from '../../store/progressStats';
 
@@ -10,7 +10,7 @@ interface CategoryBreakdownCardProps {
   overallPercent: number;
 }
 
-type ChartMode = 'pie' | 'bar' | 'radial';
+type ChartMode = 'pie' | 'bar' | 'line';
 
 const RING_SIZE = 180;
 const RING_CENTER = RING_SIZE / 2;
@@ -130,7 +130,7 @@ export function CategoryBreakdownCard({
               [
                 { id: 'pie', label: 'Pie / Donut', icon: PieChart },
                 { id: 'bar', label: 'Bar chart', icon: BarChart3 },
-                { id: 'radial', label: 'Radial rings', icon: Target },
+                { id: 'line', label: 'Line / Area chart', icon: TrendingUp },
               ] as Array<{ id: ChartMode; label: string; icon: typeof PieChart }>
             ).map((mode) => {
               const Icon = mode.icon;
@@ -253,7 +253,7 @@ export function CategoryBreakdownCard({
                           r={RING_RADIUS}
                           fill="none"
                           stroke={seg.entry.strokeColor}
-                          strokeWidth={isHovered ? RING_STROKE + 4 : RING_STROKE}
+                          strokeWidth={isHovered && !reducedMotion ? RING_STROKE + 4 : RING_STROKE}
                           strokeDasharray={`${seg.arcLength} ${RING_CIRCUMFERENCE}`}
                           strokeDashoffset={seg.dashOffset}
                           onMouseEnter={() => setHoveredCat(seg.entry.category)}
@@ -411,8 +411,8 @@ export function CategoryBreakdownCard({
                       height={maxH}
                       rx={4}
                       fill="#1b1e25"
-                      stroke="#2a2f3a"
-                      strokeWidth={1}
+                      stroke={isHovered ? entry.strokeColor : '#2a2f3a'}
+                      strokeWidth={isHovered ? 1.5 : 1}
                     />
                     <rect
                       x={x}
@@ -440,64 +440,158 @@ export function CategoryBreakdownCard({
           </div>
         )}
 
-        {chartMode === 'radial' && (
-          <div className="relative h-[180px] w-[180px]">
-            <svg
-              viewBox="0 0 180 180"
-              className="h-full w-full -rotate-90 overflow-visible"
-              role="img"
-              aria-label="Concentric radial progress rings for all 8 categories"
-            >
-              {categories.map((entry, idx) => {
-                const r = 80 - idx * 8.5;
-                const circ = 2 * Math.PI * r;
-                const filled = (entry.percent / 100) * circ;
-                const isHovered = hoveredCat === entry.category;
-                const dimmed = hoveredCat !== null && !isHovered;
+        {chartMode === 'line' && (
+          <div className="w-full">
+            {(() => {
+              const leftX = 42;
+              const rightX = 298;
+              const topY = 20;
+              const bottomY = 122;
+              const plotH = bottomY - topY;
+              const count = Math.max(1, categories.length - 1);
 
-                return (
-                  <g
-                    key={entry.category}
-                    onMouseEnter={() => setHoveredCat(entry.category)}
-                    className="chart-spring-item cursor-pointer"
-                    style={{
-                      opacity: dimmed ? 0.3 : 1,
-                      filter: isHovered ? `drop-shadow(0 0 7px ${entry.strokeColor})` : 'none',
-                    }}
-                  >
-                    <circle
-                      cx={90}
-                      cy={90}
-                      r={r}
+              const points = categories.map((entry, idx) => {
+                const x = leftX + (idx / count) * (rightX - leftX);
+                const y = bottomY - (entry.percent / 100) * plotH;
+                const shortLabel = entry.label
+                  .replace('Night Hunter Stashes', 'Stash')
+                  .replace('Suit Upgrades', 'Suit')
+                  .replace('Base Weapons', 'Guns')
+                  .replace('Weapon Mods', 'Mods')
+                  .replace('Crew Items', 'Crew')
+                  .replace('Sheet Music', 'Music')
+                  .replace('Postcards', 'Cards')
+                  .replace('Diaries', 'Diary');
+                return { entry, x, y, shortLabel };
+              });
+
+              const polylineStr = points.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+              const first = points[0];
+              const last = points[points.length - 1];
+              const areaPath =
+                first && last
+                  ? `M ${first.x.toFixed(1)} ${bottomY} L ${points
+                      .map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
+                      .join(' L ')} L ${last.x.toFixed(1)} ${bottomY} Z`
+                  : '';
+
+              return (
+                <svg
+                  viewBox="0 0 320 156"
+                  className="h-[168px] w-full overflow-visible"
+                  role="img"
+                  aria-label="Category completion percentage line and area chart"
+                >
+                  <defs>
+                    <linearGradient id="aurora-cat-area-grad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#e59a3c" stopOpacity="0.28" />
+                      <stop offset="100%" stopColor="#e59a3c" stopOpacity="0.02" />
+                    </linearGradient>
+                  </defs>
+
+                  {[0, 50, 100].map((tick) => {
+                    const y = bottomY - (tick / 100) * plotH;
+                    return (
+                      <g key={tick}>
+                        <line
+                          x1="28"
+                          y1={y}
+                          x2="312"
+                          y2={y}
+                          stroke="#2a2f3a"
+                          strokeWidth="1"
+                          strokeDasharray={tick === 0 ? undefined : '3 3'}
+                        />
+                        <text
+                          x="22"
+                          y={y + 3}
+                          textAnchor="end"
+                          fill="#7c8596"
+                          fontSize="8.5"
+                          fontFamily="var(--font-mono)"
+                        >
+                          {tick}%
+                        </text>
+                      </g>
+                    );
+                  })}
+
+                  {areaPath && <path d={areaPath} fill="url(#aurora-cat-area-grad)" />}
+
+                  {polylineStr && (
+                    <polyline
                       fill="none"
-                      stroke="#1d212b"
-                      strokeWidth={isHovered ? 7.5 : 6}
+                      stroke="#e59a3c"
+                      strokeWidth="2"
+                      strokeLinejoin="round"
+                      strokeLinecap="round"
+                      points={polylineStr}
                     />
-                    {entry.completed > 0 && (
-                      <circle
-                        cx={90}
-                        cy={90}
-                        r={r}
-                        fill="none"
-                        stroke={entry.strokeColor}
-                        strokeWidth={isHovered ? 7.5 : 6}
-                        strokeLinecap="round"
-                        strokeDasharray={`${filled} ${circ}`}
-                      />
-                    )}
-                  </g>
-                );
-              })}
-            </svg>
+                  )}
+
+                  {points.map(({ entry, x, y, shortLabel }) => {
+                    const isHovered = hoveredCat === entry.category;
+                    const dimmed = hoveredCat !== null && !isHovered;
+                    return (
+                      <g
+                        key={entry.category}
+                        tabIndex={0}
+                        onMouseEnter={() => setHoveredCat(entry.category)}
+                        onFocus={() => setHoveredCat(entry.category)}
+                        onBlur={() => setHoveredCat(null)}
+                        className="cursor-pointer focus:outline-none"
+                        style={{ opacity: dimmed ? 0.35 : 1 }}
+                      >
+                        <line
+                          x1={x}
+                          y1={topY}
+                          x2={x}
+                          y2={bottomY}
+                          stroke={entry.strokeColor}
+                          strokeWidth={1}
+                          strokeDasharray="2 3"
+                          opacity={isHovered ? 0.6 : 0}
+                        />
+                        <circle cx={x} cy={y} r={14} fill="transparent" />
+                        <circle
+                          cx={x}
+                          cy={y}
+                          r={4.5}
+                          fill={entry.strokeColor}
+                          stroke={isHovered ? '#f0f2f5' : '#0e0f12'}
+                          strokeWidth={isHovered ? 2 : 1.5}
+                          className="chart-spring-item"
+                          style={{
+                            transform: isHovered && !reducedMotion ? 'scale(1.45)' : 'none',
+                            filter: isHovered ? `drop-shadow(0 0 8px ${entry.strokeColor})` : 'none',
+                          }}
+                        />
+                        <text
+                          x={x}
+                          y={138}
+                          textAnchor="middle"
+                          fill={isHovered ? entry.textColor : '#9ca3b2'}
+                          fontSize="8.5"
+                          fontFamily="var(--font-mono)"
+                          fontWeight={isHovered ? 700 : 500}
+                        >
+                          {shortLabel}
+                        </text>
+                      </g>
+                    );
+                  })}
+                </svg>
+              );
+            })()}
           </div>
         )}
 
-        {/* Color-Matched Hover Callout Strip */}
-        <div className="mt-3 flex min-h-[24px] w-full items-center justify-center border-t border-[var(--border-hairline)]/70 pt-2.5 text-xs">
+        {/* Color-Matched Hover Callout Strip (fixed height to prevent layout shift) */}
+        <div className="mt-2.5 flex h-10 w-full shrink-0 items-center justify-center overflow-hidden border-t border-[var(--border-hairline)]/70 px-2 pt-2 text-xs">
           {activeEntry ? (
-            <div className="flex flex-wrap items-center justify-center gap-2">
+            <div className="flex min-w-0 max-w-full items-center justify-center gap-2 whitespace-nowrap">
               <span
-                className="h-2.5 w-2.5 rounded-sm"
+                className="h-2.5 w-2.5 shrink-0 rounded-sm"
                 style={{
                   backgroundColor: activeEntry.strokeColor,
                   boxShadow: `0 0 8px ${activeEntry.strokeColor}`,
@@ -505,17 +599,17 @@ export function CategoryBreakdownCard({
                 aria-hidden="true"
               />
               <span
-                className="font-semibold"
+                className="truncate font-semibold"
                 style={{ color: activeEntry.textColor }}
               >
                 {activeEntry.label}
               </span>
-              <span className="nixie-counter text-[var(--text-secondary)]">
+              <span className="nixie-counter shrink-0 text-[var(--text-secondary)]">
                 {activeEntry.completed} / {activeEntry.total} ({activeEntry.percent}%)
               </span>
             </div>
           ) : (
-            <span className="font-mono text-[0.6875rem] text-[var(--text-muted)]">
+            <span className="truncate font-mono text-[0.6875rem] text-[var(--text-muted)]">
               Hover a segment to inspect category details
             </span>
           )}
@@ -532,26 +626,24 @@ export function CategoryBreakdownCard({
               key={entry.category}
               onMouseEnter={() => setHoveredCat(entry.category)}
               onMouseLeave={() => setHoveredCat(null)}
-              className={`space-y-1 rounded-md px-1.5 py-0.5 transition-colors ${
-                isHovered ? 'bg-[var(--bg-card-hover)]' : ''
-              }`}
+              className="space-y-1 px-1 py-0.5"
             >
               <div className="flex items-center justify-between gap-2 text-xs">
                 <div className="flex min-w-0 items-center gap-2">
                   <span
-                    className="h-2.5 w-2.5 shrink-0 rounded-sm border transition-transform"
+                    className="h-2.5 w-2.5 shrink-0 rounded-sm border transition-shadow duration-150"
                     style={{
                       backgroundColor: entry.strokeColor,
                       borderColor: entry.borderToken,
-                      transform: isHovered && !reducedMotion ? 'scale(1.2)' : 'scale(1)',
                       boxShadow: isHovered ? `0 0 8px ${entry.strokeColor}` : 'none',
                     }}
                     aria-hidden="true"
                   />
                   <span
-                    className="truncate font-medium transition-colors"
+                    className="truncate font-medium transition-[color,text-shadow] duration-150"
                     style={{
                       color: isHovered ? entry.textColor : 'var(--text-primary)',
+                      textShadow: isHovered ? `0 0 10px ${entry.strokeColor}` : 'none',
                     }}
                   >
                     {entry.label}

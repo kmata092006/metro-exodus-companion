@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { computePercent } from '../store/progressStats';
 
 interface NixieProgressBarProps {
@@ -28,6 +29,18 @@ export function NixieProgressBar({
   const safeCompleted = Math.max(0, Math.min(completed, total || 0));
   const percent = computePercent(safeCompleted, total);
   const isComplete = total > 0 && safeCompleted >= total;
+
+  const prevCompletedRef = useRef(safeCompleted);
+  const [sheenActive, setSheenActive] = useState(false);
+
+  useEffect(() => {
+    if (prevCompletedRef.current !== safeCompleted) {
+      prevCompletedRef.current = safeCompleted;
+      setSheenActive(true);
+      const timer = window.setTimeout(() => setSheenActive(false), 650);
+      return () => window.clearTimeout(timer);
+    }
+  }, [safeCompleted]);
 
   return (
     <div className={`space-y-1.5 ${className}`}>
@@ -73,7 +86,7 @@ export function NixieProgressBar({
         <div
           className={`nixie-progress-fill ${
             isComplete ? 'nixie-progress-fill--complete' : ''
-          }`}
+          } ${sheenActive ? 'nixie-progress-fill--sheen' : ''}`}
           style={{ width: `${percent}%` }}
         />
       </div>

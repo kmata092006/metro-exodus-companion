@@ -376,8 +376,9 @@ export function CommandPalette({
       className="launcher-modal-backdrop fixed inset-0 z-50 flex items-start justify-center px-4 pt-[12vh] pb-8"
     >
       <div
+        data-flashlight-modal="true"
         onClick={(e) => e.stopPropagation()}
-        className="launcher-modal-panel flex max-h-[72vh] w-full max-w-2xl flex-col overflow-hidden"
+        className="launcher-modal-panel launcher-palette-panel flex max-h-[72vh] w-full max-w-2xl flex-col overflow-hidden"
       >
         {/* Search Input Header */}
         <div className="flex shrink-0 items-center gap-3 border-b border-[var(--border-hairline)] px-4 py-3.5">
@@ -440,10 +441,10 @@ export function CommandPalette({
                         }}
                         role="option"
                         aria-selected={isSelected}
-                        className={`flex cursor-pointer items-center justify-between gap-3 rounded-lg border px-3 py-2.5 transition-colors ${
+                        className={`flex cursor-pointer items-center justify-between gap-3 rounded-lg border px-3 py-2.5 transition-none ${
                           isSelected
                             ? 'border-[var(--pill-diary-border)] bg-[var(--bg-card-hover)]'
-                            : 'border-transparent hover:bg-[var(--bg-sidebar)]'
+                            : 'border-transparent'
                         }`}
                       >
                         <div className="flex min-w-0 flex-1 items-center gap-3">

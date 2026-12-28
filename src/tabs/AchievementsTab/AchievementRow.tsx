@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { Check, EyeOff, Trophy } from 'lucide-react';
 import { CategoryPill } from '../../components/CategoryPill';
 import type { Achievement } from '../../types';
@@ -20,6 +21,18 @@ export function AchievementRow({
   const isDlc = achievement.segment === 'dlc';
   const isNgPlus = achievement.achievementGroup === 'ng_plus';
   const shouldMask = Boolean(achievement.isHidden && maskHiddenDetails && !unlocked);
+  const [justUnlocked, setJustUnlocked] = useState(false);
+  const prevUnlockedRef = useRef(unlocked);
+
+  useEffect(() => {
+    if (!prevUnlockedRef.current && unlocked) {
+      setJustUnlocked(true);
+      const timer = window.setTimeout(() => setJustUnlocked(false), 240);
+      prevUnlockedRef.current = unlocked;
+      return () => window.clearTimeout(timer);
+    }
+    prevUnlockedRef.current = unlocked;
+  }, [unlocked]);
 
   return (
     <div
@@ -42,11 +55,11 @@ export function AchievementRow({
       {/* Tactical Olive Trophy / Check Indicator */}
       <span
         aria-hidden="true"
-        className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-all ${
+        className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${
           unlocked
             ? 'border-[var(--accent-completed)] bg-[var(--accent-completed)] text-[#081209] shadow-[0_0_12px_rgba(78,159,88,0.4)]'
             : 'border-[var(--border-hover)] bg-[var(--bg-sidebar)] text-[var(--text-muted)] group-hover:border-[var(--accent-nixie)] group-hover:text-[var(--accent-nixie)]'
-        }`}
+        } ${justUnlocked ? 'check-pop-active' : ''}`}
       >
         {unlocked ? (
           <Check className="h-4 w-4" strokeWidth={3} />
@@ -59,7 +72,7 @@ export function AchievementRow({
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <span
-            className={`text-sm font-semibold transition-colors sm:text-[0.9375rem] ${
+            className={`text-sm font-semibold sm:text-[0.9375rem] ${
               unlocked
                 ? 'text-[var(--pill-suit-text)]'
                 : 'interactive-label-hover text-[var(--text-primary)]'

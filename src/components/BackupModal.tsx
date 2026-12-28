@@ -179,6 +179,7 @@ export function BackupModal({ open, onClose, onOpenSettings }: BackupModalProps)
       className="launcher-modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4"
     >
       <div
+        data-flashlight-modal="true"
         onClick={(e) => e.stopPropagation()}
         className="launcher-modal-panel flex max-h-[85vh] w-full max-w-xl flex-col overflow-hidden"
       >
@@ -223,7 +224,7 @@ export function BackupModal({ open, onClose, onOpenSettings }: BackupModalProps)
                 type="button"
                 disabled={exporting}
                 onClick={() => void handleExport()}
-                className="launcher-control inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[var(--accent-nixie)] px-4 text-xs font-semibold text-[#0E0F12] hover:brightness-110 disabled:opacity-60"
+                className="launcher-control inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-lg bg-[var(--accent-nixie)] px-4 text-xs font-semibold text-[#0E0F12] hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Download className="h-4 w-4" strokeWidth={2.25} />
                 {exporting ? 'Exporting…' : 'Export JSON'}
@@ -268,7 +269,7 @@ export function BackupModal({ open, onClose, onOpenSettings }: BackupModalProps)
                   onClose();
                   onOpenSettings();
                 }}
-                className="launcher-control shrink-0 text-xs font-medium text-[var(--accent-nixie)] hover:underline"
+                className="launcher-control shrink-0 cursor-pointer text-xs font-medium text-[var(--accent-nixie)] hover:underline"
               >
                 Change in Settings
               </button>
@@ -328,7 +329,7 @@ export function BackupModal({ open, onClose, onOpenSettings }: BackupModalProps)
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="launcher-control mt-1 inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[var(--border-hover)] bg-[var(--bg-card)] px-3.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-nixie)] hover:text-[var(--accent-nixie)]"
+                className="launcher-control mt-1 inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-hover)] bg-[var(--bg-card)] px-3.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-nixie)] hover:text-[var(--accent-nixie)]"
               >
                 <Upload className="h-3.5 w-3.5" strokeWidth={2} />
                 Choose File
@@ -371,14 +372,14 @@ export function BackupModal({ open, onClose, onOpenSettings }: BackupModalProps)
                   <button
                     type="button"
                     onClick={() => setPendingImport(null)}
-                    className="launcher-control h-8 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    className="launcher-control h-8 cursor-pointer rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   >
                     Cancel
                   </button>
                   <button
                     type="button"
                     onClick={handleConfirmImport}
-                    className="launcher-control h-8 rounded-lg bg-[var(--accent-completed)] px-3.5 text-xs font-semibold text-white hover:brightness-110"
+                    className="launcher-control h-8 cursor-pointer rounded-lg bg-[var(--accent-completed)] px-3.5 text-xs font-semibold text-white hover:brightness-110"
                   >
                     Overwrite &amp; Import
                   </button>

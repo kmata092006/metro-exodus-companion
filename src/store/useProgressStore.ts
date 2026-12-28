@@ -122,6 +122,7 @@ export interface ProgressStoreState extends UserProgressSave {
   duplicateProfile: (profileId: string) => string | null;
   resetProfile: (profileId: string) => void;
   deleteProfile: (profileId: string) => boolean;
+  deleteProfiles: (profileIds: string[]) => number;
   cycleProfileLock: (profileId: string) => void;
 
   // Settings / Export preferences / Danger Zone
@@ -176,13 +177,6 @@ export const useProgressStore = create<ProgressStoreState>()(
         const state = get();
         const active = state.profiles[state.activeProfileId];
         if (!active) return;
-        if (getEffectiveLockState(active) === 'locked') {
-          get().pushToast({
-            variant: 'warning',
-            message: `"${active.name}" is locked read-only. Unlock it in Profiles to edit items.`,
-          });
-          return;
-        }
         const nextVal = !active.obtainedItems[itemId];
         const now = new Date().toISOString();
         set({
@@ -192,6 +186,7 @@ export const useProgressStore = create<ProgressStoreState>()(
             ...state.profiles,
             [state.activeProfileId]: {
               ...active,
+              updatedAt: now,
               obtainedItems: {
                 ...active.obtainedItems,
                 [itemId]: nextVal,
@@ -205,13 +200,6 @@ export const useProgressStore = create<ProgressStoreState>()(
         const state = get();
         const active = state.profiles[state.activeProfileId];
         if (!active) return;
-        if (getEffectiveLockState(active) === 'locked') {
-          get().pushToast({
-            variant: 'warning',
-            message: `"${active.name}" is locked read-only. Unlock it in Profiles to edit items.`,
-          });
-          return;
-        }
         const now = new Date().toISOString();
         set({
           updatedAt: now,
@@ -220,6 +208,7 @@ export const useProgressStore = create<ProgressStoreState>()(
             ...state.profiles,
             [state.activeProfileId]: {
               ...active,
+              updatedAt: now,
               obtainedItems: {
                 ...active.obtainedItems,
                 [itemId]: obtained,
@@ -233,13 +222,6 @@ export const useProgressStore = create<ProgressStoreState>()(
         const state = get();
         const active = state.profiles[state.activeProfileId];
         if (!active) return;
-        if (getEffectiveLockState(active) === 'locked') {
-          get().pushToast({
-            variant: 'warning',
-            message: `"${active.name}" is locked read-only. Unlock it in Profiles to edit notes.`,
-          });
-          return;
-        }
         const nextNotes = { ...(active.itemNotes ?? {}) };
         if (note.trim().length === 0) {
           delete nextNotes[itemId];
@@ -254,6 +236,7 @@ export const useProgressStore = create<ProgressStoreState>()(
             ...state.profiles,
             [state.activeProfileId]: {
               ...active,
+              updatedAt: now,
               itemNotes: nextNotes,
             },
           },
@@ -288,6 +271,7 @@ export const useProgressStore = create<ProgressStoreState>()(
             ...state.profiles,
             [profileId]: {
               ...active,
+              updatedAt: now,
               obtainedItems: nextItems,
               itemNotes: nextNotes,
             },
@@ -310,6 +294,7 @@ export const useProgressStore = create<ProgressStoreState>()(
                   ...current.profiles,
                   [profileId]: {
                     ...existing,
+                    updatedAt: undoNow,
                     obtainedItems: prevItems,
                     itemNotes: prevNotes,
                   },
@@ -395,6 +380,7 @@ export const useProgressStore = create<ProgressStoreState>()(
           isNewGamePlus: Boolean(isNewGamePlus),
           lockState: 'unlocked',
           createdAt: now,
+          updatedAt: now,
           obtainedItems: {},
           itemNotes: {},
         };
@@ -421,7 +407,7 @@ export const useProgressStore = create<ProgressStoreState>()(
         if (getEffectiveLockState(target) === 'locked') {
           get().pushToast({
             variant: 'warning',
-            message: `"${target.name}" is locked read-only. Unlock it before editing.`,
+            message: `"${target.name}" profile is locked. Unlock it to rename or edit.`,
           });
           return;
         }
@@ -438,6 +424,7 @@ export const useProgressStore = create<ProgressStoreState>()(
               name: trimmedName,
               difficulty: difficulty !== undefined ? difficulty.trim() || undefined : target.difficulty,
               isNewGamePlus: isNewGamePlus !== undefined ? isNewGamePlus : target.isNewGamePlus,
+              updatedAt: now,
             },
           },
         });
@@ -454,7 +441,7 @@ export const useProgressStore = create<ProgressStoreState>()(
         if (getEffectiveLockState(source) === 'locked') {
           get().pushToast({
             variant: 'warning',
-            message: `"${source.name}" is fully locked (read-only). Unlock it to duplicate.`,
+            message: `"${source.name}" profile is locked. Unlock it to duplicate.`,
           });
           return null;
         }
@@ -473,6 +460,7 @@ export const useProgressStore = create<ProgressStoreState>()(
               name: copyName,
               lockState: 'unlocked',
               createdAt: now,
+              updatedAt: now,
               obtainedItems: { ...source.obtainedItems },
               itemNotes: { ...(source.itemNotes ?? {}) },
             },
@@ -506,6 +494,7 @@ export const useProgressStore = create<ProgressStoreState>()(
             ...state.profiles,
             [profileId]: {
               ...target,
+              updatedAt: now,
               obtainedItems: {},
               itemNotes: {},
             },
@@ -528,6 +517,7 @@ export const useProgressStore = create<ProgressStoreState>()(
                   ...current.profiles,
                   [profileId]: {
                     ...existing,
+                    updatedAt: undoNow,
                     obtainedItems: previousItems,
                     itemNotes: previousNotes,
                   },
@@ -574,6 +564,51 @@ export const useProgressStore = create<ProgressStoreState>()(
         return true;
       },
 
+      deleteProfiles: (profileIds) => {
+        const state = get();
+        const nextProfiles = { ...state.profiles };
+        const deletedNames: string[] = [];
+
+        for (const id of profileIds) {
+          const target = nextProfiles[id];
+          if (!target) continue;
+          if (getEffectiveLockState(target) !== 'unlocked') continue;
+          delete nextProfiles[id];
+          deletedNames.push(target.name);
+        }
+
+        if (deletedNames.length === 0) {
+          get().pushToast({
+            variant: 'warning',
+            message: 'No unlocked profiles were selected for deletion.',
+          });
+          return 0;
+        }
+
+        const remainingIds = Object.keys(nextProfiles);
+        const nextActiveId =
+          state.activeProfileId in nextProfiles
+            ? state.activeProfileId
+            : (remainingIds[0] ?? '');
+        const now = new Date().toISOString();
+
+        set({
+          profiles: nextProfiles,
+          activeProfileId: nextActiveId,
+          updatedAt: now,
+          lastSavedAt: now,
+        });
+
+        get().pushToast({
+          variant: 'info',
+          message:
+            deletedNames.length === 1
+              ? `Deleted profile "${deletedNames[0]}"`
+              : `Deleted ${deletedNames.length} playthrough profiles.`,
+        });
+        return deletedNames.length;
+      },
+
       cycleProfileLock: (profileId) => {
         const state = get();
         const target = state.profiles[profileId];
@@ -590,15 +625,16 @@ export const useProgressStore = create<ProgressStoreState>()(
             [profileId]: {
               ...target,
               lockState: next,
+              updatedAt: now,
             },
           },
         });
         const label =
           next === 'unlocked'
-            ? `"${target.name}" unlocked (full access)`
+            ? `"${target.name}" unlocked (all profile actions allowed)`
             : next === 'protected'
-              ? `"${target.name}" protected (editing allowed, reset/delete blocked)`
-              : `"${target.name}" fully locked (read-only)`;
+              ? `"${target.name}" protected (Rename & Duplicate allowed; Reset & Delete blocked)`
+              : `"${target.name}" profile locked (Rename, Duplicate, Reset & Delete disabled)`;
         get().pushToast({
           variant: next === 'locked' ? 'warning' : 'info',
           message: label,
@@ -862,15 +898,28 @@ export const useProgressStore = create<ProgressStoreState>()(
             nextProfiles[id] = {
               ...profile,
               lockState: profile.lockState ?? 'unlocked',
+              updatedAt: profile.updatedAt ?? profile.createdAt,
               obtainedItems: profile.obtainedItems ?? {},
               itemNotes: profile.itemNotes ?? {},
             };
           }
         }
 
+        const rawReduceMotion = persisted.appSettings?.reduceMotion as string | undefined;
+        const normalizedReduceMotion: AppSettings['reduceMotion'] =
+          rawReduceMotion === 'always' || rawReduceMotion === 'none'
+            ? 'none'
+            : rawReduceMotion === 'minimal'
+              ? 'minimal'
+              : 'full';
+
         const mergedAppSettings: AppSettings = {
           ...DEFAULT_APP_SETTINGS,
           ...(persisted.appSettings ?? {}),
+          reduceMotion: normalizedReduceMotion,
+          flashlightIncludeModals:
+            persisted.appSettings?.flashlightIncludeModals ??
+            DEFAULT_APP_SETTINGS.flashlightIncludeModals,
         };
 
         const existingVisible =

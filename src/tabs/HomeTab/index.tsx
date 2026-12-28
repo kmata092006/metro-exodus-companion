@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react';
+import { useMemo } from 'react';
 import {
   DatabaseBackup,
   Home as HomeIcon,
@@ -9,7 +9,6 @@ import { CategoryPill, type PillVariant } from '../../components/CategoryPill';
 import { NixieClock } from '../../components/NixieClock';
 import { NixieProgressBar } from '../../components/NixieProgressBar';
 import { ProfileLockGlyph } from '../../components/ProfileLockIcon';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
 import {
   computeAchievementsStats,
   computeCategoryBreakdown,
@@ -43,10 +42,6 @@ interface HomeTabProps {
 }
 
 export function HomeTab({ onOpenProfiles, onOpenBackup, onOpenSettings }: HomeTabProps) {
-  const headerRef = useRef<HTMLElement>(null);
-  const clockWrapRef = useRef<HTMLDivElement>(null);
-  const reducedMotion = useReducedMotion();
-
   const activeProfileId = useProgressStore((s) => s.activeProfileId);
   const profiles = useProgressStore((s) => s.profiles);
   const unlockedAchievements = useProgressStore((s) => s.unlockedAchievements);
@@ -83,43 +78,13 @@ export function HomeTab({ onOpenProfiles, onOpenBackup, onOpenSettings }: HomeTa
     [itemNotes],
   );
 
-  const handleHeaderMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (reducedMotion) return;
-    const header = headerRef.current;
-    if (!header) return;
-    const rect = header.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    header.style.setProperty('--spotlight-x', `${x}px`);
-    header.style.setProperty('--spotlight-y', `${y}px`);
-    header.style.setProperty('--spotlight-opacity', '1');
-
-    const clockEl = clockWrapRef.current;
-    if (clockEl) {
-      const cRect = clockEl.getBoundingClientRect();
-      const dx = Math.max(cRect.left - e.clientX, 0, e.clientX - cRect.right);
-      const dy = Math.max(cRect.top - e.clientY, 0, e.clientY - cRect.bottom);
-      const distance = Math.hypot(dx, dy);
-      const maxRange = 340;
-      const boost = Math.max(0, Math.min(1, 1 - distance / maxRange));
-      clockEl.style.setProperty('--led-boost', boost.toFixed(3));
-    }
-  };
-
-  const handleHeaderMouseLeave = () => {
-    headerRef.current?.style.setProperty('--spotlight-opacity', '0');
-    clockWrapRef.current?.style.setProperty('--led-boost', '0');
-  };
-
   const lockState = activeProfile?.lockState ?? 'unlocked';
 
   return (
     <div className="space-y-5">
       {/* Main Header Panel with Cursor Spotlight, Reactive Nixie Stealth Watch & Color Legend */}
       <header
-        ref={headerRef}
-        onMouseMove={handleHeaderMouseMove}
-        onMouseLeave={handleHeaderMouseLeave}
+        data-home-header="true"
         className="dossier-panel relative overflow-hidden p-5 sm:p-6"
       >
         <div className="home-header-spotlight" aria-hidden="true" />
@@ -138,7 +103,7 @@ export function HomeTab({ onOpenProfiles, onOpenBackup, onOpenSettings }: HomeTa
                 </h1>
                 {lockState === 'protected' && (
                   <span
-                    title="Profile protected: reset & deletion blocked, editing allowed"
+                    title="Protected — Reset & Delete blocked; Rename & Duplicate allowed"
                     className="inline-flex items-center gap-1 rounded-full border border-[var(--pill-diary-border)] bg-[var(--pill-diary-bg)] px-2 py-0.5 font-mono text-[0.6875rem] font-medium text-[#E59A3C]"
                   >
                     <ProfileLockGlyph lockState="protected" className="h-3 w-3" />
@@ -147,11 +112,11 @@ export function HomeTab({ onOpenProfiles, onOpenBackup, onOpenSettings }: HomeTa
                 )}
                 {lockState === 'locked' && (
                   <span
-                    title="Profile fully locked: read-only until unlocked"
+                    title="Profile Locked — Rename, Duplicate, Reset & Delete disabled"
                     className="inline-flex items-center gap-1 rounded-full border border-[var(--pill-missable-border)] bg-[var(--pill-missable-bg)] px-2 py-0.5 font-mono text-[0.6875rem] font-medium text-[#E05252]"
                   >
                     <ProfileLockGlyph lockState="locked" className="h-3 w-3" />
-                    Read-Only
+                    Profile Locked
                   </span>
                 )}
                 {activeProfile?.difficulty && (
@@ -206,7 +171,7 @@ export function HomeTab({ onOpenProfiles, onOpenBackup, onOpenSettings }: HomeTa
             </div>
           </div>
 
-          <div ref={clockWrapRef} className="flex shrink-0 lg:justify-end">
+          <div id="nixie-clock-wrap" className="flex shrink-0 lg:justify-end">
             <NixieClock />
           </div>
         </div>
@@ -226,7 +191,7 @@ export function HomeTab({ onOpenProfiles, onOpenBackup, onOpenSettings }: HomeTa
 
       {/* Top KPI & Completion Row (Static Panels) */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="dossier-panel p-4">
+        <div className="dossier-panel metric-tile metric-tile--amber p-4">
           <NixieProgressBar
             label="Overall Obtainables"
             completed={obtainStats.overall.completed}
@@ -239,7 +204,7 @@ export function HomeTab({ onOpenProfiles, onOpenBackup, onOpenSettings }: HomeTa
           </p>
         </div>
 
-        <div className="dossier-panel p-4">
+        <div className="dossier-panel metric-tile metric-tile--amber p-4">
           <NixieProgressBar
             label="Collectibles"
             completed={groupStats.collectibles.completed}
@@ -252,7 +217,7 @@ export function HomeTab({ onOpenProfiles, onOpenBackup, onOpenSettings }: HomeTa
           </p>
         </div>
 
-        <div className="dossier-panel p-4">
+        <div className="dossier-panel metric-tile metric-tile--cyan p-4">
           <NixieProgressBar
             label="Gear & Mods"
             completed={groupStats.gearMods.completed}
@@ -265,7 +230,7 @@ export function HomeTab({ onOpenProfiles, onOpenBackup, onOpenSettings }: HomeTa
           </p>
         </div>
 
-        <div className="dossier-panel p-4">
+        <div className="dossier-panel metric-tile metric-tile--olive p-4">
           <NixieProgressBar
             label="Global Achievements"
             completed={achStats.overall.completed}

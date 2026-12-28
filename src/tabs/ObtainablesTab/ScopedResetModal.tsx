@@ -38,6 +38,7 @@ export function ScopedResetModal({
       className="launcher-modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4"
     >
       <div
+        data-flashlight-modal="true"
         onClick={(e) => e.stopPropagation()}
         className="launcher-modal-panel w-full max-w-md p-6"
       >

@@ -31,6 +31,7 @@ export function TitleBar({
   disableWorkspaceActions = false,
 }: TitleBarProps) {
   const [isMaximized, setIsMaximized] = useState(false);
+  const [hasOpenModal, setHasOpenModal] = useState(false);
 
   const activeProfileId = useProgressStore((s) => s.activeProfileId);
   const profiles = useProgressStore((s) => s.profiles);
@@ -41,6 +42,21 @@ export function TitleBar({
     () => computeObtainablesStats(activeProfile?.obtainedItems ?? {}),
     [activeProfile?.obtainedItems],
   );
+
+  useEffect(() => {
+    const syncOpenModal = () => {
+      const open = Boolean(document.querySelector('[role="dialog"]'));
+      setHasOpenModal(open);
+      document.body.dataset.modalOpen = open ? 'true' : 'false';
+    };
+    syncOpenModal();
+    const observer = new MutationObserver(syncOpenModal);
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      observer.disconnect();
+      delete document.body.dataset.modalOpen;
+    };
+  }, []);
 
   useEffect(() => {
     if (!isTauriRuntime()) {
@@ -105,6 +121,14 @@ export function TitleBar({
 
   return (
     <>
+      {hasOpenModal && (
+        <div
+          data-tauri-drag-region
+          onDoubleClick={() => void handleToggleMaximize()}
+          aria-hidden="true"
+          className="fixed top-0 left-0 right-[8.5rem] z-[65] h-[var(--titlebar-height)]"
+        />
+      )}
       <header className="flex h-[var(--titlebar-height)] w-full shrink-0 select-none items-center gap-2 border-b border-[var(--border-hairline)] bg-[var(--bg-chrome)]">
       {/* Left Brand + Flexible Draggable Title Region */}
       <div
@@ -192,7 +216,7 @@ export function TitleBar({
           <span className="truncate">{activeProfile?.name ?? 'Playthrough'}</span>
           {activeProfile?.lockState === 'protected' && (
             <span
-              title="Profile protected (editing allowed, reset/delete blocked)"
+              title="Protected — Reset & Delete blocked; Rename & Duplicate allowed"
               className="inline-flex shrink-0 items-center text-[var(--accent-nixie)]"
             >
               <ProfileLockGlyph lockState="protected" className="h-3 w-3" />
@@ -200,7 +224,7 @@ export function TitleBar({
           )}
           {activeProfile?.lockState === 'locked' && (
             <span
-              title="Profile fully locked (read-only)"
+              title="Profile Locked — Rename, Duplicate, Reset & Delete disabled"
               className="inline-flex shrink-0 items-center text-[var(--accent-missable)]"
             >
               <ProfileLockGlyph lockState="locked" className="h-3 w-3" />

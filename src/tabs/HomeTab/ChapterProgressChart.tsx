@@ -27,7 +27,7 @@ function ChapterRow({
         type="button"
         onClick={() => onSelectChapter(chapter.id)}
         aria-label={`View ${chapter.name} obtainables: ${chapter.completed} of ${chapter.total} (${chapter.percent}%)`}
-        className="flex min-w-0 flex-1 items-center gap-3 rounded-lg border border-transparent px-2.5 py-2 text-left transition-colors hover:border-[var(--border-hover)] hover:bg-[var(--bg-card-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-nixie)]"
+        className="flex min-w-0 flex-1 items-center gap-3 rounded-lg border border-transparent px-2.5 py-2 text-left hover:border-[var(--border-hover)] hover:bg-[var(--bg-card-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-nixie)]"
       >
         {/* Chapter Label */}
         <div className="flex w-36 shrink-0 items-center gap-1.5 sm:w-44">

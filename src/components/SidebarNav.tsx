@@ -102,13 +102,13 @@ export function SidebarNav() {
           className={`launcher-control relative flex min-h-[44px] w-full items-center justify-between gap-2.5 rounded-lg px-3 text-left text-sm font-medium ${
             isHomeActive
               ? 'bg-[var(--bg-card-hover)] text-[var(--text-primary)]'
-              : 'text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]'
+              : 'sidebar-nav-item text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]'
           }`}
         >
           {isHomeActive && (
             <span
               aria-hidden="true"
-              className="absolute top-2 bottom-2 left-0 w-[3px] rounded-full bg-[var(--accent-nixie)]"
+              className="sidebar-active-indicator absolute top-2 bottom-2 left-0 w-[3px] rounded-full bg-[var(--accent-nixie)]"
               style={{ boxShadow: 'var(--glow-nixie-subtle)' }}
             />
           )}
@@ -124,9 +124,23 @@ export function SidebarNav() {
           </span>
         </button>
 
-        {/* Obtainables (Expandable Parent + Nested Subtabs) */}
+        {/* Obtainables (Unified Row Hover + Growing/Glowing Dropdown Arrow) */}
         <div>
-          <div className="relative flex items-center">
+          <div
+            className={`group/obt relative flex items-center rounded-lg ${
+              isObtainablesActive
+                ? 'bg-[var(--bg-card-hover)] text-[var(--text-primary)]'
+                : 'text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]'
+            }`}
+          >
+            {isObtainablesAllActive && (
+              <span
+                aria-hidden="true"
+                className="sidebar-active-indicator absolute top-2 bottom-2 left-0 w-[3px] rounded-full bg-[var(--accent-nixie)]"
+                style={{ boxShadow: 'var(--glow-nixie-subtle)' }}
+              />
+            )}
+
             <button
               type="button"
               onClick={() => {
@@ -134,23 +148,16 @@ export function SidebarNav() {
                 setObtainablesExpanded(true);
               }}
               aria-current={isObtainablesAllActive ? 'page' : undefined}
-              className={`launcher-control relative flex min-h-[44px] min-w-0 flex-1 items-center justify-between gap-2 rounded-l-lg pl-3 pr-1 text-left text-sm font-medium ${
-                isObtainablesActive
-                  ? 'bg-[var(--bg-card-hover)] text-[var(--text-primary)]'
-                  : 'text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]'
+              className={`flex min-h-[44px] min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 rounded-l-lg pl-3 pr-1 text-left text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-nixie)] ${
+                isObtainablesActive ? '' : 'sidebar-nav-item'
               }`}
             >
-              {isObtainablesAllActive && (
-                <span
-                  aria-hidden="true"
-                  className="absolute top-2 bottom-2 left-0 w-[3px] rounded-full bg-[var(--accent-nixie)]"
-                  style={{ boxShadow: 'var(--glow-nixie-subtle)' }}
-                />
-              )}
               <span className="flex min-w-0 items-center gap-2.5">
                 <ClipboardCheck
                   className={`h-4 w-4 shrink-0 ${
-                    isObtainablesActive ? 'text-[var(--accent-nixie)]' : 'text-[var(--text-muted)]'
+                    isObtainablesActive
+                      ? 'text-[var(--accent-nixie)]'
+                      : 'text-[var(--text-muted)] group-hover/obt:text-[var(--text-primary)]'
                   }`}
                   strokeWidth={2}
                   aria-hidden="true"
@@ -175,14 +182,10 @@ export function SidebarNav() {
               aria-label={
                 obtainablesExpanded ? 'Collapse obtainables subtabs' : 'Expand obtainables subtabs'
               }
-              className={`launcher-control flex min-h-[44px] w-8 shrink-0 items-center justify-center rounded-r-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] ${
-                isObtainablesActive
-                  ? 'bg-[var(--bg-card-hover)]'
-                  : 'hover:bg-[var(--bg-card)]'
-              }`}
+              className="group/chev flex min-h-[44px] w-8 shrink-0 cursor-pointer items-center justify-center rounded-r-lg text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-nixie)]"
             >
               <ChevronDown
-                className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                className={`h-3.5 w-3.5 transition-all duration-200 group-hover/chev:scale-125 group-hover/chev:text-[var(--accent-nixie)] group-hover/chev:drop-shadow-[0_0_6px_rgba(229,154,60,0.75)] motion-reduce:group-hover/chev:scale-100 ${
                   obtainablesExpanded ? 'rotate-0' : '-rotate-90'
                 }`}
                 strokeWidth={2.25}
@@ -205,13 +208,13 @@ export function SidebarNav() {
                       className={`launcher-control relative flex min-h-[40px] w-full items-center justify-between gap-2 rounded-lg px-2.5 text-left text-xs font-medium ${
                         isSubActive
                           ? 'bg-[var(--bg-card-hover)] text-[var(--text-primary)]'
-                          : 'text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]'
+                          : 'sidebar-nav-item text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]'
                       }`}
                     >
                       {isSubActive && (
                         <span
                           aria-hidden="true"
-                          className="absolute top-2 bottom-2 -left-[11px] w-[2px] rounded-full bg-[var(--accent-nixie)]"
+                          className="sidebar-active-indicator absolute top-2 bottom-2 -left-[11px] w-[2px] rounded-full bg-[var(--accent-nixie)]"
                         />
                       )}
                       <span className="flex min-w-0 items-center gap-2">
@@ -249,13 +252,13 @@ export function SidebarNav() {
           className={`launcher-control relative flex min-h-[44px] w-full items-center justify-between gap-2.5 rounded-lg px-3 text-left text-sm font-medium ${
             isMapActive
               ? 'bg-[var(--bg-card-hover)] text-[var(--text-primary)]'
-              : 'text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]'
+              : 'sidebar-nav-item text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]'
           }`}
         >
           {isMapActive && (
             <span
               aria-hidden="true"
-              className="absolute top-2 bottom-2 left-0 w-[3px] rounded-full bg-[var(--accent-nixie)]"
+              className="sidebar-active-indicator absolute top-2 bottom-2 left-0 w-[3px] rounded-full bg-[var(--accent-nixie)]"
               style={{ boxShadow: 'var(--glow-nixie-subtle)' }}
             />
           )}
@@ -288,13 +291,13 @@ export function SidebarNav() {
           className={`launcher-control relative flex min-h-[44px] w-full items-center justify-between gap-2.5 rounded-lg px-3 text-left text-sm font-medium ${
             isAchievementsActive
               ? 'bg-[var(--bg-card-hover)] text-[var(--text-primary)]'
-              : 'text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]'
+              : 'sidebar-nav-item text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]'
           }`}
         >
           {isAchievementsActive && (
             <span
               aria-hidden="true"
-              className="absolute top-2 bottom-2 left-0 w-[3px] rounded-full bg-[var(--accent-nixie)]"
+              className="sidebar-active-indicator absolute top-2 bottom-2 left-0 w-[3px] rounded-full bg-[var(--accent-nixie)]"
               style={{ boxShadow: 'var(--glow-nixie-subtle)' }}
             />
           )}
@@ -344,7 +347,7 @@ export function SidebarNav() {
                 className={`launcher-control flex min-h-[40px] w-full items-center justify-between gap-2 rounded-lg px-3 text-left text-xs font-medium ${
                   isSelected
                     ? 'bg-[var(--bg-card-hover)] text-[var(--text-primary)]'
-                    : 'text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]'
+                    : 'sidebar-nav-item text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 <span className="truncate">{chapter.name}</span>
@@ -387,7 +390,7 @@ export function SidebarNav() {
                 className={`launcher-control flex min-h-[40px] w-full items-center justify-between gap-2 rounded-lg px-3 text-left text-xs font-medium ${
                   isSelected
                     ? 'bg-[var(--bg-card-hover)] text-[var(--text-primary)]'
-                    : 'text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]'
+                    : 'sidebar-nav-item text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 <span className="truncate">Vladivostok</span>

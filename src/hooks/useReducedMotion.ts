@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useProgressStore } from '../store/useProgressStore';
+import type { ReduceMotionPref } from '../types';
 
-export function useReducedMotion(): boolean {
+export function useEffectsTier(): ReduceMotionPref {
   const reduceMotionPref = useProgressStore((s) => s.appSettings.reduceMotion);
   const [systemReduced, setSystemReduced] = useState<boolean>(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return false;
@@ -17,5 +18,11 @@ export function useReducedMotion(): boolean {
     return () => mq.removeEventListener('change', handler);
   }, []);
 
-  return reduceMotionPref === 'always' || systemReduced;
+  if (systemReduced || reduceMotionPref === 'none') return 'none';
+  if (reduceMotionPref === 'minimal') return 'minimal';
+  return 'full';
+}
+
+export function useReducedMotion(): boolean {
+  return useEffectsTier() !== 'full';
 }
