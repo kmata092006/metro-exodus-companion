@@ -5,7 +5,8 @@
 ## Current Status
 - **Completed & Committed:** Phase 0–7 (all changelogs preserved in `docs/phases/phase-0` through `phase-7-v4`)
 - **Completed & Validated (v1.0.0 + v2–v10 Polish):** Phase 8 ([phase-8-search-audit-packaging.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-search-audit-packaging.md) — `Ctrl+K` Global Command Palette, 100% offline/HCI audit, `.gitignore` `docs/temp/`, companion `resources/` folder, Windows NSIS installer) + v2 ([phase-8-v2-ui-and-bulk-delete.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-v2-ui-and-bulk-delete.md)) + v3 ([phase-8-v3-map-spiderfy-and-flashlight.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-v3-map-spiderfy-and-flashlight.md)) + v4 ([phase-8-v4-continuity-motion-and-modal-drag.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-v4-continuity-motion-and-modal-drag.md)) + v5 ([phase-8-v5-settings-tab-motion-and-selection.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-v5-settings-tab-motion-and-selection.md)) + v6 ([phase-8-v6-profile-lock-line-chart-and-motion.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-v6-profile-lock-line-chart-and-motion.md)) + v7 ([phase-8-v7-hover-polish-and-missable-height.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-v7-hover-polish-and-missable-height.md)) + v8 ([phase-8-v8-instant-crisp-hovers.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-v8-instant-crisp-hovers.md)) + v9 ([phase-8-v9-clean-highlight-hovers.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-v9-clean-highlight-hovers.md)) + v10 Smart-Flipping Difficulty Dropdown & `Full Effects` Hover Perf ([phase-8-v10-dropdown-flip-and-full-effects-perf.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-v10-dropdown-flip-and-full-effects-perf.md))
-- **Next:** User confirmation on Phase 8 v10 in `tauri dev`, then final NSIS installer rebuild (`npm.cmd run tauri build`)
+- **In Progress (`v1.0.1`):** Achievements Overhaul & Version Bump ([v1.0.1-achievements-overhaul.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/v1.0.1-achievements-overhaul.md) — exact `#01`–`#68` Steam order, 58 Standard + 10 Hidden, 7 inline progress counters, inline personal notes, Obtainables-aligned filters/headers, `v1.0.1` bump, dynamic README badge)
+- **Next:** User confirmation on `v1.0.1` in `tauri dev`, then final `v1.0.1` NSIS installer build (`npm.cmd run tauri build`)
 
 **Standing Rules for All Future Phases:**
 - At the end of every phase, always create/update `docs/phases/phase-<N>-<slug>.md` with a detailed changelog and refresh this `docs/HANDOFF.md` before finishing.
@@ -28,7 +29,8 @@
 | Phase 5 | Standalone Interactive Map (`L.CRS.Simple`, bundled pins, POI drawer) | Done & Committed (v1–v2) |
 | Phase 6 | Achievements Tracker (Global 68 achievements + filter pills) | Done & Committed (v1–v2) |
 | Phase 7 | Final Polish Wishlist (Settings, Onboarding/Locks, Home Upgrades) | Done & Committed (v1–v4) |
-| **Phase 8** | **Global Search Command Palette, Offline/HCI Audit & Windows NSIS Packaging** | **Done (v1–v10); NSIS rebuild paused awaiting user confirmation** |
+| **Phase 8** | **Global Search Command Palette, Offline/HCI Audit & Windows NSIS Packaging** | **Done (v1–v10)** |
+| **v1.0.1** | **Achievements Steam Catalog Sync, Hybrid Layout, Counters/Notes & Version Bump** | **Done; NSIS rebuild paused awaiting user confirmation** |
 
 ## Tech Stack Snapshot
 - **Desktop Shell:** Tauri v2 (Rust + Windows WebView2), frameless dark window (`decorations: false`, `dragDropEnabled: false`, `#0E0F12`), plugins: `@tauri-apps/plugin-dialog` + `@tauri-apps/plugin-fs`

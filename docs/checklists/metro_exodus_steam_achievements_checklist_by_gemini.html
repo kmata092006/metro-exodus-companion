@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metro Exodus — Steam Achievements Checklist</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            metro: {
+              bg: '#0c0d0f',
+              panel: '#141619',
+              card: '#1a1d21',
+              border: '#2a2f36',
+              amber: '#f59e0b',
+              amberGlow: '#fbbf24',
+              rust: '#b45309',
+              muted: '#8b949e',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0c0d0f;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(245, 158, 11, 0.06), transparent 35%),
+        radial-gradient(circle at 85% 10%, rgba(180, 83, 9, 0.05), transparent 30%);
+      color: #e6edf3;
+    }
+
+    /* Subtle Nixie-tube glow for primary stats */
+    .nixie-glow {
+      text-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+    }
+
+    /* Custom dark industrial scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0c0d0f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a2f36;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3d444d;
+    }
+
+    /* Hide native number input spinners for clean inline counters */
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+  <!-- Main Container -->
+  <div class="w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex-1">
+    <!-- Top Header / HUD Panel -->
+    <header class="bg-metro-panel border border-metro-border rounded-2xl p-5 sm:p-6 shadow-2xl mb-6">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+            <span class="font-mono text-xs uppercase tracking-widest text-amber-500/90 font-semibold">
+              Metro Exodus • Steam Achievements (68 Total)
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+            Steam Achievements Checklist
+          </h1>
+          <p class="text-sm text-metro-muted mt-1">
+            All 68 Steam achievements (58 standard + 10 hidden) listed in exact Steam order. Progress, counters, and notes save automatically in your browser.
+          </p>
+        </div>
+
+        <!-- Action Toolbar -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="copySummaryBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl border border-metro-border bg-metro-card hover:bg-white/[0.06] text-zinc-200 text-xs font-mono font-medium uppercase tracking-wider transition-colors flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="copySummaryLabel">Copy Summary</span>
+          </button>
+
+          <button
+            id="exportJsonBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl border border-metro-border bg-metro-card hover:bg-white/[0.06] text-zinc-200 text-xs font-mono font-medium uppercase tracking-wider transition-colors flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Export JSON
+          </button>
+
+          <button
+            id="importJsonBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl border border-metro-border bg-metro-card hover:bg-white/[0.06] text-zinc-200 text-xs font-mono font-medium uppercase tracking-wider transition-colors flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            Import JSON
+          </button>
+          <input id="importFileInput" type="file" accept="application/json,.json" class="hidden" />
+
+          <button
+            id="resetBtn"
+            type="button"
+            class="px-3 py-2 rounded-xl border border-red-900/60 bg-red-950/30 hover:bg-red-900/40 text-red-300 text-xs font-mono font-medium uppercase tracking-wider transition-colors flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Reset All
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Progress Bar Panel -->
+      <div class="bg-metro-card border border-metro-border rounded-xl p-4 mt-5">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="text-xs font-mono uppercase tracking-wider text-metro-muted">
+              Steam Achievements Obtained
+            </span>
+            <span class="text-[11px] font-mono text-zinc-400">
+              <span id="standardSubCount">Standard: 0 / 58</span>
+              <span class="mx-1.5 text-metro-border">|</span>
+              <span id="hiddenSubCount" class="text-violet-300/90">Hidden: 0 / 10</span>
+            </span>
+          </div>
+          <div class="flex items-baseline gap-3">
+            <span id="completionPercent" class="font-mono text-sm font-semibold text-emerald-400">
+              0%
+            </span>
+            <span id="completionCount" class="font-mono text-xl font-bold text-amber-400 nixie-glow">
+              0 / 68
+            </span>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-black/50 rounded-full overflow-hidden border border-metro-border/70">
+          <div
+            id="completionProgressBar"
+            class="h-full bg-gradient-to-r from-amber-600 via-amber-400 to-emerald-400 rounded-full transition-all duration-300"
+            style="width: 0%"
+          ></div>
+        </div>
+      </div>
+
+      <!-- 4-Card Breakdown Mini-HUD Grid -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+        <!-- Base Campaign -->
+        <div class="bg-metro-card border border-metro-border rounded-xl p-3">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-mono text-amber-300/90 truncate">Base Campaign</span>
+            <span id="countBaseCampaign" class="font-mono text-xs font-bold text-white shrink-0">0 / 49</span>
+          </div>
+          <div class="w-full h-1.5 bg-black/50 rounded-full overflow-hidden border border-metro-border/60">
+            <div id="barBaseCampaign" class="h-full bg-amber-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- New Game+ / Iron -->
+        <div class="bg-metro-card border border-metro-border rounded-xl p-3">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-mono text-orange-300/90 truncate">New Game+ / Iron</span>
+            <span id="countNgPlus" class="font-mono text-xs font-bold text-white shrink-0">0 / 3</span>
+          </div>
+          <div class="w-full h-1.5 bg-black/50 rounded-full overflow-hidden border border-metro-border/60">
+            <div id="barNgPlus" class="h-full bg-orange-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- The Two Colonels -->
+        <div class="bg-metro-card border border-metro-border rounded-xl p-3">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-mono text-sky-300/90 truncate">The Two Colonels</span>
+            <span id="countTwoColonels" class="font-mono text-xs font-bold text-white shrink-0">0 / 8</span>
+          </div>
+          <div class="w-full h-1.5 bg-black/50 rounded-full overflow-hidden border border-metro-border/60">
+            <div id="barTwoColonels" class="h-full bg-sky-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Sam's Story -->
+        <div class="bg-metro-card border border-metro-border rounded-xl p-3">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-mono text-emerald-300/90 truncate">Sam's Story</span>
+            <span id="countSamsStory" class="font-mono text-xs font-bold text-white shrink-0">0 / 8</span>
+          </div>
+          <div class="w-full h-1.5 bg-black/50 rounded-full overflow-hidden border border-metro-border/60">
+            <div id="barSamsStory" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status Feedback Banner -->
+      <div
+        id="statusBanner"
+        class="hidden mt-3 px-3.5 py-2 rounded-xl border text-xs font-mono flex items-center justify-between gap-2"
+      >
+        <span id="statusBannerText"></span>
+        <button id="dismissBannerBtn" type="button" class="opacity-70 hover:opacity-100 px-1" aria-label="Dismiss banner">✕</button>
+      </div>
+
+      <!-- Controls: Search + Status + Location/Chapter/DLC Filters -->
+      <div class="mt-5 space-y-3.5">
+        <div class="flex flex-col md:flex-row gap-3">
+          <div class="relative flex-1">
+            <svg
+              class="w-4 h-4 text-metro-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search title, Steam description, chapter, category, or notes..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-metro-card border border-metro-border text-sm text-white placeholder:text-metro-muted focus:outline-none focus:border-amber-500/70 focus:ring-1 focus:ring-amber-500/40 transition"
+            />
+          </div>
+
+          <div class="flex bg-metro-card border border-metro-border rounded-xl p-1 gap-1 self-start md:self-auto">
+            <button
+              type="button"
+              data-status="all"
+              class="status-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors bg-amber-500 text-black"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              data-status="obtained"
+              class="status-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors text-metro-muted hover:text-white"
+            >
+              Obtained
+            </button>
+            <button
+              type="button"
+              data-status="remaining"
+              class="status-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors text-metro-muted hover:text-white"
+            >
+              Remaining
+            </button>
+          </div>
+        </div>
+
+        <!-- Location / Chapter / DLC Filter Pills -->
+        <div>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-metro-muted mb-1.5">
+            Filter by Location / Chapter / DLC
+          </div>
+          <div id="locationFilters" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Checklist Container -->
+    <main id="checklistContainer" class="space-y-6"></main>
+
+    <!-- Empty State -->
+    <div
+      id="emptyState"
+      class="hidden bg-metro-panel border border-metro-border rounded-2xl p-10 text-center"
+    >
+      <p class="font-mono text-sm text-metro-muted">
+        No Steam achievements match your current search or filters.
+      </p>
+    </div>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal (no native confirm()) -->
+  <div
+    id="resetModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+  >
+    <div class="bg-metro-panel border border-metro-border rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+      <h2 class="text-lg font-bold text-white">Reset Steam Achievements?</h2>
+      <p class="text-sm text-metro-muted mt-2">
+        This will uncheck all 68 achievements, reset all progress counters to 0, and clear personal notes saved in your browser.
+      </p>
+      <div class="flex justify-end gap-2.5 mt-6">
+        <button
+          id="cancelResetBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl border border-metro-border bg-metro-card hover:bg-zinc-800 text-sm text-zinc-200 transition-colors"
+        >
+          Cancel
+        </button>
+        <button
+          id="confirmResetBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-sm font-medium text-white transition-colors"
+        >
+          Reset All
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="w-full max-w-5xl mx-auto px-4 sm:px-6 pb-8 text-center">
+    <p class="font-mono text-xs text-metro-muted">
+      Metro Exodus • All 68 Steam achievements tracked locally under <span class="text-amber-400">mex_steam_achievements_checklist_v1</span>.
+    </p>
+  </footer>
+
+  <script>
+    // Exact verbatim Steam Achievements dataset (68 total: 58 Standard + 10 Hidden)
+    const ACHIEVEMENTS = [
+      // Standard Achievements (#01 - #58)
+      { id: 1, title: "Exodus", desc: "Complete the MOSCOW level.", location: "Moscow", group: "Base Campaign", hidden: false },
+      { id: 2, title: "Aurora", desc: "Name the locomotive.", location: "Moscow", group: "Base Campaign", hidden: false },
+      { id: 3, title: "Martian", desc: "Patch the Gasmask.", location: "General / Any Chapter", group: "Base Campaign", hidden: false },
+      { id: 4, title: "Regatta", desc: "Get into a boat.", location: "The Volga", group: "Base Campaign", hidden: false },
+      { id: 5, title: "Gunsmith", desc: "Install a modification of each category on a single weapon.", location: "General / Any Chapter", group: "Base Campaign", hidden: false },
+      { id: 6, title: "Railwayman", desc: "Get into the Trolley.", location: "The Volga", group: "Base Campaign", hidden: false },
+      { id: 7, title: "Handyman", desc: "Spend 500 consumable resources on crafting.", location: "General / Any Chapter", group: "Base Campaign", hidden: false },
+      { id: 8, title: "Long distance passenger", desc: "Find the passenger train car.", location: "The Volga", group: "Base Campaign", hidden: false },
+      { id: 9, title: "Lower the Bridge", desc: "Complete the VOLGA level.", location: "The Volga", group: "Base Campaign", hidden: false },
+      { id: 10, title: "Spoiled dinner", desc: "Complete the YAMANTAU level.", location: "Yamantau", group: "Base Campaign", hidden: false },
+      { id: 11, title: "Driver", desc: "Drive the Bukhanka.", location: "The Caspian", group: "Base Campaign", hidden: false },
+      { id: 12, title: "Complete road map", desc: "Find maps in the laboratory.", location: "The Caspian", group: "Base Campaign", hidden: false },
+      { id: 13, title: "Silent marksman", desc: "Kill 30 enemies with Tikhar.", location: "General / Any Chapter", group: "Base Campaign", hidden: false },
+      { id: 14, title: "Friend of the Crew", desc: "Find the guitar and teddy bear on the VOLGA level.", location: "The Volga", group: "Base Campaign", hidden: false },
+      { id: 15, title: "New order", desc: "Complete the CASPIAN level.", location: "The Caspian", group: "Base Campaign", hidden: false },
+      { id: 16, title: "Gor'ko!", desc: "Attend the wedding on the SUMMER level.", location: "Aurora / Summer", group: "Base Campaign", hidden: false },
+      { id: 17, title: "Sword of Damocles", desc: "Complete the TAIGA level.", location: "The Taiga", group: "Base Campaign", hidden: false },
+      { id: 18, title: "Putrification", desc: "Pass the putrid tunnel.", location: "The Dead City", group: "Base Campaign", hidden: false },
+      { id: 19, title: "Saboteur", desc: "Melee-kill or stun 50 enemies.", location: "General / Any Chapter", group: "Base Campaign", hidden: false, maxProgress: 50 },
+      { id: 20, title: "Antibiotic", desc: "Kill 300 mutants.", location: "General / Any Chapter", group: "Base Campaign", hidden: false, maxProgress: 300 },
+      { id: 21, title: "Fisherman", desc: "Kill the Catfish.", location: "The Volga", group: "Base Campaign", hidden: false },
+      { id: 22, title: "Master of the Forest", desc: "Stand your ground against the Bear at the first encounter.", location: "The Taiga", group: "Base Campaign", hidden: false },
+      { id: 23, title: "Join us on air", desc: "Find a tune on the radio.", location: "Aurora / Summer", group: "Base Campaign", hidden: false },
+      { id: 24, title: "Robin Hood", desc: "Kill 30 enemies with Crossbow.", location: "General / Any Chapter", group: "Base Campaign", hidden: false },
+      { id: 25, title: "Headhunter", desc: "Kill 300 human enemies.", location: "General / Any Chapter", group: "Base Campaign", hidden: false },
+      { id: 26, title: "5 o'clock", desc: "Take part in the Admiral's tea party on the TAIGA level.", location: "The Taiga", group: "Base Campaign", hidden: false },
+      { id: 27, title: "New Year", desc: "Celebrated the New Year in THE TWO COLONELS Chapter.", location: "The Two Colonels", group: "The Two Colonels", hidden: false },
+      { id: 28, title: "Duty and conscience", desc: "Make a moral choice in THE TWO COLONELS Chapter.", location: "The Two Colonels", group: "The Two Colonels", hidden: false },
+      { id: 29, title: "Father and son", desc: "Provide guidance for Kirill in THE TWO COLONELS Chapter.", location: "The Two Colonels", group: "The Two Colonels", hidden: false },
+      { id: 30, title: "Real Colonel", desc: "Complete THE TWO COLONELS Chapter.", location: "The Two Colonels", group: "The Two Colonels", hidden: false },
+      { id: 31, title: "Guide", desc: "Pass the Research Facility without killing a Blind One on the DEAD CITY level.", location: "The Dead City", group: "Base Campaign", hidden: false },
+      { id: 32, title: "Firebird", desc: "Kill a demon with fire.", location: "General / Any Chapter", group: "Base Campaign", hidden: false },
+      { id: 33, title: "The Last Hero", desc: "Complete the SAM'S STORY chapter.", location: "Sam's Story", group: "Sam's Story", hidden: false },
+      { id: 34, title: "Professional", desc: "Make at least one kill with every ranged weapon.", location: "General / Any Chapter", group: "Base Campaign", hidden: false, maxProgress: 10 },
+      { id: 35, title: "Last Breath", desc: "After running out of filters in a hazard zone, craft a new one while suffocating.", location: "General / Any Chapter", group: "Base Campaign", hidden: false },
+      { id: 36, title: "Kaleidoscope", desc: "Kill 3 enemies using sniper scope while wearing the Gas mask and using the Night Vision goggles.", location: "General / Any Chapter", group: "Base Campaign", hidden: false },
+      { id: 37, title: "Tidyman", desc: "Spend 500 chemical resources on cleaning weapons.", location: "General / Any Chapter", group: "Base Campaign", hidden: false },
+      { id: 38, title: "Trapper", desc: "Set all 5 traps in the SAM'S STORY chapter as the Captain requests.", location: "Sam's Story", group: "Sam's Story", hidden: false },
+      { id: 39, title: "Decommunization", desc: "Destroy the biggest statue in front of the children's camp on the TAIGA level.", location: "The Taiga", group: "Base Campaign", hidden: false },
+      { id: 40, title: "Lord of War", desc: "Collect all the upgrades for Sammy rifle and Stallion pistol in the SAM'S STORY chapter.", location: "Sam's Story", group: "Sam's Story", hidden: false },
+      { id: 41, title: "Roller coaster", desc: "Use the bucket lift on the CASPIAN level to reach the Oasis.", location: "The Caspian", group: "Base Campaign", hidden: false },
+      { id: 42, title: "Cinephile", desc: "Organize a documentary screening in the SAM'S STORY chapter.", location: "Sam's Story", group: "Sam's Story", hidden: false },
+      { id: 43, title: "Dressed for Success", desc: "Find all upgrades for Artyom's suit.", location: "General / Any Chapter", group: "Base Campaign", hidden: false },
+      { id: 44, title: "Stand back", desc: "Kill 50 enemies at long distance.", location: "General / Any Chapter", group: "Base Campaign", hidden: false },
+      { id: 45, title: "Untouchable", desc: "Complete SAM'S STORY on Normal or higher difficulty without dying in Batwing encounters.", location: "Sam's Story", group: "Sam's Story", hidden: false },
+      { id: 46, title: "A Man of Principle", desc: "Complete the SAM'S STORY chapter earning the Captain's full trust.", location: "Sam's Story", group: "Sam's Story", hidden: false },
+      { id: 47, title: "Hardcore", desc: "Complete the game in Ranger Hardcore mode.", location: "General / Any Chapter", group: "Base Campaign", hidden: false },
+      { id: 48, title: "The whole picture", desc: "Find all 9 hidden Diary pages in THE TWO COLONELS Chapter.", location: "The Two Colonels", group: "The Two Colonels", hidden: false },
+      { id: 49, title: "Mind you, it's quite heavy!", desc: "Kill 3 Nosalises with flamethrower's melee attack in THE TWO COLONELS Chapter.", location: "The Two Colonels", group: "The Two Colonels", hidden: false },
+      { id: 50, title: "Old world pictures", desc: "Find all 21 post cards.", location: "General / Any Chapter", group: "Base Campaign", hidden: false, maxProgress: 21 },
+      { id: 51, title: "Great Owl", desc: "Find all the Night Hunters' secret stashes in the SAM'S STORY chapter.", location: "Sam's Story", group: "Sam's Story", hidden: false },
+      { id: 52, title: "Forest child", desc: "Complete the TAIGA level without attacking anyone or getting noticed.", location: "The Taiga", group: "Base Campaign", hidden: false },
+      { id: 53, title: "Librarian", desc: "Find all 70 hidden Diary pages.", location: "General / Any Chapter", group: "Base Campaign", hidden: false, maxProgress: 70 },
+      { id: 54, title: "Mutation", desc: "Complete the game in New Game+ mode using any modification.", location: "New Game+", group: "New Game+ / Iron", hidden: false },
+      { id: 55, title: "It's just a scratch", desc: "Complete THE TWO COLONELS Chapter without using any Medkits on Normal or higher difficulty.", location: "The Two Colonels", group: "The Two Colonels", hidden: false },
+      { id: 56, title: "Music Lover", desc: "Collect all harmonica melodies in the SAM'S STORY chapter.", location: "Sam's Story", group: "Sam's Story", hidden: false },
+      { id: 57, title: "Toy seller", desc: "Find 3 toys in New Game+ mode: teddy bear, sun and fish.", location: "New Game+", group: "New Game+ / Iron", hidden: false },
+      { id: 58, title: "Iron Mode", desc: "Complete the game in Iron Mode.", location: "New Game+", group: "New Game+ / Iron", hidden: false },
+
+      // Hidden Achievements (#59 - #68)
+      { id: 59, title: "Righteous vengeance", desc: "Kill 90 cannibals.", location: "Yamantau", group: "Base Campaign", hidden: true },
+      { id: 60, title: "Alyosha", desc: "Alyosha doesn't get wounded.", location: "The Taiga", group: "Base Campaign", hidden: true },
+      { id: 61, title: "Duke", desc: "Duke survives.", location: "The Volga", group: "Base Campaign", hidden: true },
+      { id: 62, title: "Your Destination", desc: "Assume command of the Order.", location: "The Dead City", group: "Base Campaign", hidden: true },
+      { id: 63, title: "Damir", desc: "Damir stays with crew.", location: "The Caspian", group: "Base Campaign", hidden: true },
+      { id: 64, title: "Eternal Voyage", desc: "Save Anna by paying the ultimate price.", location: "The Dead City", group: "Base Campaign", hidden: true },
+      { id: 65, title: "Full Strength", desc: "Duke and Damir stay with the crew, Alyosha doesn't get wounded.", location: "The Dead City", group: "Base Campaign", hidden: true },
+      { id: 66, title: "Brakeman", desc: "Detach all train cars on the MOSCOW level.", location: "Moscow", group: "Base Campaign", hidden: true },
+      { id: 67, title: "Dodge master", desc: "Dodge all of the Blind One's throwing attacks in THE TWO COLONELS Chapter.", location: "The Two Colonels", group: "The Two Colonels", hidden: true },
+      { id: 68, title: "Carmaheddon", desc: "Make 50 kills with the Bukhanka.", location: "The Caspian", group: "Base Campaign", hidden: true }
+    ];
+
+    const LOCATION_FILTER_OPTIONS = [
+      { label: "All", value: "all" },
+      { label: "General / Any Chapter", value: "General / Any Chapter" },
+      { label: "Moscow", value: "Moscow" },
+      { label: "The Volga", value: "The Volga" },
+      { label: "Yamantau", value: "Yamantau" },
+      { label: "The Caspian", value: "The Caspian" },
+      { label: "Aurora / Summer", value: "Aurora / Summer" },
+      { label: "The Taiga", value: "The Taiga" },
+      { label: "The Dead City", value: "The Dead City" },
+      { label: "New Game+", value: "New Game+" },
+      { label: "The Two Colonels", value: "The Two Colonels" },
+      { label: "Sam's Story", value: "Sam's Story" },
+      { label: "Hidden Only", value: "hidden_only" }
+    ];
+
+    const STORAGE_KEY = "mex_steam_achievements_checklist_v1";
+
+    // Application State: { obtained: { [id]: boolean }, notes: { [id]: string }, counters: { [id]: number } }
+    let state = loadState();
+    let statusFilter = "all"; // 'all' | 'obtained' | 'remaining'
+    let locationFilter = "all"; // 'all' | 'hidden_only' | location string
+    let searchQuery = "";
+
+    // DOM References
+    const checklistContainer = document.getElementById("checklistContainer");
+    const emptyState = document.getElementById("emptyState");
+    const completionCount = document.getElementById("completionCount");
+    const completionPercent = document.getElementById("completionPercent");
+    const completionProgressBar = document.getElementById("completionProgressBar");
+    const standardSubCount = document.getElementById("standardSubCount");
+    const hiddenSubCount = document.getElementById("hiddenSubCount");
+
+    const countBaseCampaign = document.getElementById("countBaseCampaign");
+    const barBaseCampaign = document.getElementById("barBaseCampaign");
+    const countNgPlus = document.getElementById("countNgPlus");
+    const barNgPlus = document.getElementById("barNgPlus");
+    const countTwoColonels = document.getElementById("countTwoColonels");
+    const barTwoColonels = document.getElementById("barTwoColonels");
+    const countSamsStory = document.getElementById("countSamsStory");
+    const barSamsStory = document.getElementById("barSamsStory");
+
+    const searchInput = document.getElementById("searchInput");
+    const locationFilters = document.getElementById("locationFilters");
+    const statusBanner = document.getElementById("statusBanner");
+    const statusBannerText = document.getElementById("statusBannerText");
+    const dismissBannerBtn = document.getElementById("dismissBannerBtn");
+    const copySummaryBtn = document.getElementById("copySummaryBtn");
+    const copySummaryLabel = document.getElementById("copySummaryLabel");
+    const exportJsonBtn = document.getElementById("exportJsonBtn");
+    const importJsonBtn = document.getElementById("importJsonBtn");
+    const importFileInput = document.getElementById("importFileInput");
+    const resetBtn = document.getElementById("resetBtn");
+    const resetModal = document.getElementById("resetModal");
+    const cancelResetBtn = document.getElementById("cancelResetBtn");
+    const confirmResetBtn = document.getElementById("confirmResetBtn");
+
+    function createDefaultState() {
+      return { obtained: {}, notes: {}, counters: {} };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          obtained: parsed && typeof parsed.obtained === "object" && parsed.obtained !== null ? parsed.obtained : {},
+          notes: parsed && typeof parsed.notes === "object" && parsed.notes !== null ? parsed.notes : {},
+          counters: parsed && typeof parsed.counters === "object" && parsed.counters !== null ? parsed.counters : {}
+        };
+      } catch (err) {
+        return createDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        showBanner("Could not save to localStorage (storage quota or privacy mode).", "error");
+      }
+    }
+
+    function showBanner(message, type = "info") {
+      statusBanner.classList.remove(
+        "hidden",
+        "border-emerald-700/60", "bg-emerald-950/40", "text-emerald-300",
+        "border-red-700/60", "bg-red-950/40", "text-red-300",
+        "border-amber-700/60", "bg-amber-950/40", "text-amber-300"
+      );
+      if (type === "success") {
+        statusBanner.classList.add("border-emerald-700/60", "bg-emerald-950/40", "text-emerald-300");
+      } else if (type === "error") {
+        statusBanner.classList.add("border-red-700/60", "bg-red-950/40", "text-red-300");
+      } else {
+        statusBanner.classList.add("border-amber-700/60", "bg-amber-950/40", "text-amber-300");
+      }
+      statusBannerText.textContent = message;
+    }
+
+    function hideBanner() {
+      statusBanner.classList.add("hidden");
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Location badge color styling
+    function getLocationBadgeClasses(location) {
+      switch (location) {
+        case "The Two Colonels":
+          return "bg-sky-500/15 text-sky-300 border-sky-500/35";
+        case "Sam's Story":
+          return "bg-emerald-500/15 text-emerald-300 border-emerald-500/35";
+        case "New Game+":
+          return "bg-orange-500/15 text-orange-300 border-orange-500/35";
+        case "General / Any Chapter":
+          return "bg-zinc-800/80 text-zinc-300 border-metro-border";
+        default:
+          return "bg-amber-500/10 text-amber-300 border-amber-500/30";
+      }
+    }
+
+    // Toggle obtained state; sync progress counter to max when checking
+    function toggleAchievement(id) {
+      const item = ACHIEVEMENTS.find((a) => a.id === id);
+      if (!item) return;
+
+      const nextVal = !state.obtained[id];
+      state.obtained[id] = nextVal;
+
+      if (nextVal && item.maxProgress) {
+        const current = Number(state.counters[id] || 0);
+        if (current < item.maxProgress) {
+          state.counters[id] = item.maxProgress;
+        }
+      }
+
+      saveState();
+      render();
+    }
+
+    // Update inline progress counter; auto-marks obtained when reaching max
+    function setCounter(id, rawVal) {
+      const item = ACHIEVEMENTS.find((a) => a.id === id);
+      if (!item || !item.maxProgress) return;
+
+      let val = parseInt(rawVal, 10);
+      if (Number.isNaN(val)) val = 0;
+      val = Math.max(0, Math.min(item.maxProgress, val));
+
+      state.counters[id] = val;
+      if (val >= item.maxProgress) {
+        state.obtained[id] = true;
+      } else if (state.obtained[id]) {
+        state.obtained[id] = false;
+      }
+
+      saveState();
+      render();
+    }
+
+    function updateNote(id, value) {
+      state.notes[id] = value;
+      saveState();
+    }
+
+    // Build Location / Chapter / DLC filter pill row with item counts
+    function renderLocationFilters() {
+      locationFilters.innerHTML = "";
+      LOCATION_FILTER_OPTIONS.forEach((opt) => {
+        let count = 0;
+        if (opt.value === "all") {
+          count = ACHIEVEMENTS.length;
+        } else if (opt.value === "hidden_only") {
+          count = ACHIEVEMENTS.filter((a) => a.hidden).length;
+        } else {
+          count = ACHIEVEMENTS.filter((a) => a.location === opt.value).length;
+        }
+
+        const active = locationFilter === opt.value;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = `${opt.label} (${count})`;
+        btn.className = `px-2.5 py-1.5 rounded-lg text-xs font-mono border transition-colors ${
+          active
+            ? "border-amber-500/70 bg-amber-500/15 text-amber-300"
+            : "border-metro-border bg-metro-card text-metro-muted hover:text-white"
+        }`;
+        btn.addEventListener("click", () => {
+          locationFilter = opt.value;
+          renderLocationFilters();
+          render();
+        });
+        locationFilters.appendChild(btn);
+      });
+    }
+
+    // Update main HUD progress bar & 4-card breakdown
+    function updateProgress() {
+      const total = ACHIEVEMENTS.length;
+      const done = ACHIEVEMENTS.filter((a) => Boolean(state.obtained[a.id])).length;
+      const pct = Math.round((done / total) * 100);
+
+      completionCount.textContent = `${done} / ${total}`;
+      completionPercent.textContent = `${pct}%`;
+      completionProgressBar.style.width = `${pct}%`;
+
+      const stdTotal = ACHIEVEMENTS.filter((a) => !a.hidden).length;
+      const stdDone = ACHIEVEMENTS.filter((a) => !a.hidden && state.obtained[a.id]).length;
+      standardSubCount.textContent = `Standard: ${stdDone} / ${stdTotal}`;
+
+      const hidTotal = ACHIEVEMENTS.filter((a) => a.hidden).length;
+      const hidDone = ACHIEVEMENTS.filter((a) => a.hidden && state.obtained[a.id]).length;
+      hiddenSubCount.textContent = `Hidden: ${hidDone} / ${hidTotal}`;
+
+      const updateGroupCard = (groupName, countEl, barEl) => {
+        const items = ACHIEVEMENTS.filter((a) => a.group === groupName);
+        const gDone = items.filter((a) => Boolean(state.obtained[a.id])).length;
+        const gPct = items.length > 0 ? Math.round((gDone / items.length) * 100) : 0;
+        countEl.textContent = `${gDone} / ${items.length}`;
+        barEl.style.width = `${gPct}%`;
+      };
+
+      updateGroupCard("Base Campaign", countBaseCampaign, barBaseCampaign);
+      updateGroupCard("New Game+ / Iron", countNgPlus, barNgPlus);
+      updateGroupCard("The Two Colonels", countTwoColonels, barTwoColonels);
+      updateGroupCard("Sam's Story", countSamsStory, barSamsStory);
+    }
+
+    // Main render for Standard & Hidden sections
+    function render() {
+      updateProgress();
+      checklistContainer.innerHTML = "";
+
+      const q = searchQuery.trim().toLowerCase();
+      let anyRendered = false;
+
+      const sections = [
+        { title: "Standard Achievements", isHidden: false },
+        { title: "Hidden Achievements", isHidden: true }
+      ];
+
+      sections.forEach((sec) => {
+        const sectionAll = ACHIEVEMENTS.filter((a) => a.hidden === sec.isHidden);
+        const sectionDoneCount = sectionAll.filter((a) => Boolean(state.obtained[a.id])).length;
+
+        const filteredItems = sectionAll.filter((item) => {
+          const isObtained = Boolean(state.obtained[item.id]);
+          if (statusFilter === "obtained" && !isObtained) return false;
+          if (statusFilter === "remaining" && isObtained) return false;
+
+          if (locationFilter === "hidden_only" && !item.hidden) return false;
+          if (locationFilter !== "all" && locationFilter !== "hidden_only" && item.location !== locationFilter) {
+            return false;
+          }
+
+          if (q) {
+            const userNote = (state.notes[item.id] || "").toLowerCase();
+            const haystack = `${item.title} ${item.desc} ${item.location} ${item.group} ${item.hidden ? "hidden" : "standard"} ${userNote}`.toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (filteredItems.length === 0) return;
+        anyRendered = true;
+
+        const sectionEl = document.createElement("section");
+        sectionEl.className = "bg-metro-panel border border-metro-border rounded-2xl overflow-hidden shadow-lg";
+
+        const allDoneInSection = sectionDoneCount === sectionAll.length;
+        const header = document.createElement("div");
+        header.className =
+          "px-5 py-3.5 bg-metro-card/80 border-b border-metro-border flex flex-wrap items-center justify-between gap-2";
+        header.innerHTML = `
+          <h2 class="text-sm sm:text-base font-semibold text-white flex items-center gap-2.5">
+            <span class="w-1.5 h-4 rounded-full ${allDoneInSection ? "bg-emerald-500" : "bg-amber-500"}"></span>
+            ${escapeHtml(sec.title)}
+          </h2>
+          <span class="font-mono text-xs font-semibold ${allDoneInSection ? "text-emerald-400" : "text-amber-400"}">
+            ${sectionDoneCount} / ${sectionAll.length} obtained
+          </span>
+        `;
+        sectionEl.appendChild(header);
+
+        const list = document.createElement("div");
+        list.className = "divide-y divide-metro-border/70";
+
+        filteredItems.forEach((item) => {
+          const isObtained = Boolean(state.obtained[item.id]);
+          const userNote = state.notes[item.id] || "";
+          const hasNote = userNote.trim().length > 0;
+          const currentCount = item.maxProgress ? Number(state.counters[item.id] || 0) : 0;
+          const countPct = item.maxProgress ? Math.round((currentCount / item.maxProgress) * 100) : 0;
+
+          const row = document.createElement("div");
+          row.className = `px-4 sm:px-5 py-3.5 transition-colors ${
+            isObtained ? "bg-black/25 hover:bg-black/35" : "hover:bg-white/[0.03]"
+          }`;
+
+          const topRow = document.createElement("div");
+          topRow.className = "flex items-start gap-3.5";
+
+          // Interactive Checkbox Button
+          const checkBtn = document.createElement("button");
+          checkBtn.type = "button";
+          checkBtn.setAttribute("role", "checkbox");
+          checkBtn.setAttribute("aria-checked", String(isObtained));
+          checkBtn.setAttribute("aria-label", `Mark ${item.title} as obtained`);
+          checkBtn.className = `mt-0.5 w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition-colors ${
+            isObtained
+              ? "bg-emerald-500 border border-emerald-400 text-black shadow-sm"
+              : "bg-metro-bg border border-metro-border hover:border-amber-500/80 text-transparent"
+          }`;
+          checkBtn.innerHTML = `
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          `;
+          checkBtn.addEventListener("click", () => toggleAchievement(item.id));
+
+          // Content Column
+          const body = document.createElement("div");
+          body.className = "flex-1 min-w-0";
+
+          const hiddenBadge = item.hidden
+            ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md font-mono text-[10px] font-semibold uppercase tracking-wider border bg-violet-500/15 text-violet-300 border-violet-500/35">
+                HIDDEN
+              </span>`
+            : "";
+
+          const progressTrackerHTML = item.maxProgress
+            ? `
+              <div class="mt-2.5 flex flex-wrap items-center gap-2.5">
+                <div class="inline-flex items-center rounded-lg border border-metro-border bg-metro-bg overflow-hidden">
+                  <button
+                    type="button"
+                    data-dec="${item.id}"
+                    class="px-2.5 py-1 text-xs font-mono text-zinc-300 hover:bg-white/[0.08] hover:text-white transition-colors"
+                    aria-label="Decrease progress"
+                  >-</button>
+                  <input
+                    type="number"
+                    min="0"
+                    max="${item.maxProgress}"
+                    value="${currentCount}"
+                    data-counter-input="${item.id}"
+                    class="w-12 py-1 text-center bg-transparent font-mono text-xs text-amber-300 focus:outline-none"
+                    aria-label="Progress value"
+                  />
+                  <button
+                    type="button"
+                    data-inc="${item.id}"
+                    class="px-2.5 py-1 text-xs font-mono text-zinc-300 hover:bg-white/[0.08] hover:text-white transition-colors"
+                    aria-label="Increase progress"
+                  >+</button>
+                </div>
+                <span class="font-mono text-xs text-metro-muted">/ ${item.maxProgress}</span>
+                <div class="flex-1 min-w-[100px] max-w-[200px] h-1.5 bg-black/50 rounded-full overflow-hidden border border-metro-border/60">
+                  <div
+                    class="h-full rounded-full transition-all duration-200 ${
+                      isObtained ? "bg-emerald-400" : "bg-amber-400"
+                    }"
+                    style="width: ${countPct}%"
+                  ></div>
+                </div>
+              </div>
+            `
+            : "";
+
+          body.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs text-metro-muted">#${String(item.id).padStart(2, "0")}</span>
+                <span class="text-sm sm:text-[15px] font-semibold ${
+                  isObtained ? "line-through text-metro-muted" : "text-zinc-100"
+                }">
+                  ${escapeHtml(item.title)}
+                </span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md font-mono text-[11px] font-medium border ${getLocationBadgeClasses(item.location)}">
+                  ${escapeHtml(item.location)}
+                </span>
+                ${hiddenBadge}
+              </div>
+
+              <button
+                type="button"
+                data-note-toggle="${item.id}"
+                class="text-xs font-mono text-metro-muted hover:text-amber-300 transition-colors shrink-0"
+              >
+                ${hasNote ? "Edit Note" : "+ Note"}
+              </button>
+            </div>
+
+            <p class="text-xs sm:text-[13px] mt-1 ${
+              isObtained ? "text-zinc-600 line-through" : "text-metro-muted"
+            }">
+              ${escapeHtml(item.desc)}
+            </p>
+
+            ${progressTrackerHTML}
+
+            <div data-note-box="${item.id}" class="${hasNote ? "mt-2.5" : "hidden mt-2.5"}">
+              <input
+                type="text"
+                value="${escapeHtml(userNote)}"
+                placeholder="Add personal note..."
+                class="w-full px-3 py-1.5 rounded-xl bg-metro-bg border border-metro-border text-xs sm:text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-amber-500/60"
+              />
+            </div>
+          `;
+
+          // Wire inline counter controls if present
+          if (item.maxProgress) {
+            const decBtn = body.querySelector(`[data-dec="${item.id}"]`);
+            const incBtn = body.querySelector(`[data-inc="${item.id}"]`);
+            const counterInput = body.querySelector(`[data-counter-input="${item.id}"]`);
+
+            decBtn.addEventListener("click", () => setCounter(item.id, currentCount - 1));
+            incBtn.addEventListener("click", () => setCounter(item.id, currentCount + 1));
+            counterInput.addEventListener("change", (e) => setCounter(item.id, e.target.value));
+          }
+
+          // Wire note toggle & input
+          const noteToggle = body.querySelector(`[data-note-toggle="${item.id}"]`);
+          const noteBox = body.querySelector(`[data-note-box="${item.id}"]`);
+          const noteInput = noteBox.querySelector("input");
+
+          noteToggle.addEventListener("click", () => {
+            noteBox.classList.toggle("hidden");
+            if (!noteBox.classList.contains("hidden")) {
+              noteInput.focus();
+            }
+          });
+
+          noteInput.addEventListener("input", (e) => {
+            updateNote(item.id, e.target.value);
+            noteToggle.textContent = e.target.value.trim().length > 0 ? "Edit Note" : "+ Note";
+          });
+
+          topRow.appendChild(checkBtn);
+          topRow.appendChild(body);
+          row.appendChild(topRow);
+          list.appendChild(row);
+        });
+
+        sectionEl.appendChild(list);
+        checklistContainer.appendChild(sectionEl);
+      });
+
+      emptyState.classList.toggle("hidden", anyRendered);
+    }
+
+    // Build readable text summary for clipboard copy
+    function buildSummaryText() {
+      const done = ACHIEVEMENTS.filter((a) => Boolean(state.obtained[a.id])).length;
+      const lines = [`Metro Exodus — Steam Achievements Checklist (${done}/${ACHIEVEMENTS.length})`];
+
+      const addGroup = (label, items) => {
+        const gDone = items.filter((a) => Boolean(state.obtained[a.id])).length;
+        lines.push(`\n[${label}] (${gDone}/${items.length})`);
+        items.forEach((item) => {
+          const mark = state.obtained[item.id] ? "[x]" : "[ ]";
+          const prog = item.maxProgress ? ` (${state.counters[item.id] || 0}/${item.maxProgress})` : "";
+          const note = state.notes[item.id] ? ` — Note: ${state.notes[item.id]}` : "";
+          lines.push(`${mark} #${String(item.id).padStart(2, "0")} ${item.title}${prog} — ${item.desc}${note}`);
+        });
+      };
+
+      addGroup("Standard Achievements", ACHIEVEMENTS.filter((a) => !a.hidden));
+      addGroup("Hidden Achievements", ACHIEVEMENTS.filter((a) => a.hidden));
+      return lines.join("\n");
+    }
+
+    // Copy Summary using document.execCommand('copy') for reliable iFrame support
+    function copySummary() {
+      const text = buildSummaryText();
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+
+      let copied = false;
+      try {
+        copied = document.execCommand("copy");
+      } catch (_) {
+        copied = false;
+      }
+      document.body.removeChild(ta);
+
+      if (copied) {
+        copySummaryLabel.textContent = "Copied!";
+        showBanner("Steam achievements summary copied to clipboard.", "success");
+        setTimeout(() => {
+          copySummaryLabel.textContent = "Copy Summary";
+        }, 1800);
+      } else {
+        showBanner("Clipboard access blocked by browser. Try Export JSON instead.", "error");
+      }
+    }
+
+    // Export JSON download
+    function exportJson() {
+      const payload = {
+        app: STORAGE_KEY,
+        exportedAt: new Date().toISOString(),
+        obtainedCount: ACHIEVEMENTS.filter((a) => Boolean(state.obtained[a.id])).length,
+        totalCount: ACHIEVEMENTS.length,
+        state
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "mex-steam-achievements-checklist.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showBanner("Exported mex-steam-achievements-checklist.json.", "success");
+    }
+
+    // Import JSON file
+    function handleImportFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          const source = parsed.state && typeof parsed.state === "object" ? parsed.state : parsed;
+          const nextObtained = {};
+          const nextNotes = {};
+          const nextCounters = {};
+
+          ACHIEVEMENTS.forEach((a) => {
+            if (source.obtained && typeof source.obtained[a.id] === "boolean") {
+              nextObtained[a.id] = source.obtained[a.id];
+            }
+            if (source.notes && typeof source.notes[a.id] === "string") {
+              nextNotes[a.id] = source.notes[a.id];
+            }
+            if (a.maxProgress && source.counters && typeof source.counters[a.id] === "number") {
+              const clamped = Math.max(0, Math.min(a.maxProgress, Math.floor(source.counters[a.id])));
+              nextCounters[a.id] = clamped;
+            }
+          });
+
+          state = { obtained: nextObtained, notes: nextNotes, counters: nextCounters };
+          saveState();
+          render();
+          showBanner("Imported Steam achievements progress successfully.", "success");
+        } catch (err) {
+          showBanner("Invalid JSON file. Could not import checklist.", "error");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Event Listeners: Status Filter
+    document.querySelectorAll(".status-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        statusFilter = btn.dataset.status;
+        document.querySelectorAll(".status-btn").forEach((b) => {
+          const active = b.dataset.status === statusFilter;
+          b.className = `status-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors ${
+            active ? "bg-amber-500 text-black" : "text-metro-muted hover:text-white"
+          }`;
+        });
+        render();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      render();
+    });
+
+    dismissBannerBtn.addEventListener("click", hideBanner);
+    copySummaryBtn.addEventListener("click", copySummary);
+    exportJsonBtn.addEventListener("click", exportJson);
+    importJsonBtn.addEventListener("click", () => importFileInput.click());
+    importFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      handleImportFile(file);
+      e.target.value = "";
+    });
+
+    resetBtn.addEventListener("click", () => resetModal.classList.remove("hidden"));
+    cancelResetBtn.addEventListener("click", () => resetModal.classList.add("hidden"));
+    confirmResetBtn.addEventListener("click", () => {
+      state = createDefaultState();
+      saveState();
+      resetModal.classList.add("hidden");
+      render();
+      showBanner("Steam achievements checklist reset.", "info");
+    });
+    resetModal.addEventListener("click", (e) => {
+      if (e.target === resetModal) resetModal.classList.add("hidden");
+    });
+
+    // Initialize
+    renderLocationFilters();
+    render();
+  </script>
+</body>
+</html>

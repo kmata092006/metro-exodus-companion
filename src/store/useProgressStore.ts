@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { ACHIEVEMENTS } from '../data';
 import {
   ALL_ITEM_CATEGORIES,
   ALL_POI_CATEGORIES,
@@ -52,6 +53,8 @@ function createInitialSave(): UserProgressSave {
     activeProfileId: '',
     profiles: {},
     unlockedAchievements: {},
+    achievementProgress: {},
+    achievementNotes: {},
     exportPrefs: { ...DEFAULT_EXPORT_PREFS },
     appSettings: { ...DEFAULT_APP_SETTINGS },
     mapPrefs: {
@@ -106,8 +109,14 @@ export interface ProgressStoreState extends UserProgressSave {
   setItemNote: (itemId: string, note: string) => void;
   resetItemsByIds: (itemIds: string[], scopeLabel: string) => void;
 
-  // Tab 3 global achievement toggles
+  achievementProgress: Record<string, number>;
+  achievementLastManualProgress: Record<string, number>;
+  achievementNotes: Record<string, string>;
+
+  // Tab 3 global achievement toggles, counters & notes
   toggleAchievement: (achievementId: string) => void;
+  setAchievementProgress: (achievementId: string, value: number, maxProgress?: number) => void;
+  setAchievementNote: (achievementId: string, note: string) => void;
   resetAllAchievements: () => void;
 
   // Playthrough profile management
@@ -161,6 +170,9 @@ export const useProgressStore = create<ProgressStoreState>()(
   persist(
     (set, get) => ({
       ...initialSave,
+      achievementProgress: {},
+      achievementLastManualProgress: {},
+      achievementNotes: {},
       appSettings: { ...DEFAULT_APP_SETTINGS },
 
       activeTab: 'home',
@@ -312,24 +324,118 @@ export const useProgressStore = create<ProgressStoreState>()(
       toggleAchievement: (achievementId) => {
         const state = get();
         const now = new Date().toISOString();
+        const wasUnlocked = Boolean(state.unlockedAchievements[achievementId]);
+        const nextUnlockedVal = !wasUnlocked;
+        const ach = ACHIEVEMENTS.find((a) => a.id === achievementId);
+
+        let nextProgress = state.achievementProgress;
+        let nextLastManual = state.achievementLastManualProgress;
+
+        if (ach?.maxProgress) {
+          const maxP = ach.maxProgress;
+          const currentP = state.achievementProgress[achievementId] ?? 0;
+          if (nextUnlockedVal) {
+            const manualSnapshot =
+              currentP < maxP
+                ? currentP
+                : (state.achievementLastManualProgress[achievementId] ?? 0);
+            nextLastManual = {
+              ...state.achievementLastManualProgress,
+              [achievementId]: manualSnapshot,
+            };
+            nextProgress = {
+              ...state.achievementProgress,
+              [achievementId]: maxP,
+            };
+          } else {
+            const restored = state.achievementLastManualProgress[achievementId] ?? 0;
+            nextProgress = {
+              ...state.achievementProgress,
+              [achievementId]: restored,
+            };
+          }
+        }
+
         set({
           updatedAt: now,
           lastSavedAt: now,
           unlockedAchievements: {
             ...state.unlockedAchievements,
-            [achievementId]: !state.unlockedAchievements[achievementId],
+            [achievementId]: nextUnlockedVal,
           },
+          achievementProgress: nextProgress,
+          achievementLastManualProgress: nextLastManual,
+        });
+      },
+
+      setAchievementProgress: (achievementId, value, maxProgress) => {
+        const state = get();
+        const raw = Number.isFinite(value) ? Math.floor(value) : 0;
+        const clamped =
+          maxProgress !== undefined
+            ? Math.max(0, Math.min(maxProgress, raw))
+            : Math.max(0, raw);
+        const now = new Date().toISOString();
+
+        let nextUnlocked = state.unlockedAchievements;
+        let nextLastManual = state.achievementLastManualProgress;
+
+        if (maxProgress !== undefined) {
+          if (clamped >= maxProgress) {
+            nextUnlocked = { ...state.unlockedAchievements, [achievementId]: true };
+          } else {
+            nextLastManual = {
+              ...state.achievementLastManualProgress,
+              [achievementId]: clamped,
+            };
+            if (state.unlockedAchievements[achievementId]) {
+              nextUnlocked = { ...state.unlockedAchievements, [achievementId]: false };
+            }
+          }
+        }
+
+        set({
+          updatedAt: now,
+          lastSavedAt: now,
+          achievementProgress: {
+            ...state.achievementProgress,
+            [achievementId]: clamped,
+          },
+          achievementLastManualProgress: nextLastManual,
+          unlockedAchievements: nextUnlocked,
+        });
+      },
+
+      setAchievementNote: (achievementId, note) => {
+        const state = get();
+        const nextNotes = { ...state.achievementNotes };
+        if (note.trim().length === 0) {
+          delete nextNotes[achievementId];
+        } else {
+          nextNotes[achievementId] = note;
+        }
+        const now = new Date().toISOString();
+        set({
+          updatedAt: now,
+          lastSavedAt: now,
+          achievementNotes: nextNotes,
         });
       },
 
       resetAllAchievements: () => {
         const state = get();
         const prevUnlocked = { ...state.unlockedAchievements };
+        const prevProgress = { ...state.achievementProgress };
+        const prevLastManual = { ...state.achievementLastManualProgress };
+        const prevNotes = { ...state.achievementNotes };
         const now = new Date().toISOString();
         set({
           updatedAt: now,
           lastSavedAt: now,
           unlockedAchievements: {},
+          achievementProgress: {},
+          achievementLastManualProgress: {},
+          achievementNotes: {},
         });
         get().pushToast({
           variant: 'warning',
@@ -342,6 +448,9 @@ export const useProgressStore = create<ProgressStoreState>()(
                 updatedAt: undoNow,
                 lastSavedAt: undoNow,
                 unlockedAchievements: prevUnlocked,
+                achievementProgress: prevProgress,
+                achievementLastManualProgress: prevLastManual,
+                achievementNotes: prevNotes,
               });
               get().pushToast({
                 variant: 'info',
@@ -825,6 +934,9 @@ export const useProgressStore = create<ProgressStoreState>()(
           activeProfileId: save.activeProfileId,
           profiles: save.profiles,
           unlockedAchievements: save.unlockedAchievements,
+          achievementProgress: save.achievementProgress ?? {},
+          achievementLastManualProgress: {},
+          achievementNotes: save.achievementNotes ?? {},
           exportPrefs: save.exportPrefs ?? { ...DEFAULT_EXPORT_PREFS },
           appSettings: nextAppSettings,
           mapPrefs: save.mapPrefs,
@@ -845,6 +957,8 @@ export const useProgressStore = create<ProgressStoreState>()(
           activeProfileId: state.activeProfileId,
           profiles: state.profiles,
           unlockedAchievements: state.unlockedAchievements,
+          achievementProgress: state.achievementProgress,
+          achievementNotes: state.achievementNotes,
           exportPrefs: state.exportPrefs,
           appSettings: state.appSettings,
           mapPrefs: state.mapPrefs,
@@ -884,6 +998,8 @@ export const useProgressStore = create<ProgressStoreState>()(
         activeProfileId: state.activeProfileId,
         profiles: state.profiles,
         unlockedAchievements: state.unlockedAchievements,
+        achievementProgress: state.achievementProgress,
+        achievementNotes: state.achievementNotes,
         exportPrefs: state.exportPrefs,
         appSettings: state.appSettings,
         mapPrefs: state.mapPrefs,
@@ -951,6 +1067,9 @@ export const useProgressStore = create<ProgressStoreState>()(
           ...persisted,
           activeProfileId: safeActiveId,
           profiles: nextProfiles,
+          unlockedAchievements: persisted.unlockedAchievements ?? {},
+          achievementProgress: persisted.achievementProgress ?? {},
+          achievementNotes: persisted.achievementNotes ?? {},
           appSettings: mergedAppSettings,
           activeTab: restoredTab,
           obtainablesSubtab: restoredSubtab,

@@ -54,6 +54,8 @@ export type AchievementLocationGroup =
 
 export interface Achievement {
   id: string;
+  index?: number;
+  maxProgress?: number;
   storefrontIds?: {
     steamApiName?: string;
     epicId?: string;

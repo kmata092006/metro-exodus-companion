@@ -49,6 +49,8 @@ export interface UserProgressSave {
   activeProfileId: string;
   profiles: Record<string, PlaythroughProfile>;
   unlockedAchievements: Record<string, boolean>;
+  achievementProgress?: Record<string, number>;
+  achievementNotes?: Record<string, string>;
   exportPrefs: ExportPrefs;
   appSettings?: AppSettings;
   mapPrefs: {

@@ -8,7 +8,7 @@
 
 <p>
   <a href="https://github.com/kmata092006/metro-exodus-companion/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v1.0.0-d97706?style=for-the-badge&logo=github&logoColor=white" alt="Release v1.0.0" />
+    <img src="https://img.shields.io/github/v/release/kmata092006/metro-exodus-companion?style=for-the-badge&logo=github&logoColor=white&color=d97706" alt="Latest Release" />
   </a>
   <img src="https://img.shields.io/badge/Platform-Windows%20x64-0ea5e9?style=for-the-badge&logo=windows&logoColor=white" alt="Windows x64" />
   <img src="https://img.shields.io/badge/Built%20With-Tauri%20v2%20%2B%20React-24c8db?style=for-the-badge&logo=tauri&logoColor=white" alt="Tauri v2 + React" />
@@ -81,7 +81,7 @@
 
 ## 📥 Download & Installation
 
-1. Visit the [**Latest Release**](https://github.com/kmata092006/metro-exodus-companion/releases/latest) page and download **`Aurora Field Dossier_1.0.0_x64-setup.exe`**.
+1. Visit the [**Latest Release**](https://github.com/kmata092006/metro-exodus-companion/releases/latest) page and download **`Aurora Field Dossier_1.0.1_x64-setup.exe`**.
 2. Run the Windows NSIS Setup Wizard:
    - Choose **Current User** or **All Users**.
    - Click **Browse...** to install into any custom directory.
@@ -174,7 +174,7 @@ npm run tauri build
 ```
 
 The compiled installer is output to:
-`src-tauri\target\release\bundle\nsis\Aurora Field Dossier_1.0.0_x64-setup.exe`
+`src-tauri\target\release\bundle\nsis\Aurora Field Dossier_1.0.1_x64-setup.exe`
 
 ---
 

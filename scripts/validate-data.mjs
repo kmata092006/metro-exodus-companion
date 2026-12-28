@@ -223,6 +223,8 @@ const achIds = new Set();
 let baseAch = 0;
 let dlcAch = 0;
 let hiddenAch = 0;
+let counterAch = 0;
+const groupCounts = { base: 0, ng_plus: 0, two_colonels: 0, sams_story: 0 };
 for (const a of achievements) {
   if (achIds.has(a.id)) fail(`Duplicate achievement id: ${a.id}`);
   achIds.add(a.id);
@@ -230,12 +232,18 @@ for (const a of achievements) {
   if (!VALID_ACH_GROUPS.has(a.achievementGroup)) fail(`Invalid achievementGroup: ${a.id} -> ${a.achievementGroup}`);
   if (!VALID_ACH_LOCS.has(a.locationGroup)) fail(`Invalid locationGroup: ${a.id} -> ${a.locationGroup}`);
   if (a.chapterId && !chapterById.has(a.chapterId)) fail(`Achievement ${a.id} has unknown chapterId: ${a.chapterId}`);
+  if (a.achievementGroup in groupCounts) groupCounts[a.achievementGroup]++;
   if (a.segment === 'base') baseAch++;
   else dlcAch++;
   if (a.isHidden) hiddenAch++;
+  if (typeof a.maxProgress === 'number' && a.maxProgress > 0) counterAch++;
 }
 if (achievements.length !== 68) fail(`Expected 68 achievements, found ${achievements.length}`);
 if (hiddenAch !== 10) fail(`Expected 10 hidden achievements, found ${hiddenAch}`);
+if (groupCounts.base !== 49 || groupCounts.ng_plus !== 3 || groupCounts.two_colonels !== 8 || groupCounts.sams_story !== 8) {
+  fail(`Unexpected achievement group counts: ${JSON.stringify(groupCounts)}`);
+}
+if (counterAch !== 7) fail(`Expected 7 counter achievements (maxProgress), found ${counterAch}`);
 
 for (const iconName of EXPECTED_ICONS) {
   assertValidPng(join(ICONS_DIR, iconName), `icon /assets/icons/${iconName}`);

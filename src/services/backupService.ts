@@ -105,6 +105,13 @@ function isStringRecord(value: unknown): value is Record<string, string> {
   return Object.values(value).every((v) => typeof v === 'string');
 }
 
+function isNumberRecord(value: unknown): value is Record<string, number> {
+  if (!isPlainObject(value)) return false;
+  return Object.values(value).every(
+    (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0,
+  );
+}
+
 function countTrue(record: Record<string, boolean>): number {
   let count = 0;
   for (const val of Object.values(record)) {
@@ -120,6 +127,8 @@ export function exportProgressToJson(save: UserProgressSave): string {
     activeProfileId: save.activeProfileId,
     profiles: save.profiles,
     unlockedAchievements: save.unlockedAchievements,
+    achievementProgress: save.achievementProgress ?? {},
+    achievementNotes: save.achievementNotes ?? {},
     exportPrefs: save.exportPrefs ?? { ...DEFAULT_EXPORT_PREFS },
     appSettings: save.appSettings ?? { ...DEFAULT_APP_SETTINGS },
     mapPrefs: save.mapPrefs,
@@ -336,6 +345,28 @@ export function validateProgressBackup(rawText: string): BackupValidationResult 
     };
   }
 
+  let validatedAchievementProgress: Record<string, number> = {};
+  if (parsed.achievementProgress !== undefined) {
+    if (!isNumberRecord(parsed.achievementProgress)) {
+      return {
+        ok: false,
+        error: 'Invalid "achievementProgress" map (expected non-negative numbers).',
+      };
+    }
+    validatedAchievementProgress = { ...parsed.achievementProgress };
+  }
+
+  let validatedAchievementNotes: Record<string, string> = {};
+  if (parsed.achievementNotes !== undefined) {
+    if (!isStringRecord(parsed.achievementNotes)) {
+      return {
+        ok: false,
+        error: 'Invalid "achievementNotes" map (expected string values).',
+      };
+    }
+    validatedAchievementNotes = { ...parsed.achievementNotes };
+  }
+
   // exportPrefs is optional for backwards compatibility with pre-settings backups
   let validatedExportPrefs: ExportPrefs = { ...DEFAULT_EXPORT_PREFS };
   if (parsed.exportPrefs !== undefined) {
@@ -505,6 +536,8 @@ export function validateProgressBackup(rawText: string): BackupValidationResult 
     activeProfileId: safeActiveProfileId,
     profiles: validatedProfiles,
     unlockedAchievements: { ...parsed.unlockedAchievements },
+    achievementProgress: validatedAchievementProgress,
+    achievementNotes: validatedAchievementNotes,
     exportPrefs: validatedExportPrefs,
     appSettings: validatedAppSettings,
     mapPrefs: {
