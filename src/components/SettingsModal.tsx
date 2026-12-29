@@ -324,7 +324,7 @@ export function SettingsModal({
                           Preserve selected filters
                         </span>
                         <span className="block text-[0.6875rem] leading-relaxed text-[var(--text-muted)]">
-                          Remember the last selected filters for Obtainables and Map pins across app restarts and map switches. When disabled, Obtainables and Map pins reset to show all items on launch and when switching maps.
+                          Remember the last selected filters for Obtainables, Achievements, and Map pins across app restarts and map switches. When disabled, Obtainables, Achievements, and Map pins reset to show all items on launch (and Map pins reset when switching maps).
                         </span>
                       </span>
                     </label>

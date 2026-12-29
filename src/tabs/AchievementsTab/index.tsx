@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Copy,
@@ -92,6 +92,9 @@ export function AchievementsTab() {
   const achievementProgress = useProgressStore((s) => s.achievementProgress);
   const achievementNotes = useProgressStore((s) => s.achievementNotes);
   const defaultMaskHidden = useProgressStore((s) => s.appSettings.defaultMaskHidden);
+  const preserveFilters = useProgressStore((s) => s.appSettings.preserveFilters);
+  const updateAchievementsFilters = useProgressStore((s) => s.updateAchievementsFilters);
+  const initialFilters = useRef(useProgressStore.getState().achievementsFilters);
   const pendingAchievementsSearch = useProgressStore((s) => s.pendingAchievementsSearch);
   const consumePendingAchievementsSearch = useProgressStore(
     (s) => s.consumePendingAchievementsSearch,
@@ -102,13 +105,41 @@ export function AchievementsTab() {
   const resetAllAchievements = useProgressStore((s) => s.resetAllAchievements);
   const pushToast = useProgressStore((s) => s.pushToast);
 
-  const [searchQuery, setSearchQuery] = useState('');
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
-  const [locationFilter, setLocationFilter] = useState<LocationFilter>('all');
-  const [hiddenOnly, setHiddenOnly] = useState(false);
-  const [missableOnly, setMissableOnly] = useState(false);
+  const [searchQuery, setSearchQuery] = useState(initialFilters.current.searchQuery);
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>(
+    initialFilters.current.statusFilter,
+  );
+  const [locationFilter, setLocationFilter] = useState<LocationFilter>(
+    initialFilters.current.locationFilter,
+  );
+  const [hiddenOnly, setHiddenOnly] = useState(initialFilters.current.hiddenOnly);
+  const [missableOnly, setMissableOnly] = useState(initialFilters.current.missableOnly);
   const [maskHiddenDetails, setMaskHiddenDetails] = useState(defaultMaskHidden);
   const [resetModalOpen, setResetModalOpen] = useState(false);
+
+  const didMountFiltersRef = useRef(false);
+  useEffect(() => {
+    if (!didMountFiltersRef.current) {
+      didMountFiltersRef.current = true;
+      return;
+    }
+    if (!preserveFilters) return;
+    updateAchievementsFilters({
+      statusFilter,
+      locationFilter,
+      hiddenOnly,
+      missableOnly,
+      searchQuery,
+    });
+  }, [
+    preserveFilters,
+    statusFilter,
+    locationFilter,
+    hiddenOnly,
+    missableOnly,
+    searchQuery,
+    updateAchievementsFilters,
+  ]);
 
   useEffect(() => {
     setMaskHiddenDetails(defaultMaskHidden);

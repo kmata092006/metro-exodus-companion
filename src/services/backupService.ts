@@ -2,11 +2,14 @@ import { open, save as saveDialog } from '@tauri-apps/plugin-dialog';
 import { writeTextFile } from '@tauri-apps/plugin-fs';
 import { REGION_MAPS } from '../data';
 import type {
+  AchievementLocationGroup,
+  AchievementsSavedFilters,
   AppSettings,
   ClockFormat,
   ExportPrefs,
   FlashlightMode,
   ItemCategory,
+  ObtainablesSavedFilters,
   ObtainedPinsMode,
   PlaythroughProfile,
   PoiCategory,
@@ -132,6 +135,8 @@ export function exportProgressToJson(save: UserProgressSave): string {
     achievementNotes: save.achievementNotes ?? {},
     exportPrefs: save.exportPrefs ?? { ...DEFAULT_EXPORT_PREFS },
     appSettings: save.appSettings ?? { ...DEFAULT_APP_SETTINGS },
+    ...(save.obtainablesFilters ? { obtainablesFilters: save.obtainablesFilters } : {}),
+    ...(save.achievementsFilters ? { achievementsFilters: save.achievementsFilters } : {}),
     mapPrefs: save.mapPrefs,
   };
   return JSON.stringify(payload, null, 2);
@@ -535,6 +540,101 @@ export function validateProgressBackup(rawText: string): BackupValidationResult 
       ? parsed.activeProfileId
       : '';
 
+  const VALID_ACH_LOCATIONS = new Set<string>([
+    'all',
+    'general',
+    'moscow',
+    'the-volga',
+    'yamantau',
+    'the-caspian',
+    'aurora-summer',
+    'the-taiga',
+    'the-dead-city',
+    'ng-plus',
+    'the-two-colonels',
+    'sams-story',
+  ]);
+  const VALID_ACH_STATUS = new Set<string>(['all', 'unlocked', 'locked']);
+  let validatedAchievementsFilters: AchievementsSavedFilters | undefined;
+  if (isPlainObject(parsed.achievementsFilters)) {
+    const af = parsed.achievementsFilters;
+    validatedAchievementsFilters = {
+      statusFilter:
+        typeof af.statusFilter === 'string' && VALID_ACH_STATUS.has(af.statusFilter)
+          ? (af.statusFilter as AchievementsSavedFilters['statusFilter'])
+          : 'all',
+      locationFilter:
+        typeof af.locationFilter === 'string' && VALID_ACH_LOCATIONS.has(af.locationFilter)
+          ? (af.locationFilter as 'all' | AchievementLocationGroup)
+          : 'all',
+      hiddenOnly: typeof af.hiddenOnly === 'boolean' ? af.hiddenOnly : false,
+      missableOnly: typeof af.missableOnly === 'boolean' ? af.missableOnly : false,
+      searchQuery: typeof af.searchQuery === 'string' ? af.searchQuery : '',
+    };
+  }
+
+  let validatedObtainablesFilters: ObtainablesSavedFilters | undefined;
+  if (isPlainObject(parsed.obtainablesFilters)) {
+    const of = parsed.obtainablesFilters;
+    const rawAll = isPlainObject(of.all) ? of.all : {};
+    const rawCol = isPlainObject(of.collectibles) ? of.collectibles : {};
+    const rawGear = isPlainObject(of.gearMods) ? of.gearMods : {};
+    const VALID_OBJ_STATUS = new Set<string>(['all', 'obtained', 'remaining']);
+    const VALID_GROUP_FILTER = new Set<string>(['all', 'collectibles', 'gear-mods']);
+    const VALID_GEAR_ALL = new Set<string>(['all', 'suit_upgrade', 'base_weapon', 'weapon_upgrade']);
+    const VALID_GEAR_SUB = new Set<string>(['all', 'suit_all', 'weapon', 'mod']);
+    validatedObtainablesFilters = {
+      all: {
+        groupFilter:
+          typeof rawAll.groupFilter === 'string' && VALID_GROUP_FILTER.has(rawAll.groupFilter)
+            ? (rawAll.groupFilter as ObtainablesSavedFilters['all']['groupFilter'])
+            : 'all',
+        collectibleTypeFilter:
+          typeof rawAll.collectibleTypeFilter === 'string' &&
+          (rawAll.collectibleTypeFilter === 'all' ||
+            VALID_ITEM_CATEGORY_SET.has(rawAll.collectibleTypeFilter))
+            ? (rawAll.collectibleTypeFilter as 'all' | ItemCategory)
+            : 'all',
+        gearTypeFilter:
+          typeof rawAll.gearTypeFilter === 'string' && VALID_GEAR_ALL.has(rawAll.gearTypeFilter)
+            ? (rawAll.gearTypeFilter as ObtainablesSavedFilters['all']['gearTypeFilter'])
+            : 'all',
+        weaponFilter: typeof rawAll.weaponFilter === 'string' ? rawAll.weaponFilter : 'all',
+        chapterFilter: typeof rawAll.chapterFilter === 'string' ? rawAll.chapterFilter : 'all',
+        statusFilter:
+          typeof rawAll.statusFilter === 'string' && VALID_OBJ_STATUS.has(rawAll.statusFilter)
+            ? (rawAll.statusFilter as ObtainablesSavedFilters['all']['statusFilter'])
+            : 'all',
+        searchQuery: typeof rawAll.searchQuery === 'string' ? rawAll.searchQuery : '',
+      },
+      collectibles: {
+        statusFilter:
+          typeof rawCol.statusFilter === 'string' && VALID_OBJ_STATUS.has(rawCol.statusFilter)
+            ? (rawCol.statusFilter as ObtainablesSavedFilters['collectibles']['statusFilter'])
+            : 'all',
+        chapterFilter: typeof rawCol.chapterFilter === 'string' ? rawCol.chapterFilter : 'all',
+        typeFilter:
+          typeof rawCol.typeFilter === 'string' &&
+          (rawCol.typeFilter === 'all' || VALID_ITEM_CATEGORY_SET.has(rawCol.typeFilter))
+            ? (rawCol.typeFilter as 'all' | ItemCategory)
+            : 'all',
+        searchQuery: typeof rawCol.searchQuery === 'string' ? rawCol.searchQuery : '',
+      },
+      gearMods: {
+        statusFilter:
+          typeof rawGear.statusFilter === 'string' && VALID_OBJ_STATUS.has(rawGear.statusFilter)
+            ? (rawGear.statusFilter as ObtainablesSavedFilters['gearMods']['statusFilter'])
+            : 'all',
+        typeFilter:
+          typeof rawGear.typeFilter === 'string' && VALID_GEAR_SUB.has(rawGear.typeFilter)
+            ? (rawGear.typeFilter as ObtainablesSavedFilters['gearMods']['typeFilter'])
+            : 'all',
+        chapterFilter: typeof rawGear.chapterFilter === 'string' ? rawGear.chapterFilter : 'all',
+        searchQuery: typeof rawGear.searchQuery === 'string' ? rawGear.searchQuery : '',
+      },
+    };
+  }
+
   const data: UserProgressSave = {
     schemaVersion,
     updatedAt: parsed.updatedAt,
@@ -545,6 +645,8 @@ export function validateProgressBackup(rawText: string): BackupValidationResult 
     achievementNotes: validatedAchievementNotes,
     exportPrefs: validatedExportPrefs,
     appSettings: validatedAppSettings,
+    ...(validatedObtainablesFilters ? { obtainablesFilters: validatedObtainablesFilters } : {}),
+    ...(validatedAchievementsFilters ? { achievementsFilters: validatedAchievementsFilters } : {}),
     mapPrefs: {
       activeMapId: mp.activeMapId,
       hideCompletedPins: mp.hideCompletedPins,

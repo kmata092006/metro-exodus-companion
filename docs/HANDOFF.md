@@ -7,8 +7,9 @@
 - **Completed & Validated (v1.0.0 + v2–v10 Polish):** Phase 8 ([phase-8-search-audit-packaging.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-search-audit-packaging.md) — `Ctrl+K` Global Command Palette, 100% offline/HCI audit, `.gitignore` `docs/temp/`, companion `resources/` folder, Windows NSIS installer) + v2 ([phase-8-v2-ui-and-bulk-delete.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-v2-ui-and-bulk-delete.md)) + v3 ([phase-8-v3-map-spiderfy-and-flashlight.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-v3-map-spiderfy-and-flashlight.md)) + v4 ([phase-8-v4-continuity-motion-and-modal-drag.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-v4-continuity-motion-and-modal-drag.md)) + v5 ([phase-8-v5-settings-tab-motion-and-selection.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-v5-settings-tab-motion-and-selection.md)) + v6 ([phase-8-v6-profile-lock-line-chart-and-motion.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-v6-profile-lock-line-chart-and-motion.md)) + v7 ([phase-8-v7-hover-polish-and-missable-height.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-v7-hover-polish-and-missable-height.md)) + v8 ([phase-8-v8-instant-crisp-hovers.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-v8-instant-crisp-hovers.md)) + v9 ([phase-8-v9-clean-highlight-hovers.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-v9-clean-highlight-hovers.md)) + v10 Smart-Flipping Difficulty Dropdown & `Full Effects` Hover Perf ([phase-8-v10-dropdown-flip-and-full-effects-perf.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/phase-8-v10-dropdown-flip-and-full-effects-perf.md))
 - **Completed & Validated (`v1.0.1`):** Achievements Overhaul & Version Bump ([v1.0.1-achievements-overhaul.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/v1.0.1-achievements-overhaul.md) — exact `#01`–`#68` Steam order, 58 Standard + 10 Hidden, 7 inline progress counters, inline personal notes, Obtainables-aligned filters/headers, `v1.0.1` bump, dynamic README badge)
 - **Completed & Built (`v1.1.0`):** Custom Dark NSIS Installer & Asset Optimization ([v1.1.0-custom-installer-and-assets.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/v1.1.0-custom-installer-and-assets.md) — custom dark `installer.nsi` preserving Tauri v2 updater compatibility, `sidebar.bmp`/`header.bmp` branding, `DwmSetWindowAttribute` dark title bar, WebP map conversion `-86.1%`, DSEG font pruned to single `5.18 kB` `.woff2`, `10.46 MiB` NSIS installer `-81.3%` vs `v1.0.1`)
-- **Completed & Built (`v1.1.1`):** Settings Polish & Filter Persistence ([v1.1.1-settings-polish.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/v1.1.1-settings-polish.md) — `preserveFilters` setting for Obtainables + Map pins, stable window-responsive `SettingsModal`, `10.47 MiB` NSIS installer)
-- **Next:** Inspect & test `v1.1.1` installer/app, then commit & tag `v1.1.1` (planned `v1.2.0`: built-in Tauri auto-updater)
+- **Completed & Built (`v1.1.1`):** Settings Polish & Filter Persistence ([v1.1.1-settings-polish.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/v1.1.1-settings-polish.md) — `preserveFilters` setting for Obtainables + Map pins, stable window-responsive `SettingsModal`, `10.46 MiB` NSIS installer)
+- **Completed & Built (`v1.1.2`):** Achievement Filter Persistence, Map Pin Notes & Deep-Links ([v1.1.2-map-cards-and-filters.md](file:///c:/Programming/projects/app-dev/metro-exodus-companion/docs/phases/v1.1.2-map-cards-and-filters.md) — extended `preserveFilters` to Achievements, inline synced notes on Map Pin popups, `See on Collectibles` / `See on Gear & Mods` deep-links with auto-filter-clear + scroll + highlight, `10.47 MiB` NSIS installer; Section 4 pin swaps deferred)
+- **Next:** Inspect & test `v1.1.2` installer/app, optionally apply Section 4 map pin swaps in a follow-up patch, then commit & tag `v1.1.2` (planned `v1.2.0`: built-in Tauri auto-updater)
 
 **Standing Rules for All Future Phases:**
 - At the end of every phase, always create/update `docs/phases/phase-<N>-<slug>.md` with a detailed changelog and refresh this `docs/HANDOFF.md` before finishing.
@@ -34,7 +35,8 @@
 | **Phase 8** | **Global Search Command Palette, Offline/HCI Audit & Windows NSIS Packaging** | **Done (v1–v10)** |
 | **v1.0.1** | **Achievements Steam Catalog Sync, Hybrid Layout, Counters/Notes & Version Bump** | **Done** |
 | **v1.1.0** | **Custom Dark NSIS Installer, WebP Map Conversion & DSEG Font Pruning** | **Done & Built (`10.46 MiB`)** |
-| **v1.1.1** | **Filter Persistence Setting & Stable Window-Responsive Settings Modal** | **Done & Built (`10.47 MiB`)** |
+| **v1.1.1** | **Filter Persistence Setting & Stable Window-Responsive Settings Modal** | **Done & Built (`10.46 MiB`)** |
+| **v1.1.2** | **Achievement Filter Persistence, Map Pin Notes & Deep-Links** | **Done & Built (`10.47 MiB`)** |
 
 ## Tech Stack Snapshot
 - **Desktop Shell:** Tauri v2 (Rust + Windows WebView2), frameless dark window (`decorations: false`, `dragDropEnabled: false`, `#0E0F12`), plugins: `@tauri-apps/plugin-dialog` + `@tauri-apps/plugin-fs`
@@ -88,8 +90,8 @@
 - **Omitted Non-`PoiCategory` Landmarks (5):** `Radiation Zone` & `Krest's Railcar` (Volga), `Saul's Van`, `The False Baron`, & `Anna Meeting Spot` (Caspian) are excluded from `pois[]`.
 - **Map Focus Handoff Tested in Placeholder:** Clicking `"Locate on Map"` on any pinned Obtainable jumps to `activeTab: 'map'` and displays the received target banner inside the Phase 5 placeholder.
 
-## v1.1.1 Release Artifacts & Post-v1.1 Roadmap
-- **Windows NSIS Installer:** `src-tauri/target/release/bundle/nsis/Aurora Field Dossier_1.1.1_x64-setup.exe` (`10.47 MiB`)
+## v1.1.2 Release Artifacts & Post-v1.1 Roadmap
+- **Windows NSIS Installer:** `src-tauri/target/release/bundle/nsis/Aurora Field Dossier_1.1.2_x64-setup.exe` (`10.47 MiB`)
 - **Release Executable:** `src-tauri/target/release/metro-exodus-companion.exe` (`18.44 MiB`, down from `64.06 MiB` in `v1.0.0` — `-71.2%`)
 - **Post-v1.1 Ideas (Optional Future Work):**
   - Populate local offline item & map pin screenshot guides under `resources/guides/`.

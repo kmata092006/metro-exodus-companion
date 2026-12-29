@@ -32,7 +32,14 @@ export function CollectiblesSubtabView() {
   const obtainedItems = activeProfile?.obtainedItems ?? {};
   const itemNotes = activeProfile?.itemNotes ?? {};
   const preserveFilters = useProgressStore((s) => s.appSettings.preserveFilters);
+  const reduceMotion = useProgressStore((s) => s.appSettings.reduceMotion);
   const updateObtainablesFilters = useProgressStore((s) => s.updateObtainablesFilters);
+  const pendingObtainablesFocusItemId = useProgressStore(
+    (s) => s.pendingObtainablesFocusItemId,
+  );
+  const consumePendingObtainablesFocusItemId = useProgressStore(
+    (s) => s.consumePendingObtainablesFocusItemId,
+  );
   const initialFilters = useRef(useProgressStore.getState().obtainablesFilters.collectibles);
 
   const [statusFilter, setStatusFilter] = useState<StatusFilter>(
@@ -44,6 +51,16 @@ export function CollectiblesSubtabView() {
   );
   const [searchQuery, setSearchQuery] = useState(initialFilters.current.searchQuery);
   const [resetModalOpen, setResetModalOpen] = useState(false);
+  const [highlightedItemId, setHighlightedItemId] = useState<string | null>(null);
+  const highlightTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (highlightTimerRef.current !== null) {
+        window.clearTimeout(highlightTimerRef.current);
+      }
+    };
+  }, []);
 
   const didMountFiltersRef = useRef(false);
   useEffect(() => {
@@ -71,6 +88,60 @@ export function CollectiblesSubtabView() {
     () => ITEMS.filter((it) => it.checklistGroup === 'collectibles'),
     [],
   );
+
+  useEffect(() => {
+    if (!pendingObtainablesFocusItemId) return;
+    const target = collectibleItems.find((it) => it.id === pendingObtainablesFocusItemId);
+    if (!target) return;
+
+    const isTargetObtained = Boolean(obtainedItems[target.id]);
+    if (chapterFilter !== 'all' && chapterFilter !== target.chapterId) {
+      setChapterFilter('all');
+    }
+    if (
+      (statusFilter === 'obtained' && !isTargetObtained) ||
+      (statusFilter === 'remaining' && isTargetObtained)
+    ) {
+      setStatusFilter('all');
+    }
+    if (typeFilter !== 'all' && typeFilter !== target.category) {
+      setTypeFilter('all');
+    }
+    if (searchQuery.trim().length > 0) {
+      setSearchQuery('');
+    }
+
+    setHighlightedItemId(target.id);
+    if (highlightTimerRef.current !== null) {
+      window.clearTimeout(highlightTimerRef.current);
+    }
+    highlightTimerRef.current = window.setTimeout(() => {
+      setHighlightedItemId(null);
+      highlightTimerRef.current = null;
+    }, 2600);
+
+    consumePendingObtainablesFocusItemId();
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const el = document.getElementById(`obtainable-row-${target.id}`);
+        el?.scrollIntoView({
+          behavior: reduceMotion === 'none' ? 'auto' : 'smooth',
+          block: 'center',
+        });
+      });
+    });
+  }, [
+    pendingObtainablesFocusItemId,
+    collectibleItems,
+    obtainedItems,
+    chapterFilter,
+    statusFilter,
+    typeFilter,
+    searchQuery,
+    reduceMotion,
+    consumePendingObtainablesFocusItemId,
+  ]);
 
   const collectibleChapters = useMemo(
     () => CHAPTERS.filter((ch) => collectibleItems.some((it) => it.chapterId === ch.id)),
@@ -381,6 +452,7 @@ export function CollectiblesSubtabView() {
                       mapId={chapter.mapId}
                       showIndex
                       badgeMode="category"
+                      highlighted={highlightedItemId === item.id}
                       onToggle={toggleItem}
                       onNoteChange={setItemNote}
                       onLocateOnMap={focusMapPin}

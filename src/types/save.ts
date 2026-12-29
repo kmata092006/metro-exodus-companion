@@ -1,4 +1,4 @@
-import type { ItemCategory } from './catalog';
+import type { AchievementLocationGroup, ItemCategory } from './catalog';
 import type { PoiCategory } from './map';
 
 export type ProfileLockState = 'unlocked' | 'protected' | 'locked';
@@ -54,6 +54,14 @@ export interface ObtainablesSavedFilters {
   };
 }
 
+export interface AchievementsSavedFilters {
+  statusFilter: 'all' | 'unlocked' | 'locked';
+  locationFilter: 'all' | AchievementLocationGroup;
+  hiddenOnly: boolean;
+  missableOnly: boolean;
+  searchQuery: string;
+}
+
 export interface AppSettings {
   preserveOpenedTab: boolean;
   preserveFilters: boolean;
@@ -79,6 +87,7 @@ export interface UserProgressSave {
   exportPrefs: ExportPrefs;
   appSettings?: AppSettings;
   obtainablesFilters?: ObtainablesSavedFilters;
+  achievementsFilters?: AchievementsSavedFilters;
   mapPrefs: {
     activeMapId: string;
     hideCompletedPins: boolean;

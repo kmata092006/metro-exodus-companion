@@ -94,6 +94,8 @@ interface MapCanvasProps {
   drawerOpen: boolean;
   onOpenDrawer: () => void;
   onToggleItem: (itemId: string) => void;
+  onNoteChange: (itemId: string, note: string) => void;
+  onInspectItem: (itemId: string, checklistGroup: 'collectibles' | 'gear-mods') => void;
   onFlyHandled: () => void;
 }
 
@@ -309,6 +311,8 @@ export function MapCanvas({
   drawerOpen,
   onOpenDrawer,
   onToggleItem,
+  onNoteChange,
+  onInspectItem,
   onFlyHandled,
 }: MapCanvasProps) {
   const markerRefs = useRef<Record<string, L.Marker | null>>({});
@@ -549,13 +553,15 @@ export function MapCanvas({
                   )}
                 </span>
               </Tooltip>
-              <Popup minWidth={280} maxWidth={330} autoPanPadding={[40, 40]}>
+              <Popup minWidth={304} maxWidth={340} autoPanPadding={[40, 40]}>
                 <PinPopupContent
                   pin={pin}
                   linkedItems={linkedItems}
                   obtainedItems={obtainedItems}
                   itemNotes={itemNotes}
                   onToggleItem={onToggleItem}
+                  onNoteChange={onNoteChange}
+                  onInspectItem={onInspectItem}
                 />
               </Popup>
             </Marker>

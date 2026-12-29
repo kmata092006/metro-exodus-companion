@@ -12,6 +12,7 @@ interface ObtainableRowProps {
   showIndex?: boolean;
   badgeMode?: 'category' | 'slot';
   showWeaponPill?: boolean;
+  highlighted?: boolean;
   onToggle: (itemId: string) => void;
   onNoteChange: (itemId: string, note: string) => void;
   onLocateOnMap?: (mapId: string, pinId: string) => void;
@@ -64,6 +65,7 @@ export function ObtainableRow({
   showIndex = false,
   badgeMode = 'category',
   showWeaponPill = false,
+  highlighted = false,
   onToggle,
   onNoteChange,
   onLocateOnMap,
@@ -151,15 +153,18 @@ export function ObtainableRow({
 
   return (
     <div
+      id={`obtainable-row-${item.id}`}
       role="checkbox"
       aria-checked={obtained}
       tabIndex={0}
       onClick={() => onToggle(item.id)}
       onKeyDown={handleRowKeyDown}
       className={`group cursor-pointer px-4 py-3.5 sm:px-5 ${
-        obtained
-          ? 'bg-[#101216]/75 hover:bg-[#15181e]'
-          : 'hover:bg-[var(--bg-card-hover)]/70'
+        highlighted
+          ? 'bg-[var(--pill-diary-bg)]/35 ring-2 ring-inset ring-[var(--accent-nixie)] shadow-[inset_0_0_24px_rgba(229,154,60,0.18)]'
+          : obtained
+            ? 'bg-[#101216]/75 hover:bg-[#15181e]'
+            : 'hover:bg-[var(--bg-card-hover)]/70'
       }`}
     >
       <div className="flex items-start gap-3.5">

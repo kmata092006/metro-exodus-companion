@@ -15,6 +15,8 @@ export function InteractiveMapTab() {
   const updateMapPrefs = useProgressStore((s) => s.updateMapPrefs);
   const setMapFocusTarget = useProgressStore((s) => s.setMapFocusTarget);
   const toggleItem = useProgressStore((s) => s.toggleItem);
+  const setItemNote = useProgressStore((s) => s.setItemNote);
+  const openObtainableItem = useProgressStore((s) => s.openObtainableItem);
   const openObtainables = useProgressStore((s) => s.openObtainables);
   const pushToast = useProgressStore((s) => s.pushToast);
 
@@ -194,6 +196,8 @@ export function InteractiveMapTab() {
           drawerOpen={drawerOpen}
           onOpenDrawer={() => setDrawerOpen(true)}
           onToggleItem={toggleItem}
+          onNoteChange={setItemNote}
+          onInspectItem={openObtainableItem}
           onFlyHandled={handleFlyHandled}
         />
 

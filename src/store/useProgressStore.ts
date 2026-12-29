@@ -10,6 +10,7 @@ import {
 } from '../services/backupService';
 import { progressJsonStorage, STORAGE_KEY } from '../services/storageService';
 import type {
+  AchievementsSavedFilters,
   AppSettings,
   ExportPrefs,
   ObtainablesSavedFilters,
@@ -72,6 +73,16 @@ export function createDefaultObtainablesFilters(): ObtainablesSavedFilters {
   };
 }
 
+export function createDefaultAchievementsFilters(): AchievementsSavedFilters {
+  return {
+    statusFilter: 'all',
+    locationFilter: 'all',
+    hiddenOnly: false,
+    missableOnly: false,
+    searchQuery: '',
+  };
+}
+
 function createInitialSave(): UserProgressSave {
   const now = new Date().toISOString();
   return {
@@ -85,6 +96,7 @@ function createInitialSave(): UserProgressSave {
     exportPrefs: { ...DEFAULT_EXPORT_PREFS },
     appSettings: { ...DEFAULT_APP_SETTINGS },
     obtainablesFilters: createDefaultObtainablesFilters(),
+    achievementsFilters: createDefaultAchievementsFilters(),
     mapPrefs: {
       activeMapId: 'the-volga',
       hideCompletedPins: false,
@@ -121,11 +133,13 @@ const toastTimers = new Map<string, ReturnType<typeof setTimeout>>();
 export interface ProgressStoreState extends UserProgressSave {
   appSettings: AppSettings;
   obtainablesFilters: ObtainablesSavedFilters;
+  achievementsFilters: AchievementsSavedFilters;
   // Ephemeral UI navigation & feedback state
   activeTab: ActiveTab;
   obtainablesSubtab: ObtainablesSubtab;
   pendingObtainablesChapter: string | null;
   pendingObtainablesSearch: string | null;
+  pendingObtainablesFocusItemId: string | null;
   pendingAchievementsSearch: string | null;
   globalSearchQuery: string;
   mapFocusTarget: MapFocusTarget;
@@ -170,6 +184,7 @@ export interface ProgressStoreState extends UserProgressSave {
     scope: K,
     patch: Partial<ObtainablesSavedFilters[K]>,
   ) => void;
+  updateAchievementsFilters: (patch: Partial<AchievementsSavedFilters>) => void;
   resetAllData: () => void;
 
   // Map preferences & cross-tab navigation
@@ -181,6 +196,8 @@ export interface ProgressStoreState extends UserProgressSave {
   consumePendingObtainablesChapter: () => void;
   openObtainablesWithSearch: (query: string, chapterId?: string) => void;
   consumePendingObtainablesSearch: () => void;
+  openObtainableItem: (itemId: string, checklistGroup: 'collectibles' | 'gear-mods') => void;
+  consumePendingObtainablesFocusItemId: () => void;
   openAchievementsWithSearch: (query: string) => void;
   consumePendingAchievementsSearch: () => void;
   setGlobalSearchQuery: (query: string) => void;
@@ -208,11 +225,13 @@ export const useProgressStore = create<ProgressStoreState>()(
       achievementNotes: {},
       appSettings: { ...DEFAULT_APP_SETTINGS },
       obtainablesFilters: createDefaultObtainablesFilters(),
+      achievementsFilters: createDefaultAchievementsFilters(),
 
       activeTab: 'home',
       obtainablesSubtab: 'all',
       pendingObtainablesChapter: null,
       pendingObtainablesSearch: null,
+      pendingObtainablesFocusItemId: null,
       pendingAchievementsSearch: null,
       globalSearchQuery: '',
       mapFocusTarget: null,
@@ -829,7 +848,10 @@ export const useProgressStore = create<ProgressStoreState>()(
           appSettings: nextSettings,
           mapPrefs: nextMapPrefs,
           ...(patch.preserveFilters === false
-            ? { obtainablesFilters: createDefaultObtainablesFilters() }
+            ? {
+                obtainablesFilters: createDefaultObtainablesFilters(),
+                achievementsFilters: createDefaultAchievementsFilters(),
+              }
             : {}),
         });
       },
@@ -851,15 +873,33 @@ export const useProgressStore = create<ProgressStoreState>()(
         });
       },
 
+      updateAchievementsFilters: (patch) => {
+        const state = get();
+        if (!state.appSettings.preserveFilters) return;
+        const now = new Date().toISOString();
+        set({
+          updatedAt: now,
+          lastSavedAt: now,
+          achievementsFilters: {
+            ...state.achievementsFilters,
+            ...patch,
+          },
+        });
+      },
+
       resetAllData: () => {
         const fresh = createInitialSave();
         set({
           ...fresh,
           appSettings: { ...DEFAULT_APP_SETTINGS },
           obtainablesFilters: createDefaultObtainablesFilters(),
+          achievementsFilters: createDefaultAchievementsFilters(),
           activeTab: 'home',
           obtainablesSubtab: 'all',
           pendingObtainablesChapter: null,
+          pendingObtainablesSearch: null,
+          pendingObtainablesFocusItemId: null,
+          pendingAchievementsSearch: null,
           globalSearchQuery: '',
           mapFocusTarget: null,
           lastSavedAt: fresh.updatedAt,
@@ -957,6 +997,19 @@ export const useProgressStore = create<ProgressStoreState>()(
         })),
       consumePendingObtainablesSearch: () =>
         set({ pendingObtainablesSearch: null }),
+      openObtainableItem: (itemId, checklistGroup) =>
+        set((state) => ({
+          activeTab: 'obtainables',
+          obtainablesSubtab: checklistGroup,
+          pendingObtainablesFocusItemId: itemId,
+          appSettings: {
+            ...state.appSettings,
+            lastActiveTab: 'obtainables',
+            lastObtainablesSubtab: checklistGroup,
+          },
+        })),
+      consumePendingObtainablesFocusItemId: () =>
+        set({ pendingObtainablesFocusItemId: null }),
       openAchievementsWithSearch: (query) =>
         set((state) => ({
           activeTab: 'achievements',
@@ -1050,6 +1103,12 @@ export const useProgressStore = create<ProgressStoreState>()(
           obtainablesFilters: nextAppSettings.preserveFilters
             ? (save.obtainablesFilters ?? createDefaultObtainablesFilters())
             : createDefaultObtainablesFilters(),
+          achievementsFilters: nextAppSettings.preserveFilters
+            ? {
+                ...createDefaultAchievementsFilters(),
+                ...(save.achievementsFilters ?? {}),
+              }
+            : createDefaultAchievementsFilters(),
           mapPrefs: nextAppSettings.preserveFilters
             ? save.mapPrefs
             : {
@@ -1079,6 +1138,9 @@ export const useProgressStore = create<ProgressStoreState>()(
           appSettings: state.appSettings,
           obtainablesFilters: state.appSettings.preserveFilters
             ? state.obtainablesFilters
+            : undefined,
+          achievementsFilters: state.appSettings.preserveFilters
+            ? state.achievementsFilters
             : undefined,
           mapPrefs: state.mapPrefs,
         };
@@ -1123,6 +1185,9 @@ export const useProgressStore = create<ProgressStoreState>()(
         appSettings: state.appSettings,
         obtainablesFilters: state.appSettings.preserveFilters
           ? state.obtainablesFilters
+          : undefined,
+        achievementsFilters: state.appSettings.preserveFilters
+          ? state.achievementsFilters
           : undefined,
         mapPrefs: state.mapPrefs,
       }),
@@ -1184,6 +1249,12 @@ export const useProgressStore = create<ProgressStoreState>()(
               }
             : defaultFilters;
 
+        const defaultAchFilters = createDefaultAchievementsFilters();
+        const restoredAchievementsFilters: AchievementsSavedFilters =
+          mergedAppSettings.preserveFilters && persisted.achievementsFilters
+            ? { ...defaultAchFilters, ...persisted.achievementsFilters }
+            : defaultAchFilters;
+
         const defaultMode = mergedAppSettings.defaultObtainedPinsMode ?? 'dim';
         const effectiveObtainedPinsMode = mergedAppSettings.preserveFilters
           ? (persisted.mapPrefs?.obtainedPinsMode ?? defaultMode)
@@ -1220,6 +1291,7 @@ export const useProgressStore = create<ProgressStoreState>()(
           achievementNotes: persisted.achievementNotes ?? {},
           appSettings: mergedAppSettings,
           obtainablesFilters: restoredObtainablesFilters,
+          achievementsFilters: restoredAchievementsFilters,
           activeTab: restoredTab,
           obtainablesSubtab: restoredSubtab,
           exportPrefs: {
